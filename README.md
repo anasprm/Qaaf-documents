@@ -58,7 +58,7 @@ also be dragged into Vercel on its own for the static site only.
 
 ### Configure the AI assistant
 
-The assistant uses Gemini 2.5 Flash from a Vercel serverless function. The API key is
+The assistant uses Gemini 3.5 Flash-Lite from a Vercel serverless function. The API key is
 read only by `/api/chat`; it is never included in browser code. No chat or lead database
 is used. Visitors' chat messages are sent to Google Gemini for answers. Lead details are
 sent to Qaaf only when the visitor chooses the WhatsApp handoff.

@@ -122,7 +122,7 @@ test('sends validated history to Gemini and enforces the localized closing quest
   assert.equal(response.statusCode, 200);
   assert.match(response.payload.reply, /هل ترغب في أن تتولى قاف لتخليص المعاملات هذا الطلب نيابةً عنك؟$/);
   assert.ok(response.payload.reply.split(/\s+/).length <= 120);
-  assert.equal(requestUrl, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent');
+  assert.equal(requestUrl, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent');
   assert.equal(requestOptions.headers['x-goog-api-key'], 'test-secret');
   assert.equal(requestUrl.includes('test-secret'), false);
 
@@ -132,7 +132,9 @@ test('sends validated history to Gemini and enforces the localized closing quest
     sentBody.contents.map(({ role }) => role),
     ['user', 'model', 'user'],
   );
-  assert.equal(sentBody.generationConfig.thinkingConfig.thinkingBudget, 0);
+  assert.equal(sentBody.generationConfig.maxOutputTokens, 512);
+  assert.equal('temperature' in sentBody.generationConfig, false);
+  assert.equal('thinkingConfig' in sentBody.generationConfig, false);
   assert.equal(response.payload.reply.includes('test-secret'), false);
 });
 

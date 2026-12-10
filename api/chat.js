@@ -156,7 +156,7 @@ export default async function handler(req, res) {
   let upstream;
   try {
     upstream = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
       {
         method: 'POST',
         headers: {
@@ -169,11 +169,7 @@ export default async function handler(req, res) {
             role: message.role === 'assistant' ? 'model' : 'user',
             parts: [{ text: message.content.trim() }],
           })),
-          generationConfig: {
-            temperature: 0.3,
-            maxOutputTokens: 512,
-            thinkingConfig: { thinkingBudget: 0 },
-          },
+          generationConfig: { maxOutputTokens: 512 },
         }),
         signal: AbortSignal.timeout(20_000),
       },
