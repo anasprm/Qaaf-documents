@@ -72,6 +72,12 @@ const ICONS = {
   copy: '<path d="M8 2h9a2 2 0 0 1 2 2v11h-2V4H8V2Zm-3 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2v12h9V8H5Z"/>',
   instagram:
     '<path d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Zm0 1.8A4.2 4.2 0 0 0 3.8 8v8A4.2 4.2 0 0 0 8 20.2h8a4.2 4.2 0 0 0 4.2-4.2V8A4.2 4.2 0 0 0 16 3.8H8Zm4 3.2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm5.4-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/>',
+  medical:
+    '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 1.8a8.2 8.2 0 1 1 0 16.4 8.2 8.2 0 0 1 0-16.4ZM11 6h2v5h5v2h-5v5h-2v-5H6v-2h5V6Z"/>',
+  scale:
+    '<path d="M12 2 7.5 5H3v2h2.1l-2.8 5a4 4 0 0 0 7.4 0L6.9 7h3.8v12H7v2h10v-2h-3.7V7h3.8l-2.8 5a4 4 0 0 0 7.4 0l-2.8-5H22V5h-4.5L12 2Zm-5.8 7.2 1.9 3.4H4.3l1.9-3.4Zm11.6 0 1.9 3.4h-3.8l1.9-3.4Z"/>',
+  external:
+    '<path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H5v12h12v-6h2v8H3V5h2Z"/>',
   grid:
     '<path d="M3 3h5v5H3V3Zm7 0h5v5h-5V3Zm7 0h5v5h-5V3ZM3 10h5v5H3v-5Zm7 0h5v5h-5v-5Zm7 0h5v5h-5v-5ZM3 17h5v5H3v-5Zm7 0h5v5h-5v-5Zm7 0h5v5h-5v-5Z"/>',
 };
@@ -292,9 +298,18 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:image" content="${siteUrl}/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${
+    lang === 'ar'
+      ? 'قاف لتخليص المعاملات، مركز طباعة مرخّص في ديرة، دبي'
+      : 'Qaaf Documents Clearing Services, licensed typing centre in Deira, Dubai'
+  }">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${siteUrl}/assets/og-image.png">
 <link rel="icon" href="${prefix}favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="${prefix}assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="${prefix}assets/favicon-96.png">
@@ -458,7 +473,7 @@ export const visitBlock = (t, lang) => {
           <dd>
             <span class="open-pill is-checking" data-open-status
               data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-              data-closes="${t.ui.closesAt}" data-opens="${t.ui.opensAt}">${t.ui.hours}</span>
+              data-closes="${t.ui.closesAt}">${t.ui.hours}</span>
             ${t.contact.hours.map(([d, h]) => `${d}: ${h}`).join('<br>')}
           </dd>
         </div>
@@ -478,7 +493,13 @@ export const visitBlock = (t, lang) => {
         }</span></button>
       </div>
     </div>
-    <div class="visit-map">${embed}</div>
+    <div class="visit-map">
+      <figure class="office-showcase">
+        <img src="${asset(lang, 'office-placeholder.svg')}" alt="${esc(t.home.officeShowcaseAlt)}" loading="lazy" decoding="async">
+        <figcaption>${t.home.officeShowcaseCaption}</figcaption>
+      </figure>
+      ${embed}
+    </div>
   </div>
 </section>`;
 };
@@ -551,7 +572,10 @@ export const authoritiesBand = (t) => `
         .map(
           (a) => `
       <li class="authority">
-        <span class="authority-code">${a.code}</span>
+        <div class="authority-heading">
+          <span class="authority-icon">${icon(a.icon, 'ico')}</span>
+          <span class="authority-code">${a.code}</span>
+        </div>
         <span class="authority-name">${a.name}</span>
       </li>`,
         )
@@ -561,9 +585,9 @@ export const authoritiesBand = (t) => `
 </section>`;
 
 const GOVERNMENT_PORTALS = [
-  { id: 'icp', href: 'https://smartservices.icp.gov.ae/' },
-  { id: 'gdrfa', href: 'https://www.gdrfad.gov.ae/en' },
-  { id: 'mohre', href: 'https://www.mohre.gov.ae/en/services.aspx' },
+  { id: 'icp', href: 'https://icp.gov.ae' },
+  { id: 'gdrfa', href: 'https://gdrfad.gov.ae' },
+  { id: 'mohre', href: 'https://mohre.gov.ae' },
 ];
 
 export const governmentHub = (t) => `
@@ -580,7 +604,7 @@ export const governmentHub = (t) => `
         return `<li><a href="${portal.href}" target="_blank" rel="noopener noreferrer">
           <span class="government-link-name">${item.name}</span>
           <span class="government-link-detail">${item.detail}</span>
-          <span class="government-link-arrow" aria-hidden="true">${icon('arrow', 'ico ico-sm')}</span>
+          <span class="government-link-arrow" aria-hidden="true">${icon('external', 'ico ico-sm')}</span>
         </a></li>`;
       }).join('')}
     </ul>

@@ -1138,6 +1138,25 @@ body.nav-open {
   transform: translateY(-1px);
 }
 
+.authority-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.authority-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  color: var(--ink-600);
+}
+
+.authority-icon .ico {
+  width: 17px;
+  height: 17px;
+}
+
 .authority-code {
   font-size: 0.8rem;
   font-weight: 800;
@@ -1563,6 +1582,30 @@ body.nav-open {
 
 .visit-map {
   position: relative;
+}
+
+.office-showcase {
+  margin: 0 0 0.9rem;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.office-showcase img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 6.5;
+  object-fit: cover;
+  background: var(--tint);
+}
+
+.office-showcase figcaption {
+  padding: 0.55rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .map {
@@ -2430,6 +2473,18 @@ body.nav-open {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--red);
+}
+
+.checklist-toast {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  color: var(--ink-800);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------- service index */
@@ -3735,6 +3790,30 @@ body.nav-open {
   font-size: 0.69rem;
 }
 
+.assistant-lead-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ink-600);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.assistant-lead-consent input {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--red);
+}
+
+.assistant-backup-status {
+  margin: 0;
+  color: var(--ink-600);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
 .assistant-lead-submit,
 .assistant-handoff-link {
   justify-content: center;
@@ -4480,6 +4559,29 @@ body.nav-open {
 }
 
 @media (max-width: 600px) {
+  .checklist-actions > .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .checklist-actions > .checklist-hint {
+    flex-basis: 100%;
+  }
+
+  .quick-quote-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-quote-options label {
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .office-showcase img {
+    aspect-ratio: 16 / 8;
+  }
+
   .instagram-profile {
     grid-template-columns: 77px minmax(0, 1fr);
     grid-template-areas:

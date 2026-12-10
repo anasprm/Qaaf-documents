@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" fill="none">
+  <rect width="1200" height="500" fill="#F4F6F7"/>
+  <path d="M0 372h1200v128H0z" fill="#E5E9EC"/>
+  <path d="M130 119h940v253H130z" fill="#fff" stroke="#D7DEE3" stroke-width="8"/>
+  <path d="M130 119h940v71H130z" fill="#10293F"/>
+  <path d="M170 143h22v24h-22z" fill="#C8102E"/>
+  <path d="M181 148v14m-7-7h14" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+  <text x="212" y="164" fill="#fff" font-family="Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="2">QAAF DOCUMENTS CLEARING</text>
+  <path d="M177 222h290v120H177zM503 222h290v120H503z" fill="#EDF2F4" stroke="#D7DEE3" stroke-width="6"/>
+  <path d="M322 222v120M648 222v120M177 282h290M503 282h290" stroke="#D7DEE3" stroke-width="5"/>
+  <path d="M852 216h178v156H852z" fill="#F7F1EB" stroke="#D7DEE3" stroke-width="6"/>
+  <path d="M891 257h99v115h-99z" fill="#10293F"/>
+  <path d="M874 216h134v27H874z" fill="#C8102E"/>
+  <text x="941" y="236" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1">WELCOME</text>
+  <path d="M92 372h1016" stroke="#C8102E" stroke-width="8"/>
+  <circle cx="1077" cy="414" r="13" fill="#C8102E"/>
+  <path d="M1064 414h26m-13-13 13 13-13 13" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</svg>

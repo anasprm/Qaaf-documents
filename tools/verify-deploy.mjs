@@ -14,6 +14,9 @@ console.log('json: ok');
 if (vercelConfig.functions?.['api/chat.js']?.maxDuration !== 30) {
   problems.push('vercel.json: AI chat function configuration is missing');
 }
+if (vercelConfig.functions?.['api/lead.js']?.maxDuration !== 10) {
+  problems.push('vercel.json: opt-in lead backup function configuration is missing');
+}
 
 const pages = ['index.html', 'services.html', 'ar/index.html', 'ar/services.html'];
 const canon = [];
@@ -27,6 +30,26 @@ for (const p of pages) {
   else canon.push(canonical);
   hreflang.push(...[...html.matchAll(/hreflang="[^"]+" href="([^"]+)"/g)].map((m) => m[1]));
   if (!/<html lang="(en|ar)" dir="(ltr|rtl)">/.test(html)) dirs.push(p);
+}
+
+const homeHtml = read('dist/index.html');
+const business = JSON.parse(
+  homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || 'null',
+);
+if (
+  Number(business?.geo?.latitude) !== 25.276987 ||
+  Number(business?.geo?.longitude) !== 55.335831
+) {
+  problems.push('LocalBusiness geo-coordinates do not match the office location');
+}
+for (const tag of [
+  'property="og:title"',
+  'property="og:description"',
+  'property="og:image"',
+  'property="og:image:alt"',
+  'name="twitter:image"',
+]) {
+  if (!homeHtml.includes(tag)) problems.push(`homepage social metadata is missing ${tag}`);
 }
 
 const sitemap = read('dist/sitemap.xml');

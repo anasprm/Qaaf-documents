@@ -358,12 +358,12 @@
       }).format(new Date(Date.UTC(2020, 0, 1, hour - 4)));
 
     const updateOpenStatus = () => {
-      const parts = new Intl.DateTimeFormat('en-GB', {
+      const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Dubai',
         weekday: 'short',
         hour: '2-digit',
         minute: '2-digit',
-        hour12: false,
+        hourCycle: 'h23',
       }).formatToParts(new Date());
 
       const pick = (type) => (parts.find((part) => part.type === type) || {}).value || '';
@@ -374,31 +374,13 @@
       const CLOSE = 19 * 60;
       const openToday = day !== 'Sun';
       const isOpen = openToday && minutes >= OPEN && minutes < CLOSE;
-      const { open: openText, closed: closedText, closes, opens } = pills[0].dataset;
+      const { open: openText, closed: closedText, closes } = pills[0].dataset;
       let label;
 
       if (isOpen) {
         label = `${openText} · ${closes} ${formatBusinessTime(19)}`;
       } else {
-        let ahead = openToday && minutes < OPEN ? 0 : 1;
-
-        if (ahead) {
-          while (ahead < 8) {
-            const name = new Intl.DateTimeFormat('en-GB', {
-              timeZone: 'Asia/Dubai',
-              weekday: 'short',
-            }).format(new Date(Date.now() + ahead * 864e5));
-            if (name !== 'Sun') break;
-            ahead += 1;
-          }
-        }
-
-        const dayName = new Intl.DateTimeFormat(isArabic ? 'ar-AE' : 'en-GB', {
-          weekday: 'long',
-          timeZone: 'Asia/Dubai',
-        }).format(new Date(Date.now() + ahead * 864e5));
-
-        label = `${closedText} · ${opens} ${dayName} ${formatBusinessTime(9)}`;
+        label = closedText;
       }
 
       pills.forEach((pill) => {
@@ -453,6 +435,9 @@
     const groups = Array.from(checklist.querySelectorAll('[data-checklist-service]'));
     const counter = checklist.closest('.checklist-band').querySelector('[data-count]');
     const hint = checklist.querySelector('[data-hint]');
+    const copyButton = checklist.querySelector('[data-checklist-copy]');
+    const copyToast = checklist.querySelector('[data-copy-toast]');
+    let copyToastTimer = 0;
 
     const activeGroup = () =>
       groups.find((group) => group.dataset.checklistService === service.value);
@@ -470,6 +455,7 @@
         group.hidden = group.dataset.checklistService !== service.value;
       });
       if (hint) hint.hidden = true;
+      if (copyToast) copyToast.hidden = true;
       sync();
     };
 
@@ -490,11 +476,11 @@
 
     checklist.addEventListener('reset', () => {
       if (hint) hint.hidden = true;
+      if (copyToast) copyToast.hidden = true;
       window.setTimeout(setActiveGroup, 0);
     });
 
-    checklist.addEventListener('submit', (event) => {
-      event.preventDefault();
+    const selectedDocuments = () => {
       const group = activeGroup();
 
       if (!group) {
@@ -503,7 +489,7 @@
           hint.hidden = false;
         }
         service.focus();
-        return;
+        return null;
       }
 
       const picked = Array.from(
@@ -516,10 +502,13 @@
           hint.hidden = false;
         }
         group.querySelector('input[name="doc"]')?.focus();
-        return;
+        return null;
       }
 
-      const lines = [
+      if (hint) hint.hidden = true;
+      return {
+        group,
+        message: [
         `${checklist.dataset.msgTitle} ${service.selectedOptions[0].textContent.trim()}`,
         '',
         `${checklist.dataset.docsLabel}:`,
@@ -527,10 +516,54 @@
         ...picked.map((item) => `• ${item}`),
         '',
         checklist.dataset.msgTail,
-      ];
+        ].join('\n'),
+      };
+    };
+
+    const writeClipboard = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (error) {
+        if (typeof document.execCommand !== 'function') throw error;
+      }
+
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      const copied = document.execCommand('copy');
+      helper.remove();
+      if (!copied) throw new Error('Clipboard copy was rejected.');
+    };
+
+    copyButton?.addEventListener('click', async () => {
+      const selected = selectedDocuments();
+      if (!selected || !copyToast) return;
+
+      try {
+        await writeClipboard(selected.message);
+        copyToast.textContent = checklist.dataset.copySuccess;
+      } catch (error) {
+        copyToast.textContent = checklist.dataset.copyError;
+      }
+      copyToast.hidden = false;
+      window.clearTimeout(copyToastTimer);
+      copyToastTimer = window.setTimeout(() => {
+        copyToast.hidden = true;
+      }, 3_000);
+    });
+
+    checklist.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const selected = selectedDocuments();
+      if (!selected) return;
 
       window.open(
-        `https://wa.me/${checklist.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`,
+        `https://wa.me/${checklist.dataset.wa}?text=${encodeURIComponent(selected.message)}`,
         '_blank',
         'noopener',
       );
@@ -707,12 +740,21 @@
         id: 'assistant-lead-notes',
       });
 
+      const backupLabel = document.createElement('label');
+      backupLabel.className = 'assistant-lead-consent';
+      const backupChoice = document.createElement('input');
+      backupChoice.type = 'checkbox';
+      backupChoice.name = 'leadBackupConsent';
+      const backupText = document.createElement('span');
+      backupText.textContent = copy.backupConsent;
+      backupLabel.append(backupChoice, backupText);
+
       const submit = document.createElement('button');
       submit.type = 'submit';
       submit.className = 'btn btn-primary assistant-lead-submit';
       submit.textContent = copy.leadSubmit;
 
-      card.append(title, description, name.label, phone.label, notes.label, submit);
+      card.append(title, description, name.label, phone.label, notes.label, backupLabel, submit);
       flow.append(card);
 
       card.addEventListener('submit', (event) => {
@@ -756,15 +798,45 @@
         confirmationTitle.textContent = copy.successTitle;
         const confirmationText = document.createElement('p');
         confirmationText.textContent = copy.successBody;
+        const backupStatus = document.createElement('p');
+        backupStatus.className = 'assistant-backup-status';
+        backupStatus.setAttribute('role', 'status');
+        backupStatus.textContent = backupChoice.checked ? copy.backupPending : '';
+        backupStatus.hidden = !backupChoice.checked;
         const handoffLink = document.createElement('a');
         handoffLink.className = 'btn btn-primary assistant-handoff-link';
         handoffLink.href = whatsappUrl;
         handoffLink.target = '_blank';
         handoffLink.rel = 'noopener noreferrer';
         handoffLink.textContent = copy.handoff;
-        confirmation.append(confirmationTitle, confirmationText, handoffLink);
+        confirmation.append(confirmationTitle, confirmationText, backupStatus, handoffLink);
         flow.replaceChildren(confirmation);
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+        if (backupChoice.checked) {
+          fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              consent: true,
+              name: fullName,
+              phone: phone.field.value.trim(),
+              inquiry: lastQuestion,
+              notes: notesText,
+            }),
+          })
+            .then((response) => {
+              if (!response.ok) throw new Error('Lead backup request failed.');
+              return response.json();
+            })
+            .then(() => {
+              backupStatus.textContent = copy.backupSuccess;
+            })
+            .catch(() => {
+              backupStatus.textContent = copy.backupFailure;
+            });
+        }
       });
 
       name.field.focus();

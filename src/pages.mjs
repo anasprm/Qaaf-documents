@@ -55,7 +55,7 @@ ${breadcrumbs(lang, t, 'index')}
         <p class="hero-office-label">${icon('pin', 'ico ico-sm')}${t.home.officeCardLabel}</p>
         <span class="open-pill is-checking" data-open-status
           data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-          data-closes="${t.ui.closesAt}" data-opens="${t.ui.opensAt}">${t.ui.hours}</span>
+          data-closes="${t.ui.closesAt}">${t.ui.hours}</span>
       </div>
       <h2 id="office-card-title">${t.home.officeCardTitle}</h2>
       <p class="hero-office-description">${t.home.visitBody}</p>
@@ -266,7 +266,9 @@ ${breadcrumbs(lang, t, 'services')}
       data-docs-label="${escAttr(t.services.checklist.docsLabel)}"
       data-msg-tail="${escAttr(t.services.checklist.messageTail)}"
       data-hint-service="${escAttr(t.services.checklist.chooseService)}"
-      data-hint-docs="${escAttr(t.services.checklist.chooseDocument)}">
+      data-hint-docs="${escAttr(t.services.checklist.chooseDocument)}"
+      data-copy-success="${escAttr(t.services.checklist.copied)}"
+      data-copy-error="${escAttr(t.services.checklist.copyError)}">
       <label class="checklist-service">
         <span>${t.services.checklist.serviceLabel}</span>
         <select name="service" id="checklist-service" aria-controls="checklist-groups">
@@ -304,10 +306,14 @@ ${breadcrumbs(lang, t, 'services')}
 
       <div class="checklist-actions">
         <button class="btn btn-primary" type="submit">${icon('whatsapp', 'ico ico-sm')}${
-          t.services.checklist.cta
+          t.services.checklist.whatsappCta
+        }</button>
+        <button class="btn btn-ghost" type="button" data-checklist-copy>${icon('copy', 'ico ico-sm')}${
+          t.services.checklist.copyCta
         }</button>
         <button class="btn btn-ghost" type="reset">${t.services.checklist.clear}</button>
         <p class="checklist-hint" data-hint role="status" hidden></p>
+        <p class="checklist-toast" data-copy-toast role="status" aria-live="polite" hidden></p>
       </div>
     </form>
   </div>
@@ -516,7 +522,7 @@ ${breadcrumbs(lang, t, 'contact')}
         <h2>${t.contact.hoursTitle}</h2>
         <span class="open-pill is-checking" data-open-status
           data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-          data-closes="${t.ui.closesAt}" data-opens="${t.ui.opensAt}">${t.ui.hours}</span>
+          data-closes="${t.ui.closesAt}">${t.ui.hours}</span>
       </div>
       <table class="hours">
         <tbody>
