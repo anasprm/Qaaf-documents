@@ -3441,10 +3441,11 @@ body.nav-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: min(300px, calc(100vw - 24px));
+  height: 56px;
+  min-height: 56px;
   gap: 0.55rem;
-  max-width: min(390px, calc(100vw - 24px));
-  min-height: 48px;
-  padding: 0.7rem 1rem;
+  padding: 0.7rem 0.85rem;
   border: 1px solid var(--ink);
   border-radius: var(--radius-pill);
   color: #fff;
@@ -3453,20 +3454,38 @@ body.nav-open {
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.35;
-  text-align: start;
+  text-align: center;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .assistant-launcher:hover {
-  background: var(--red-800);
-  transform: translateY(-2px);
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-md);
+  transform: none;
+}
+
+.assistant-launcher:active {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: none;
+}
+
+.assistant-launcher:focus-visible {
+  outline: 3px solid rgba(200, 16, 46, 0.45);
+  outline-offset: 3px;
 }
 
 .assistant-launcher .ico {
   flex: 0 0 auto;
   color: #f0a3b0;
+}
+
+.assistant-launcher > span {
+  white-space: nowrap;
 }
 
 .assistant-panel {
@@ -4113,10 +4132,11 @@ body.nav-open {
   }
 
   .assistant-launcher {
-    max-width: calc(100vw - 24px);
-    min-height: 46px;
-    padding: 0.6rem 0.8rem;
-    font-size: 0.74rem;
+    width: min(300px, calc(100vw - 24px));
+    height: 56px;
+    min-height: 56px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.76rem;
   }
 }
 
