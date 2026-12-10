@@ -6,9 +6,14 @@
 - Dubai-time opening badge for Monday–Saturday, 09:00–19:00, with Sunday closed.
 - Service filtering, quote-only service cards, document checklist, and WhatsApp quote builders.
 - Corporate enquiry section, official authority links, and embedded office map.
+- Google Street View embed showing the building exterior, with Google attribution and an October
+  2022 capture date.
 - Clean URL redirects that preserve the existing `.html` pages and canonicals.
-- LocalBusiness structured data without unverified ratings or price claims.
-- No published unverified Instagram profile, review count, third phone number, or same-day guarantee.
+- A verified 5.0/5 Google rating from 16 reviews, linked to the exact Google Maps business profile.
+  Individual review quotes and `aggregateRating` structured data remain omitted.
+- Archived local campaign gallery, clearly labeled so old procedure or date information is not
+  presented as current.
+- No Instagram profile link, third phone number, or same-day guarantee.
 
 ## Deployment and integrations
 
@@ -28,11 +33,14 @@ the office entrance before making it the definitive customer route.
 ## Owner confirmations before handover
 
 - Confirm that `info@qaafdxb.ae` is active.
-- Confirm the office address, map pin, and DET licence number 1529320.
+- Confirm the office address, map pin, and DET licence number 1529320. The supplied address names
+  Al Habtoor Building; the Google listing and October 2022 Street View identify the building as
+  Abu Hail Centre, M10. Confirm these names refer to the same office.
 - Confirm Hindi/Urdu availability if those languages remain listed in company facts.
 - The site follows the owner-provided hours (Monday–Saturday 09:00–19:00; Sunday closed). Reconcile
   the conflicting 2GIS daily 09:00–21:00 listing.
-- Add review claims or social links only after verifying the current public source/profile.
+- Recheck the Google rating and review count when updating the website; Google showed 5.0 from 16
+  reviews when checked in December 2026. Individual review wording has not been republished.
 - Confirm Vercel environment configuration and test WhatsApp, optional webhook, and AI handoffs
   using non-sensitive test data.
 
@@ -51,5 +59,5 @@ Verified in this workspace:
   handoff were exercised. Required service selection and clipboard failure feedback were also
   checked.
 
-The browser checks used local preview content. Live Vercel variables, the external webhook, map
-pin accuracy, WhatsApp delivery and Gemini provider delivery remain owner-side checks.
+The browser checks used local preview content. Live Vercel variables, the external webhook, address
+naming confirmation, WhatsApp delivery and Gemini provider delivery remain owner-side checks.

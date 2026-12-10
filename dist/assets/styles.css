@@ -1614,19 +1614,34 @@ body.nav-open {
   box-shadow: var(--shadow-sm);
 }
 
-.office-showcase img {
+.office-showcase iframe {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 6.5;
-  object-fit: cover;
+  border: 0;
   background: var(--tint);
 }
 
 .office-showcase figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
   padding: 0.55rem 0.75rem;
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+.office-showcase figcaption a {
+  color: var(--red-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.office-showcase figcaption a:hover {
+  color: var(--red);
 }
 
 .map {
@@ -4435,6 +4450,74 @@ body.nav-open {
   border-block: 1px solid var(--line);
 }
 
+.service-gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 935px;
+  margin: 0 auto 20px;
+}
+
+.service-gallery-head h2 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+}
+
+.service-gallery-head p:not(.eyebrow) {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ink-600);
+  font-size: 0.9rem;
+}
+
+.gallery-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: fit-content;
+  max-width: 935px;
+  margin: 0 auto 22px;
+  padding: 12px 16px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.gallery-rating-stars {
+  color: var(--red);
+  letter-spacing: 0.08em;
+}
+
+.gallery-rating-score {
+  display: grid;
+  gap: 2px;
+}
+
+.gallery-rating-score strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.gallery-rating-score span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.gallery-rating > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red-700);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.gallery-rating > a:hover {
+  color: var(--red);
+}
+
 .instagram-profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 2fr;
@@ -4669,6 +4752,16 @@ body.nav-open {
 }
 
 @media (max-width: 600px) {
+  .service-gallery-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .gallery-rating {
+    width: 100%;
+  }
+
   .checklist-actions > .btn {
     flex: 1 1 100%;
     justify-content: center;

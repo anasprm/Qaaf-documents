@@ -57,8 +57,8 @@ const business = JSON.parse(
   homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || 'null',
 );
 if (
-  Number(business?.geo?.latitude) !== 25.276987 ||
-  Number(business?.geo?.longitude) !== 55.335831
+  Number(business?.geo?.latitude) !== 25.2783594 ||
+  Number(business?.geo?.longitude) !== 55.3461074
 ) {
   problems.push('LocalBusiness geo-coordinates do not match the office location');
 }

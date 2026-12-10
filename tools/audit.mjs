@@ -65,8 +65,14 @@ for (const file of html) {
     if (cards.some((card) => !/class="service-price">[^<]+<\/span>/.test(card))) {
       add('one or more service cards are missing quote-only pricing labels');
     }
-    if (/@qaafdocumentsclearing|5\.0|16 Google reviews/i.test(src)) {
-      add('contains unverified social or review claims');
+    if (/@qaafdocumentsclearing/i.test(src)) {
+      add('contains an unverified social profile');
+    }
+    if (
+      !src.includes('class="gallery-rating"') ||
+      !src.includes('ChIJewTn7xldXz4RQISoUL0HO9c')
+    ) {
+      add('verified Google rating is missing its business-profile link');
     }
   }
 

@@ -357,15 +357,58 @@ export const sectionHead = (eyebrow, title, lede = '') => `
   ${lede ? `<p class="section-lede">${lede}</p>` : ''}
 </div>`;
 
+const POSTERS = [
+  '1.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '8.jpg', '9.jpg',
+  'b.jpg', 'c.jpg', 'e.jpg', 'f.jpg', 'g.jpg', 'h.jpg', 'i.jpg',
+  'images.jpg', 'j.jpg', 'v.jpg',
+];
+
 export const serviceUpdates = (lang, t) => `
-<section class="posters-band service-updates">
-  <div class="wrap service-updates-inner">
-    <div>
-      <p class="eyebrow">${t.home.socialTitle}</p>
-      <h2>${lang === 'ar' ? site.nameAr : site.name}</h2>
-      <p>${t.home.socialBody}</p>
+<section class="posters-band instagram-gallery service-gallery" id="gallery">
+  <div class="wrap">
+    <div class="service-gallery-head">
+      <div>
+        <p class="eyebrow">${t.home.socialTitle}</p>
+        <h2>${lang === 'ar' ? site.nameAr : site.name}</h2>
+        <p>${t.home.socialBody}</p>
+      </div>
+      <a class="btn btn-ghost" href="${href('services', lang, lang)}">${t.home.socialCta}${icon('arrow', 'ico ico-sm')}</a>
     </div>
-    <a class="btn btn-ghost" href="${href('services', lang, lang)}">${t.home.socialCta}${icon('arrow', 'ico ico-sm')}</a>
+    <div class="gallery-rating">
+      <span class="gallery-rating-stars" aria-hidden="true">★★★★★</span>
+      <div class="gallery-rating-score">
+        <strong>${t.home.ratingValue}</strong>
+        <span>${t.home.ratingReviews}</span>
+      </div>
+      <a href="${site.maps}" target="_blank" rel="noopener noreferrer">${t.home.ratingCta}${icon(
+        'arrow',
+        'ico ico-sm',
+      )}</a>
+    </div>
+    <div class="instagram-grid" role="group" aria-label="${t.home.socialTitle}">
+      ${POSTERS.map((file, i) => `
+        <button class="instagram-post" type="button" data-post-open data-index="${i + 1}"
+          data-src="${asset(lang, `posters/${file}`)}"
+          data-alt="${t.home.galleryItemLabel} ${i + 1}"
+          aria-label="${t.home.galleryItemLabel} ${i + 1}">
+          <img src="${asset(lang, `posters/${file}`)}" alt="" loading="lazy" decoding="async">
+          <span class="instagram-post-open" aria-hidden="true">${icon('search')}</span>
+        </button>`).join('').trim()}
+    </div>
+    <dialog class="instagram-dialog" aria-label="${t.home.galleryDialogLabel}">
+      <form method="dialog" class="instagram-dialog-bar">
+        <span>${lang === 'ar' ? site.nameAr : site.name}</span>
+        <button class="instagram-dialog-close" type="submit" aria-label="${t.nav.close}">${icon('close')}</button>
+      </form>
+      <img class="instagram-dialog-image" alt="">
+      <div class="instagram-dialog-footer">
+        <span class="instagram-dialog-count"></span>
+        <a href="${site.maps}" target="_blank" rel="noopener noreferrer">${t.home.ratingCta}${icon(
+          'arrow',
+          'ico ico-sm',
+        )}</a>
+      </div>
+    </dialog>
   </div>
 </section>`;
 
@@ -462,8 +505,12 @@ export const visitBlock = (t, lang) => {
     </div>
     <div class="visit-map">
       <figure class="office-showcase">
-        <img src="${asset(lang, 'office-placeholder.svg')}" alt="${esc(t.home.officeShowcaseAlt)}" loading="lazy" decoding="async">
-        <figcaption>${t.home.officeShowcaseCaption}</figcaption>
+        <iframe src="${site.streetViewEmbed}" title="${esc(t.home.officeShowcaseAlt)}"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption>
+          <span>${t.home.officeShowcaseCaption}</span>
+          <a href="${site.streetViewUrl}" target="_blank" rel="noopener noreferrer">${t.home.officeShowcaseLink}</a>
+        </figcaption>
       </figure>
       ${embed}
     </div>

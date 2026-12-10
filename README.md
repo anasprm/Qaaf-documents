@@ -133,6 +133,6 @@ Internal links are prefetched on hover/focus, and navigating inside the site use
 - Office address and Google Maps pin.
 - Licence number 1529320 (DET) is displayed in the footer.
 - Verify `GEMINI_API_KEY` and, if used, `LEAD_WEBHOOK_URL` in Vercel without exposing their values.
-- Review/rating claims and the Instagram link are intentionally omitted until the owner verifies
-  their current source and profile. Urgent or express requests are described without a timing
-  guarantee.
+- The Google Maps listing was checked at 5.0 from 16 reviews; the site links the aggregate rating
+  to that listing. Individual review quotes and an Instagram profile link are not published.
+  Urgent or express requests are described without a timing guarantee.
