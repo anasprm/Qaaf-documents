@@ -84,8 +84,16 @@
       root.classList.remove('is-entering');
       root.classList.add('is-leaving');
       window.clearTimeout(leaveTimer);
+      event.preventDefault();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setTimeout(() => {
+          location.href = url.href;
+        }, 140);
+      } else {
+        location.href = url.href;
+      }
       // If the navigation never happens, bring the page back.
-      leaveTimer = window.setTimeout(() => root.classList.remove('is-leaving'), 1400);
+      leaveTimer = window.setTimeout(() => root.classList.remove('is-leaving'), 1800);
     });
 
     // Back/forward restore: drop any veil state left behind.
@@ -976,7 +984,7 @@
               batch.set(parent, n + 1);
 
               if (n > 0) {
-                entry.target.style.setProperty('--reveal-delay', `${Math.min(n, 5) * 60}ms`);
+                entry.target.style.setProperty('--reveal-delay', `${Math.min(n, 3) * 40}ms`);
               }
 
               entry.target.classList.add('is-revealed');
