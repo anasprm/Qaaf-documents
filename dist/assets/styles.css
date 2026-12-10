@@ -3218,10 +3218,6 @@ body.nav-open {
   margin-bottom: 1rem;
 }
 
-.footer-brand .brand-mark {
-  filter: brightness(0) invert(1);
-}
-
 .footer-brand p {
   font-size: 0.86rem;
   line-height: 1.65;
