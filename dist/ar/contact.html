@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="../assets/favicon-192.png">
 <link rel="preload" href="../assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/fonts-ar.css?v=60db4fc1f711">
+<link rel="stylesheet" href="../assets/fonts-ar.css?v=543b350479a9">
 <script>
   (function () {
     var root = document.documentElement;
@@ -42,8 +42,8 @@
     } catch (error) {}
   })();
 </script>
-<link rel="stylesheet" href="../assets/styles.css?v=60db4fc1f711">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://qaafdocuments.vercel.app/#business","name":"قاف لتخليص المعاملات","alternateName":"Qaaf Documents Clearing Services","description":"مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة، دبي.","url":"https://qaafdocuments.vercel.app/ar","telephone":["+971 4 553 3042","+971 52 111 3478"],"email":"info@qaafdxb.ae","image":"https://qaafdocuments.vercel.app/assets/og-image.png","priceRange":"$$","currenciesAccepted":"AED","address":{"@type":"PostalAddress","streetAddress":"Shop M10, Mezzanine, Al Habtoor Building, 257-261 Abu Hail Street","addressLocality":"Hor Al Anz East, Deira, Dubai","addressRegion":"Dubai","addressCountry":"AE"},"geo":{"@type":"GeoCoordinates","latitude":25.285869,"longitude":55.328174},"hasMap":"https://www.google.com/maps/search/?api=1&query=Qaaf+Documents+Clearing+Services+Abu+Hail+Deira+Dubai","areaServed":[{"@type":"AdministrativeArea","name":"Hor Al Anz"},{"@type":"AdministrativeArea","name":"Abu Hail"},{"@type":"AdministrativeArea","name":"Deira"},{"@type":"AdministrativeArea","name":"Dubai"}],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"},"sameAs":["https://www.instagram.com/qaafdocumentsclearing/"],"identifier":"DET 1529320","knowsLanguage":["ar","en","hi","ur"]}</script>
+<link rel="stylesheet" href="../assets/styles.css?v=543b350479a9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://qaafdocuments.vercel.app/#business","name":"قاف لتخليص المعاملات","alternateName":"Qaaf Documents Clearing Services","description":"مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة، دبي.","url":"https://qaafdocuments.vercel.app/ar","telephone":"+97145533042","email":"info@qaafdxb.ae","image":"https://qaafdocuments.vercel.app/assets/og-image.png","priceRange":"$$","currenciesAccepted":"AED","address":{"@type":"PostalAddress","streetAddress":"Shop M10, Mezzanine, Al Habtoor Building, 257-261 Abu Hail Street","addressLocality":"Hor Al Anz East, Deira, Dubai","addressRegion":"Dubai","addressCountry":"AE"},"geo":{"@type":"GeoCoordinates","latitude":25.285869,"longitude":55.328174},"hasMap":"https://www.google.com/maps/search/?api=1&query=Qaaf+Documents+Clearing+Services+Abu+Hail+Deira+Dubai","areaServed":[{"@type":"AdministrativeArea","name":"Hor Al Anz"},{"@type":"AdministrativeArea","name":"Abu Hail"},{"@type":"AdministrativeArea","name":"Deira"},{"@type":"AdministrativeArea","name":"Dubai"}],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"},"aggregateRating":{"@type":"AggregateRating","ratingValue":5,"reviewCount":16,"bestRating":5,"worstRating":1},"sameAs":["https://www.instagram.com/qaafdocumentsclearing/"],"identifier":"DET 1529320","knowsLanguage":["ar","en","hi","ur"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://qaafdocuments.vercel.app/ar"},{"@type":"ListItem","position":2,"name":"اتصل بنا","item":"https://qaafdocuments.vercel.app/ar/contact.html"}]}</script>
 </head>
 <body class="page-contact">
@@ -96,9 +96,9 @@
     <div class="contact-info">
       <div class="contact-hours-head">
         <h2>ساعات العمل</h2>
-        <span class="open-pill" data-open-status
-          data-open="مفتوح الآن" data-closed="مغلق"
-          data-closes="يغلق" data-opens="يفتح">9:00 – 19:00</span>
+        <span class="open-pill is-checking" data-open-status
+          data-open="مفتوح الآن" data-closed="مغلق الآن"
+          data-closes="يغلق" data-opens="يفتح">ساعات العمل</span>
       </div>
       <table class="hours">
         <tbody>
@@ -134,11 +134,20 @@
         </select>
       </label>
       <label>
+        <span>تاريخ الزيارة المفضّل (اختياري)</span>
+        <input type="date" name="visitDate" aria-describedby="visit-date-error" data-error="اختر اليوم أو تاريخاً لاحقاً.">
+        <span class="field-error" id="visit-date-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>وقت الزيارة المفضّل (اختياري)</span>
+        <input type="time" name="visitTime">
+      </label>
+      <label>
         <span>التفاصيل</span>
         <textarea name="message" rows="4" placeholder="مثال: تجديد تأشيرة زوجتي، والإقامة تنتهي بعد أسبوعين."></textarea>
       </label>
       <button class="btn btn-primary btn-block" type="submit"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.8c2.17 0 4.2.84 5.73 2.38a8.06 8.06 0 0 1 2.38 5.73c0 4.47-3.64 8.11-8.12 8.11a8.2 8.2 0 0 1-4.15-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.06 8.06 0 0 1-1.24-4.28c0-4.47 3.64-8.1 8.18-8.1Zm-3.3 3.63c-.16 0-.42.06-.64.3-.22.25-.84.83-.84 2.02 0 1.19.86 2.34.98 2.5.12.16 1.66 2.65 4.1 3.61 2.03.8 2.44.64 2.88.6.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46Z"/></g></svg>أرسل على واتساب</button>
-      <p class="form-note">هذا النموذج يفتح واتساب مع بياناتك جاهزة. لا يتم تخزين أي شيء على هذا الموقع.</p>
+      <p class="form-note">التاريخ والوقت المفضّلان طلب وليسا موعداً مؤكداً. سنؤكد التوفر عبر واتساب. هذا النموذج يفتح واتساب مع بياناتك جاهزة. لا يتم تخزين أي شيء على هذا الموقع.</p>
     </form>
   </div>
 </section>
@@ -201,11 +210,48 @@
   <a class="float-btn float-call" href="tel:+97145533042" aria-label="اتصل 04 553 3042">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3Z"/></g></svg>
   </a>
-  <a class="float-btn float-wa" href="https://wa.me/971521113478?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%82%D8%A7%D9%81%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1." target="_blank" rel="noopener" aria-label="اطلب عرض سعر على واتساب">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.8c2.17 0 4.2.84 5.73 2.38a8.06 8.06 0 0 1 2.38 5.73c0 4.47-3.64 8.11-8.12 8.11a8.2 8.2 0 0 1-4.15-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.06 8.06 0 0 1-1.24-4.28c0-4.47 3.64-8.1 8.18-8.1Zm-3.3 3.63c-.16 0-.42.06-.64.3-.22.25-.84.83-.84 2.02 0 1.19.86 2.34.98 2.5.12.16 1.66 2.65 4.1 3.61 2.03.8 2.44.64 2.88.6.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46Z"/></g></svg><span>اطلب عرض سعر على واتساب</span>
+  <a class="float-btn float-wa" href="https://wa.me/971521113478?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%82%D8%A7%D9%81%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1." target="_blank" rel="noopener noreferrer" aria-label="تحدث معنا على واتساب" title="تحدث معنا على واتساب" data-tooltip="تحدث معنا على واتساب">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.8c2.17 0 4.2.84 5.73 2.38a8.06 8.06 0 0 1 2.38 5.73c0 4.47-3.64 8.11-8.12 8.11a8.2 8.2 0 0 1-4.15-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.06 8.06 0 0 1-1.24-4.28c0-4.47 3.64-8.1 8.18-8.1Zm-3.3 3.63c-.16 0-.42.06-.64.3-.22.25-.84.83-.84 2.02 0 1.19.86 2.34.98 2.5.12.16 1.66 2.65 4.1 3.61 2.03.8 2.44.64 2.88.6.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46Z"/></g></svg><span>تحدث معنا على واتساب</span>
   </a>
 </div>
+
+<div class="qaaf-assistant" data-assistant data-wa="971521113478"
+  data-language="ar" data-copy="{&quot;launcher&quot;:&quot;اسأل مساعد قاف الذكي · التأشيرات والعلاقات الحكومية&quot;,&quot;title&quot;:&quot;مساعد قاف الذكي للطباعة والعلاقات الحكومية&quot;,&quot;subtitle&quot;:&quot;متاح على مدار الساعة · العربية والإنجليزية&quot;,&quot;assistantName&quot;:&quot;مساعد قاف الذكي&quot;,&quot;you&quot;:&quot;أنت&quot;,&quot;close&quot;:&quot;إغلاق المساعد&quot;,&quot;conversation&quot;:&quot;محادثة المساعد&quot;,&quot;privacy&quot;:&quot;إرشادات عامة فقط. لا تشارك أرقام جواز السفر أو الهوية الإماراتية أو رموز التحقق أو بيانات الدفع، ولا ترفع مستندات. تُرسل الرسائل إلى Google Gemini لإنشاء الردود؛ ولا يحفظ هذا الموقع سجل المحادثة.&quot;,&quot;intro&quot;:&quot;اسأل عن معاملاتك أو اختر أحد الأسئلة:&quot;,&quot;startersLabel&quot;:&quot;أسئلة مقترحة&quot;,&quot;starters&quot;:[&quot;أريد إلغاء عقد العمل، ما المطلوب؟&quot;,&quot;ما المستندات المطلوبة لإحضار عائلتي إلى دبي؟&quot;,&quot;كيف أجدد الهوية الإماراتية؟&quot;],&quot;inputLabel&quot;:&quot;سؤالك&quot;,&quot;placeholder&quot;:&quot;اسأل عن التأشيرات أو الهوية أو العمل أو الرخص أو التصديق&quot;,&quot;send&quot;:&quot;إرسال&quot;,&quot;thinking&quot;:&quot;مساعد قاف يجهّز الرد…&quot;,&quot;yes&quot;:&quot;نعم، تولّوا المعاملة من أجلي&quot;,&quot;another&quot;:&quot;أريد طرح سؤال آخر&quot;,&quot;leadTitle&quot;:&quot;لنتواصل معك من قاف&quot;,&quot;leadDescription&quot;:&quot;أدخل بياناتك إذا رغبت بمتابعة فريقنا معك. لن تُضاف إلى رسالة واتساب إلا عند اختيارك إرسالها.&quot;,&quot;fullName&quot;:&quot;الاسم الكامل&quot;,&quot;phone&quot;:&quot;رقم الهاتف المتحرك / واتساب في الإمارات&quot;,&quot;phonePlaceholder&quot;:&quot;05X XXX XXXX أو +971 5X XXX XXXX&quot;,&quot;notes&quot;:&quot;طريقة التواصل أو الوقت أو ملاحظات (اختياري)&quot;,&quot;notesPlaceholder&quot;:&quot;مثال: اتصلوا بي بعد الخامسة مساءً&quot;,&quot;nameError&quot;:&quot;أدخل الاسم في حرفين على الأقل.&quot;,&quot;phoneError&quot;:&quot;أدخل رقم هاتف متحرك إماراتي صالحاً.&quot;,&quot;leadSubmit&quot;:&quot;جهّز رسالة واتساب&quot;,&quot;error&quot;:&quot;تعذّر على المساعد الرد الآن. حاول مجدداً أو تواصل مع فريقنا عبر واتساب.&quot;,&quot;support&quot;:&quot;راسل قاف على واتساب&quot;,&quot;supportMessage&quot;:&quot;مرحباً قاف، أحتاج مساعدة في معاملة حكومية في الإمارات.&quot;,&quot;successTitle&quot;:&quot;بياناتك جاهزة للإرسال&quot;,&quot;successBody&quot;:&quot;من المفترض أن يفتح واتساب في نافذة جديدة. إن لم يفتح، استخدم الزر أدناه.&quot;,&quot;handoff&quot;:&quot;افتح واتساب للتواصل مع فريقنا الآن&quot;,&quot;nameLabel&quot;:&quot;الاسم&quot;,&quot;phoneLabel&quot;:&quot;الهاتف&quot;,&quot;inquiryLabel&quot;:&quot;الاستفسار&quot;,&quot;notesLabel&quot;:&quot;ملاحظات&quot;,&quot;noNotes&quot;:&quot;لا توجد&quot;,&quot;handoffClosing&quot;:&quot;مرحباً فريق قاف، تحدثت مع مساعد الموقع وأرغب في متابعة هذه المعاملة.&quot;}">
+  <button class="assistant-launcher" type="button" aria-controls="assistant-panel"
+    aria-expanded="false">
+    <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5.5 3.5V18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v11h4.5v1.9L11.5 16H20V5H4Zm3 3h10v2H7V8Zm0 4h7v2H7v-2Z"/></g></svg><span>اسأل مساعد قاف الذكي · التأشيرات والعلاقات الحكومية</span>
+  </button>
+  <section class="assistant-panel" id="assistant-panel" role="region"
+    aria-labelledby="assistant-title" hidden>
+    <header class="assistant-header">
+      <div>
+        <h2 id="assistant-title">مساعد قاف الذكي للطباعة والعلاقات الحكومية</h2>
+        <p>متاح على مدار الساعة · العربية والإنجليزية</p>
+      </div>
+      <button class="assistant-close" type="button" aria-label="إغلاق المساعد">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4l-5.6 5.6L19 17.6 17.6 19 12 13.4 6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></g></svg>
+      </button>
+    </header>
+    <p class="assistant-privacy">إرشادات عامة فقط. لا تشارك أرقام جواز السفر أو الهوية الإماراتية أو رموز التحقق أو بيانات الدفع، ولا ترفع مستندات. تُرسل الرسائل إلى Google Gemini لإنشاء الردود؛ ولا يحفظ هذا الموقع سجل المحادثة.</p>
+    <div class="assistant-log" role="log" aria-live="polite" aria-relevant="additions"
+      aria-label="محادثة المساعد"></div>
+    <div class="assistant-starters" aria-label="أسئلة مقترحة">
+      <p>اسأل عن معاملاتك أو اختر أحد الأسئلة:</p>
+      <button type="button" data-assistant-prompt="أريد إلغاء عقد العمل، ما المطلوب؟">أريد إلغاء عقد العمل، ما المطلوب؟</button><button type="button" data-assistant-prompt="ما المستندات المطلوبة لإحضار عائلتي إلى دبي؟">ما المستندات المطلوبة لإحضار عائلتي إلى دبي؟</button><button type="button" data-assistant-prompt="كيف أجدد الهوية الإماراتية؟">كيف أجدد الهوية الإماراتية؟</button>
+    </div>
+    <form class="assistant-compose" data-assistant-form novalidate>
+      <label class="assistant-visually-hidden" for="assistant-question">سؤالك</label>
+      <textarea id="assistant-question" name="question" rows="2" maxlength="2000" dir="auto"
+        placeholder="اسأل عن التأشيرات أو الهوية أو العمل أو الرخص أو التصديق" required></textarea>
+      <button class="assistant-send" type="submit" aria-label="إرسال">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M13.2 5.6 11.8 7l4.1 4.1H4v2h11.9L11.8 17l1.4 1.4L20 11.6l-6.8-6Z"/></g></svg>
+      </button>
+    </form>
+    <p class="assistant-status" data-assistant-status role="status" aria-live="polite" hidden></p>
+    <div class="assistant-flow" data-assistant-flow></div>
+  </section>
+</div>
 <div class="page-veil" aria-hidden="true"></div>
-<script src="../assets/main.js?v=60db4fc1f711" defer></script>
+<script src="../assets/main.js?v=543b350479a9" defer></script>
 </body>
 </html>

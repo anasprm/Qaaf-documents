@@ -6,10 +6,14 @@ const uniq = (arr) => [...new Set(arr)];
 const origin = `https://${site.domain}`;
 const problems = [];
 
-JSON.parse(read('vercel.json'));
+const vercelConfig = JSON.parse(read('vercel.json'));
 JSON.parse(read('dist/vercel.json'));
 JSON.parse(read('dist/site.webmanifest'));
 console.log('json: ok');
+
+if (vercelConfig.functions?.['api/chat.js']?.maxDuration !== 30) {
+  problems.push('vercel.json: AI chat function configuration is missing');
+}
 
 const pages = ['index.html', 'services.html', 'ar/index.html', 'ar/services.html'];
 const canon = [];

@@ -1,19 +1,24 @@
 # Qaaf Documents Clearing Services — website
 
-Bilingual (English / Arabic, RTL) static site for Qaaf Documents Clearing Services,
-Shop M10, Al Habtoor Building, Abu Hail Street, Hor Al Anz East, Deira, Dubai.
+Bilingual (English / Arabic, RTL) site for Qaaf Documents Clearing Services, Shop M10,
+Al Habtoor Building, Abu Hail Street, Hor Al Anz East, Deira, Dubai.
 
 - 8 pages × 2 languages + 2 not-found pages
-- Zero dependencies, no database, no build framework
-- Every form and checklist opens a pre-filled WhatsApp message — no backend needed
+- Zero dependencies and no database; static pages plus one Vercel serverless function
+- Forms and checklists hand off to WhatsApp; the optional AI assistant uses Gemini through `/api/chat`
+- Service-specific document checklists, quick quotes, official portal links and corporate enquiries
+- Bilingual AI Typing & PRO Assistant with user-confirmed WhatsApp lead handoff
 
 ## Build
 
 ```bash
 node build.mjs          # or: npm run build
+npm test                # API validation and provider request tests
 ```
 
-Writes the complete site to `dist/`. The folder is self-contained: upload it anywhere.
+Writes the static pages and assets to `dist/`. The AI endpoint remains in the project-root
+`api/` directory, so deploy the project root to Vercel to use the assistant. Uploading only
+`dist/` to a static host will keep the brochure pages but not the AI endpoint.
 
 ## Preview locally
 
@@ -49,7 +54,31 @@ All three checks should print a clean result before publishing.
 
 `vercel.json` at the project root configures the build, asset caching, redirects and
 security headers. `dist/vercel.json` carries the same hosting rules so the folder can
-also be dragged into Vercel on its own.
+also be dragged into Vercel on its own for the static site only.
+
+### Configure the AI assistant
+
+The assistant uses Gemini 2.5 Flash from a Vercel serverless function. The API key is
+read only by `/api/chat`; it is never included in browser code. No chat or lead database
+is used. Visitors' chat messages are sent to Google Gemini for answers. Lead details are
+sent to Qaaf only when the visitor chooses the WhatsApp handoff.
+
+The endpoint validates request sizes and applies a lightweight limit of 20 requests per
+minute per warm function instance. This is not a global spending cap; set usage limits
+for the Gemini project and enable Vercel Firewall rate limiting if stronger abuse
+protection is needed.
+
+1. Create a Gemini API key in Google AI Studio.
+2. In Vercel, open the project **Settings → Environment Variables**. Add
+   `GEMINI_API_KEY` and paste the key. Select the environments you use (Production,
+   Preview, and Development as needed). `.env.example` documents the variable name;
+   never commit the real key.
+3. Save the variable and redeploy so the serverless function receives it. Open the
+   deployed site, ask a sample question, and verify that the assistant can reply.
+
+For local serverless testing, use the Vercel CLI (`vercel dev`) from the project root;
+`npm run serve` serves the static preview only. If you use a local `.env.local`, keep it
+private and do not commit it.
 
 ## Deploy to Hostinger / Apache
 
@@ -66,7 +95,8 @@ HTTPS, drops `www`, enables compression/caching and routes unknown URLs to `404.
 | Page structure / sections | `src/pages.mjs` |
 | Header, footer, head tags, schema | `src/layout.mjs` |
 | Design, motion, breakpoints | `src/assets/styles.css` |
-| Interactions (nav, forms, checklist, open status) | `src/assets/main.js` |
+| Interactions (nav, quick quote, checklists, AI chat and lead handoff, search, Dubai-time hours) | `src/assets/main.js` |
+| Gemini serverless endpoint | `api/chat.js` |
 | Hosting rules | `build.mjs` → `HTACCESS`, `VERCEL`, `MANIFEST` |
 
 Rebuild after any change.

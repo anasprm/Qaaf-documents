@@ -56,7 +56,7 @@ const pageUrl = (id, lang) => `${siteUrl}${pagePath(id, lang)}`;
 
 const businessLd = (lang) => ({
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'LocalBusiness',
   '@id': `${siteUrl}/#business`,
   name: lang === 'ar' ? site.nameAr : site.name,
   alternateName: lang === 'ar' ? site.name : site.nameAr,
@@ -65,7 +65,7 @@ const businessLd = (lang) => ({
       ? 'مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة، دبي.'
       : 'Licensed documents clearing and typing centre in Hor Al Anz, Deira, Dubai.',
   url: pageUrl('index', lang),
-  telephone: [site.phoneLandline, site.phoneMobile],
+  telephone: site.phoneLandlineHref,
   email: site.email,
   image: `${siteUrl}/assets/og-image.png`,
   priceRange: '$$',
@@ -88,6 +88,13 @@ const businessLd = (lang) => ({
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     opens: '09:00',
     closes: '19:00',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: 5,
+    reviewCount: 16,
+    bestRating: 5,
+    worstRating: 1,
   },
   sameAs: [site.instagram],
   identifier: `DET ${site.licence}`,

@@ -19,6 +19,10 @@ await walk(dist);
 const html = files.filter((f) => f.endsWith('.html'));
 const problems = [];
 const report = [];
+const clientScript = await readFile(join(dist, 'assets', 'main.js'), 'utf8');
+if (/GEMINI_API_KEY|x-goog-api-key|generativelanguage\.googleapis\.com/i.test(clientScript)) {
+  problems.push('client JavaScript contains Gemini server credentials or endpoint details');
+}
 const exists = async (p) => {
   try {
     return (await stat(p)).isFile();
@@ -34,6 +38,10 @@ for (const file of html) {
   documents.push(file);
   const add = (msg) => problems.push(`${rel}: ${msg}`);
 
+  if (!/<div class="qaaf-assistant" data-assistant\b/.test(src)) {
+    add('AI assistant widget is missing');
+  }
+
   // template leakage
   for (const bad of ['undefined', 'NaN', '[object Object]', '${']) {
     if (src.includes(bad)) add(`contains "${bad}"`);
@@ -42,6 +50,13 @@ for (const file of html) {
   // structure
   const h1 = src.match(/<h1[\s>]/g) || [];
   if (h1.length !== 1) add(`expected 1 <h1>, found ${h1.length}`);
+  if (/<img\b[^>]*\bsrc=["']\/["']/i.test(src)) add('image source points to the site root');
+  if (
+    rel === 'index.html' &&
+    !/<p\b[^>]*data-service-empty(?=[\s>])[^>]*\shidden(?:\s|>)/i.test(src)
+  ) {
+    add('service filter empty-state is not hidden by default');
+  }
 
   const lang = src.match(/<html lang="([^"]+)"/)?.[1];
   const dir = src.match(/<html lang="[^"]+" dir="([^"]+)"/)?.[1];
@@ -94,11 +109,22 @@ for (const file of html) {
 
   // json-ld
   const blocks = [...src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const jsonLdItems = [];
   for (const block of blocks) {
     try {
-      JSON.parse(block[1]);
+      jsonLdItems.push(JSON.parse(block[1]));
     } catch {
       add('invalid JSON-LD');
+    }
+  }
+  if (rel === 'index.html') {
+    const business = jsonLdItems.find((item) => item['@type'] === 'LocalBusiness');
+    if (!business) add('LocalBusiness JSON-LD is missing');
+    if (
+      Number(business?.aggregateRating?.ratingValue) !== 5 ||
+      Number(business?.aggregateRating?.reviewCount) !== 16
+    ) {
+      add('LocalBusiness aggregate rating is missing or incorrect');
     }
   }
 

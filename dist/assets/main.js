@@ -128,11 +128,29 @@
   const form = document.getElementById('quote-form');
 
   if (form) {
-    const fields = ['name', 'phone'];
+    const fields = ['name', 'phone', 'visitDate'];
+    const visitDate = form.elements.visitDate;
+
+    const setVisitDateMinimum = () => {
+      if (!visitDate) return;
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Dubai',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(new Date());
+      const part = (type) => parts.find((item) => item.type === type)?.value || '';
+      visitDate.min = `${part('year')}-${part('month')}-${part('day')}`;
+    };
+
+    setVisitDateMinimum();
 
     const errorFor = (field) => {
       const value = field.value.trim();
       if (field.name === 'name') return value.length < 2 ? field.dataset.error : '';
+      if (field.name === 'visitDate') {
+        return value && value < field.min ? field.dataset.error : '';
+      }
 
       const digits = value
         .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x660))
@@ -174,6 +192,7 @@
     form.addEventListener('submit', (event) => {
       event.preventDefault();
 
+      setVisitDateMinimum();
       const firstInvalid = validate();
       if (firstInvalid) {
         firstInvalid.focus();
@@ -191,6 +210,8 @@
             `الاسم: ${get('name')}`,
             `الهاتف: ${get('phone')}`,
             `الخدمة: ${get('service')}`,
+            get('visitDate') ? `تاريخ الزيارة المفضّل: ${get('visitDate')}` : '',
+            get('visitTime') ? `وقت الزيارة المفضّل: ${get('visitTime')}` : '',
             get('message') ? `التفاصيل: ${get('message')}` : '',
           ]
         : [
@@ -199,12 +220,66 @@
             `Name: ${get('name')}`,
             `Phone: ${get('phone')}`,
             `Service: ${get('service')}`,
+            get('visitDate') ? `Preferred visit date: ${get('visitDate')}` : '',
+            get('visitTime') ? `Preferred visit time: ${get('visitTime')}` : '',
             get('message') ? `Details: ${get('message')}` : '',
           ];
 
       const text = lines.filter(Boolean).join('\n');
       const number = form.dataset.wa || '971521113478';
       window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  }
+
+  /* ----------------------------------------------------------- quick quote */
+  const quickQuote = document.getElementById('quick-quote');
+
+  if (quickQuote) {
+    const nameField = quickQuote.elements.name;
+    const serviceField = quickQuote.elements.service;
+    const nameError = quickQuote.querySelector('#quick-quote-name-error');
+    const serviceError = quickQuote.querySelector('#quick-quote-service-error');
+
+    const validateName = () => {
+      const message =
+        nameField.value.trim().length < 2 ? nameField.dataset.error : '';
+      nameField.setAttribute('aria-invalid', String(Boolean(message)));
+      nameError.textContent = message;
+      nameError.hidden = !message;
+      return Boolean(message);
+    };
+
+    nameField.addEventListener('input', () => {
+      if (nameField.getAttribute('aria-invalid') === 'true') validateName();
+    });
+
+    serviceField.addEventListener('change', () => {
+      serviceField.removeAttribute('aria-invalid');
+      serviceError.textContent = '';
+      serviceError.hidden = true;
+    });
+
+    quickQuote.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalidName = validateName();
+      const invalidService = !serviceField.value;
+      serviceField.setAttribute('aria-invalid', String(invalidService));
+      serviceError.textContent = invalidService ? serviceField.dataset.error : '';
+      serviceError.hidden = !invalidService;
+
+      if (invalidName || invalidService) {
+        (invalidName ? nameField : serviceField).focus();
+        return;
+      }
+
+      const urgency = quickQuote.elements.urgency.value;
+      const service = serviceField.selectedOptions[0].textContent.trim();
+      const message = `${quickQuote.dataset.messageGreeting} ${nameField.value.trim()}. ${quickQuote.dataset.messageQuote} ${service} (${urgency}).`;
+      window.open(
+        `https://wa.me/${quickQuote.dataset.wa}?text=${encodeURIComponent(message)}`,
+        '_blank',
+        'noopener,noreferrer',
+      );
     });
   }
 
@@ -232,7 +307,7 @@
       });
 
       count.textContent = `${visible} ${serviceSearch.dataset.countLabel}`;
-      empty.hidden = visible > 0;
+      empty.hidden = !query || visible > 0;
     });
   }
 
@@ -273,55 +348,69 @@
   const pills = document.querySelectorAll('[data-open-status]');
 
   if (pills.length) {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Dubai',
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).formatToParts(new Date());
-
-    const pick = (type) => (parts.find((part) => part.type === type) || {}).value || '';
-    const day = pick('weekday');
-    const minutes = (parseInt(pick('hour'), 10) % 24) * 60 + parseInt(pick('minute'), 10);
-
-    const OPEN = 9 * 60;
-    const CLOSE = 19 * 60;
-    const openToday = day !== 'Sun';
-    const isOpen = openToday && minutes >= OPEN && minutes < CLOSE;
-    const { open: openText, closed: closedText, closes, opens } = pills[0].dataset;
     const isArabic = root.lang === 'ar';
-    let label;
+    const formatBusinessTime = (hour) =>
+      new Intl.DateTimeFormat(isArabic ? 'ar-AE' : 'en-US', {
+        timeZone: 'Asia/Dubai',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date(Date.UTC(2020, 0, 1, hour - 4)));
 
-    if (isOpen) {
-      label = `${openText} · ${closes} 19:00`;
-    } else {
-      let ahead = openToday && minutes < OPEN ? 0 : 1;
+    const updateOpenStatus = () => {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dubai',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).formatToParts(new Date());
 
-      if (ahead) {
-        while (ahead < 8) {
-          const name = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Asia/Dubai',
-            weekday: 'short',
-          }).format(new Date(Date.now() + ahead * 864e5));
-          if (name !== 'Sun') break;
-          ahead += 1;
+      const pick = (type) => (parts.find((part) => part.type === type) || {}).value || '';
+      const day = pick('weekday');
+      const minutes = (parseInt(pick('hour'), 10) % 24) * 60 + parseInt(pick('minute'), 10);
+
+      const OPEN = 9 * 60;
+      const CLOSE = 19 * 60;
+      const openToday = day !== 'Sun';
+      const isOpen = openToday && minutes >= OPEN && minutes < CLOSE;
+      const { open: openText, closed: closedText, closes, opens } = pills[0].dataset;
+      let label;
+
+      if (isOpen) {
+        label = `${openText} · ${closes} ${formatBusinessTime(19)}`;
+      } else {
+        let ahead = openToday && minutes < OPEN ? 0 : 1;
+
+        if (ahead) {
+          while (ahead < 8) {
+            const name = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Dubai',
+              weekday: 'short',
+            }).format(new Date(Date.now() + ahead * 864e5));
+            if (name !== 'Sun') break;
+            ahead += 1;
+          }
         }
+
+        const dayName = new Intl.DateTimeFormat(isArabic ? 'ar-AE' : 'en-GB', {
+          weekday: 'long',
+          timeZone: 'Asia/Dubai',
+        }).format(new Date(Date.now() + ahead * 864e5));
+
+        label = `${closedText} · ${opens} ${dayName} ${formatBusinessTime(9)}`;
       }
 
-      const dayName = new Intl.DateTimeFormat(isArabic ? 'ar-AE' : 'en-GB', {
-        weekday: 'long',
-        timeZone: 'Asia/Dubai',
-      }).format(new Date(Date.now() + ahead * 864e5));
+      pills.forEach((pill) => {
+        pill.textContent = label;
+        pill.classList.remove('is-checking');
+        pill.classList.toggle('is-closed', !isOpen);
+        pill.title = isArabic ? 'بتوقيت دبي' : 'Dubai time (GST)';
+      });
+    };
 
-      label = `${closedText} · ${opens} ${dayName} 09:00`;
-    }
-
-    pills.forEach((pill) => {
-      pill.textContent = label;
-      pill.classList.toggle('is-closed', !isOpen);
-      pill.title = isArabic ? 'بتوقيت دبي' : 'Dubai time (GST)';
-    });
+    updateOpenStatus();
+    window.setInterval(updateOpenStatus, 60_000);
   }
 
   /* ------------------------------------------------------------ copy address */
@@ -360,33 +449,80 @@
   const checklist = document.getElementById('checklist-form');
 
   if (checklist) {
-    const boxes = Array.from(checklist.querySelectorAll('input[name="doc"]'));
+    const service = checklist.elements.service;
+    const groups = Array.from(checklist.querySelectorAll('[data-checklist-service]'));
     const counter = checklist.closest('.checklist-band').querySelector('[data-count]');
     const hint = checklist.querySelector('[data-hint]');
 
+    const activeGroup = () =>
+      groups.find((group) => group.dataset.checklistService === service.value);
+
     const sync = () => {
-      if (counter) counter.textContent = String(boxes.filter((box) => box.checked).length);
+      const group = activeGroup();
+      const checked = group
+        ? Array.from(group.querySelectorAll('input[name="doc"]:checked')).length
+        : 0;
+      if (counter) counter.textContent = String(checked);
     };
 
-    boxes.forEach((box) => box.addEventListener('change', sync));
+    const setActiveGroup = () => {
+      groups.forEach((group) => {
+        group.hidden = group.dataset.checklistService !== service.value;
+      });
+      if (hint) hint.hidden = true;
+      sync();
+    };
+
+    service.addEventListener('change', () => {
+      groups.forEach((group) => {
+        group.querySelectorAll('input[name="doc"]').forEach((box) => {
+          box.checked = false;
+        });
+      });
+      setActiveGroup();
+    });
+
+    groups.forEach((group) => {
+      group.querySelectorAll('input[name="doc"]').forEach((box) => {
+        box.addEventListener('change', sync);
+      });
+    });
 
     checklist.addEventListener('reset', () => {
       if (hint) hint.hidden = true;
-      window.setTimeout(sync, 0);
+      window.setTimeout(setActiveGroup, 0);
     });
 
     checklist.addEventListener('submit', (event) => {
       event.preventDefault();
-      const picked = boxes.filter((box) => box.checked).map((box) => box.value);
+      const group = activeGroup();
+
+      if (!group) {
+        if (hint) {
+          hint.textContent = checklist.dataset.hintService;
+          hint.hidden = false;
+        }
+        service.focus();
+        return;
+      }
+
+      const picked = Array.from(
+        group.querySelectorAll('input[name="doc"]:checked'),
+      ).map((box) => box.value);
 
       if (!picked.length) {
-        if (hint) hint.hidden = false;
-        boxes[0].focus();
+        if (hint) {
+          hint.textContent = checklist.dataset.hintDocs;
+          hint.hidden = false;
+        }
+        group.querySelector('input[name="doc"]')?.focus();
         return;
       }
 
       const lines = [
-        checklist.dataset.msgTitle,
+        `${checklist.dataset.msgTitle} ${service.selectedOptions[0].textContent.trim()}`,
+        '',
+        `${checklist.dataset.docsLabel}:`,
         '',
         ...picked.map((item) => `• ${item}`),
         '',
@@ -398,6 +534,331 @@
         '_blank',
         'noopener',
       );
+    });
+  }
+
+  /* ----------------------------------------------------------- Qaaf assistant */
+  const assistantRoot = document.querySelector('[data-assistant]');
+
+  if (assistantRoot) {
+    const copy = JSON.parse(assistantRoot.dataset.copy);
+    const panel = assistantRoot.querySelector('.assistant-panel');
+    const launcher = assistantRoot.querySelector('.assistant-launcher');
+    const closeButton = assistantRoot.querySelector('.assistant-close');
+    const log = assistantRoot.querySelector('.assistant-log');
+    const starters = assistantRoot.querySelector('.assistant-starters');
+    const composer = assistantRoot.querySelector('[data-assistant-form]');
+    const input = composer.elements.question;
+    const sendButton = composer.querySelector('button[type="submit"]');
+    const status = assistantRoot.querySelector('[data-assistant-status]');
+    const flow = assistantRoot.querySelector('[data-assistant-flow]');
+    const messages = [];
+    let awaitingIntent = false;
+    let busy = false;
+    let lastQuestion = '';
+
+    const addMessage = (role, text) => {
+      const message = document.createElement('article');
+      message.className = `assistant-message assistant-message-${role}`;
+
+      const label = document.createElement('span');
+      label.className = 'assistant-message-label';
+      label.textContent = role === 'user' ? copy.you : copy.assistantName;
+
+      const content = document.createElement('p');
+      content.textContent = text;
+      message.append(label, content);
+      log.append(message);
+      log.scrollTop = log.scrollHeight;
+      return message;
+    };
+
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      launcher.setAttribute('aria-expanded', String(open));
+      if (open) input.focus({ preventScroll: true });
+      else launcher.focus({ preventScroll: true });
+    };
+
+    const clearIntentActions = () => {
+      log.querySelectorAll('.assistant-actions').forEach((actions) => actions.remove());
+    };
+
+    const addSupportLink = () => {
+      const link = document.createElement('a');
+      link.className = 'assistant-support-link';
+      link.href = `https://wa.me/${assistantRoot.dataset.wa}?text=${encodeURIComponent(copy.supportMessage)}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = copy.support;
+      flow.replaceChildren(link);
+    };
+
+    const showError = () => {
+      addMessage('assistant', copy.error);
+      addSupportLink();
+      log.scrollTop = log.scrollHeight;
+    };
+
+    const addIntentActions = () => {
+      const actions = document.createElement('div');
+      actions.className = 'assistant-actions';
+
+      const proceed = document.createElement('button');
+      proceed.type = 'button';
+      proceed.className = 'assistant-intent-yes';
+      proceed.textContent = copy.yes;
+      proceed.addEventListener('click', () => {
+        actions.remove();
+        addMessage('user', copy.yes);
+        showLeadForm();
+      });
+
+      const continueChat = document.createElement('button');
+      continueChat.type = 'button';
+      continueChat.className = 'assistant-intent-another';
+      continueChat.textContent = copy.another;
+      continueChat.addEventListener('click', () => {
+        actions.remove();
+        awaitingIntent = false;
+        input.focus();
+      });
+
+      actions.append(proceed, continueChat);
+      log.lastElementChild?.append(actions);
+      log.scrollTop = log.scrollHeight;
+      awaitingIntent = true;
+    };
+
+    const makeLeadField = ({ labelText, name, type = 'text', placeholder = '', maxLength, id }) => {
+      const label = document.createElement('label');
+      label.className = 'assistant-lead-field';
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = labelText;
+
+      const field = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+      field.id = id;
+      field.name = name;
+      if (type !== 'textarea') field.type = type;
+      field.placeholder = placeholder;
+      field.maxLength = maxLength;
+      field.required = name !== 'notes';
+      if (name === 'name') field.autocomplete = 'name';
+      if (name === 'phone') {
+        field.autocomplete = 'tel';
+        field.inputMode = 'tel';
+        field.dir = 'ltr';
+      }
+
+      const error = document.createElement('span');
+      error.className = 'assistant-lead-error';
+      error.id = `${id}-error`;
+      error.setAttribute('role', 'alert');
+      error.hidden = true;
+      field.setAttribute('aria-describedby', error.id);
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') {
+          error.hidden = true;
+          error.textContent = '';
+          field.removeAttribute('aria-invalid');
+        }
+      });
+
+      label.append(labelSpan, field, error);
+      return { label, field, error };
+    };
+
+    function showLeadForm() {
+      awaitingIntent = false;
+      composer.hidden = true;
+      status.hidden = true;
+      flow.replaceChildren();
+
+      const card = document.createElement('form');
+      card.className = 'assistant-lead-card';
+      card.noValidate = true;
+
+      const title = document.createElement('h3');
+      title.textContent = copy.leadTitle;
+      const description = document.createElement('p');
+      description.textContent = copy.leadDescription;
+
+      const name = makeLeadField({
+        labelText: copy.fullName,
+        name: 'name',
+        placeholder: copy.fullName,
+        maxLength: 80,
+        id: 'assistant-lead-name',
+      });
+      const phone = makeLeadField({
+        labelText: copy.phone,
+        name: 'phone',
+        type: 'tel',
+        placeholder: copy.phonePlaceholder,
+        maxLength: 24,
+        id: 'assistant-lead-phone',
+      });
+      const notes = makeLeadField({
+        labelText: copy.notes,
+        name: 'notes',
+        placeholder: copy.notesPlaceholder,
+        maxLength: 180,
+        id: 'assistant-lead-notes',
+      });
+
+      const submit = document.createElement('button');
+      submit.type = 'submit';
+      submit.className = 'btn btn-primary assistant-lead-submit';
+      submit.textContent = copy.leadSubmit;
+
+      card.append(title, description, name.label, phone.label, notes.label, submit);
+      flow.append(card);
+
+      card.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const fullName = name.field.value.trim();
+        let digits = phone.field.value
+          .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x660))
+          .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x6f0))
+          .replace(/\D/g, '');
+        if (digits.startsWith('00')) digits = digits.slice(2);
+
+        const nameInvalid = fullName.length < 2;
+        const phoneInvalid = !/^(?:05\d{8}|9715\d{8})$/.test(digits);
+        name.field.setAttribute('aria-invalid', String(nameInvalid));
+        name.error.textContent = nameInvalid ? copy.nameError : '';
+        name.error.hidden = !nameInvalid;
+        phone.field.setAttribute('aria-invalid', String(phoneInvalid));
+        phone.error.textContent = phoneInvalid ? copy.phoneError : '';
+        phone.error.hidden = !phoneInvalid;
+
+        if (nameInvalid || phoneInvalid) {
+          (nameInvalid ? name.field : phone.field).focus();
+          return;
+        }
+
+        const notesText = notes.field.value.trim() || copy.noNotes;
+        const leadMessage = [
+          '🔔 *NEW WEBSITE LEAD - QAAF AI*',
+          `*${copy.nameLabel}:* ${fullName}`,
+          `*${copy.phoneLabel}:* ${phone.field.value.trim()}`,
+          `*${copy.inquiryLabel}:* ${lastQuestion}`,
+          `*${copy.notesLabel}:* ${notesText}`,
+          '',
+          copy.handoffClosing,
+        ].join('\n');
+        const whatsappUrl = `https://wa.me/${assistantRoot.dataset.wa}?text=${encodeURIComponent(leadMessage)}`;
+
+        const confirmation = document.createElement('section');
+        confirmation.className = 'assistant-handoff';
+        const confirmationTitle = document.createElement('h3');
+        confirmationTitle.textContent = copy.successTitle;
+        const confirmationText = document.createElement('p');
+        confirmationText.textContent = copy.successBody;
+        const handoffLink = document.createElement('a');
+        handoffLink.className = 'btn btn-primary assistant-handoff-link';
+        handoffLink.href = whatsappUrl;
+        handoffLink.target = '_blank';
+        handoffLink.rel = 'noopener noreferrer';
+        handoffLink.textContent = copy.handoff;
+        confirmation.append(confirmationTitle, confirmationText, handoffLink);
+        flow.replaceChildren(confirmation);
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      name.field.focus();
+    }
+
+    const isPositiveIntent = (text) => {
+      const value = text.trim().toLocaleLowerCase().replace(/[.!?؟،,]+$/g, '');
+      return /^(?:yes|yeah|yep|ok|okay|sure|نعم|أجل|اجل|حسنا|حسنًا|تمام|موافق)(?:$|[\s,،])/u.test(
+        value,
+      );
+    };
+
+    const sendQuestion = async (value) => {
+      const question = value.trim().slice(0, 2_000);
+      if (!question || busy) return;
+
+      if (awaitingIntent && isPositiveIntent(question)) {
+        input.value = '';
+        starters.hidden = true;
+        clearIntentActions();
+        addMessage('user', question);
+        showLeadForm();
+        return;
+      }
+
+      awaitingIntent = false;
+      clearIntentActions();
+      flow.replaceChildren();
+      starters.hidden = true;
+      lastQuestion = question;
+      input.value = '';
+      messages.push({ role: 'user', content: question });
+      while (messages.length > 19) messages.splice(0, 2);
+      addMessage('user', question);
+      busy = true;
+      input.disabled = true;
+      sendButton.disabled = true;
+      status.textContent = copy.thinking;
+      status.hidden = false;
+
+      try {
+        const language = assistantRoot.dataset.language;
+        const makePayload = () => JSON.stringify({ messages, language });
+        let requestBody = makePayload();
+        while (messages.length > 1 && new TextEncoder().encode(requestBody).length > 15 * 1024) {
+          messages.splice(0, 2);
+          requestBody = makePayload();
+        }
+
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody,
+        });
+        let payload = {};
+        try {
+          payload = await response.json();
+        } catch (error) {
+          payload = {};
+        }
+
+        if (!response.ok || typeof payload.reply !== 'string') {
+          throw new Error(payload.error || 'assistant_request_failed');
+        }
+
+        messages.push({ role: 'assistant', content: payload.reply });
+        addMessage('assistant', payload.reply);
+        addIntentActions();
+      } catch (error) {
+        if (messages.at(-1)?.role === 'user') messages.pop();
+        showError();
+      } finally {
+        busy = false;
+        input.disabled = false;
+        sendButton.disabled = false;
+        status.hidden = true;
+        input.focus();
+      }
+    };
+
+    launcher.addEventListener('click', () => setOpen(panel.hidden));
+    closeButton.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+    });
+
+    assistantRoot.addEventListener('click', (event) => {
+      const prompt = event.target.closest('[data-assistant-prompt]');
+      if (prompt) sendQuestion(prompt.dataset.assistantPrompt);
+    });
+
+    composer.addEventListener('submit', (event) => {
+      event.preventDefault();
+      sendQuestion(input.value);
     });
   }
 

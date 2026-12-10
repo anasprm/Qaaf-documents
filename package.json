@@ -8,6 +8,7 @@
     "build": "node build.mjs",
     "serve": "node tools/serve.mjs",
     "fonts": "node tools/fetch-fonts.mjs",
+    "test": "node --test",
     "audit": "node tools/audit.mjs",
     "crawl": "node tools/crawl.mjs",
     "verify": "node tools/verify-deploy.mjs"

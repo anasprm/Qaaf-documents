@@ -9,6 +9,8 @@ import {
   faqBlock,
   reviewCards,
   authoritiesBand,
+  governmentHub,
+  corporateBand,
   breadcrumbs,
   posterGallery,
 } from './layout.mjs';
@@ -51,7 +53,7 @@ ${breadcrumbs(lang, t, 'index')}
     <aside class="hero-visual hero-office-card" aria-labelledby="office-card-title">
       <div class="hero-office-top">
         <p class="hero-office-label">${icon('pin', 'ico ico-sm')}${t.home.officeCardLabel}</p>
-        <span class="open-pill" data-open-status
+        <span class="open-pill is-checking" data-open-status
           data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
           data-closes="${t.ui.closesAt}" data-opens="${t.ui.opensAt}">${t.ui.hours}</span>
       </div>
@@ -115,6 +117,8 @@ ${breadcrumbs(lang, t, 'index')}
 </section>
 
 ${authoritiesBand(t)}
+${governmentHub(t)}
+${corporateBand(t)}
 
 <section class="steps" id="how">
   <div class="wrap">
@@ -164,7 +168,7 @@ ${reviewCards(t)}
 ${posterGallery(lang, t)}
 ${visitBlock(t, lang)}
 ${faqBlock(t, t.home.faq)}
-${ctaBand(t, lang)}
+${ctaBand(t)}
 `;
 
 /* --------------------------------------------------------------- services */
@@ -258,15 +262,29 @@ ${breadcrumbs(lang, t, 'services')}
     <form class="checklist" id="checklist-form"
       data-wa="${site.whatsappNumber}"
       data-msg-title="${escAttr(t.services.checklist.messageTitle)}"
-      data-msg-tail="${escAttr(t.services.checklist.messageTail)}">
-      <div class="checklist-groups">
-        ${t.services.checklist.groups
+      data-service-label="${escAttr(t.services.checklist.serviceLabel)}"
+      data-docs-label="${escAttr(t.services.checklist.docsLabel)}"
+      data-msg-tail="${escAttr(t.services.checklist.messageTail)}"
+      data-hint-service="${escAttr(t.services.checklist.chooseService)}"
+      data-hint-docs="${escAttr(t.services.checklist.chooseDocument)}">
+      <label class="checklist-service">
+        <span>${t.services.checklist.serviceLabel}</span>
+        <select name="service" id="checklist-service" aria-controls="checklist-groups">
+          <option value="">${t.services.checklist.servicePlaceholder}</option>
+          ${t.services.checklist.services
+            .map((service) => `<option value="${service.value}">${service.name}</option>`)
+            .join('')}
+        </select>
+      </label>
+
+      <div class="checklist-groups" id="checklist-groups">${t.services.checklist.services
           .map(
-            (group) => `
-        <fieldset class="checklist-group">
-          <legend>${group.name}</legend>
-          <ul>
-            ${group.items
+            (service) => `
+        <fieldset class="checklist-group" data-checklist-service="${service.value}" hidden>
+          <legend>${t.services.checklist.serviceLegend}</legend>
+          <p class="checklist-service-name">${service.name}</p>
+          <p class="checklist-docs-label">${t.services.checklist.docsLabel}</p>
+          <ul>${service.items
               .map(
                 (item) => `
             <li>
@@ -289,14 +307,14 @@ ${breadcrumbs(lang, t, 'services')}
           t.services.checklist.cta
         }</button>
         <button class="btn btn-ghost" type="reset">${t.services.checklist.clear}</button>
-        <p class="checklist-hint" data-hint hidden>${t.services.checklist.none}</p>
+        <p class="checklist-hint" data-hint role="status" hidden></p>
       </div>
     </form>
   </div>
 </section>
 
 ${faqBlock(t, t.services.faq, t.services.faqTitle)}
-${ctaBand(t, lang)}
+${ctaBand(t)}
 `;
 
 /* --------------------------------------------------------- service detail */
@@ -361,7 +379,7 @@ ${breadcrumbs(lang, t, id)}
 </section>
 
 ${faqBlock(t, data.faq)}
-${ctaBand(t, lang)}
+${ctaBand(t)}
 `;
 
 export const visa = (lang, t) => detailPage(lang, t, t.visa, 'visa-emirates-id');
@@ -425,7 +443,7 @@ ${breadcrumbs(lang, t, 'typing-centre-deira')}
 
 ${visitBlock(t, lang)}
 ${faqBlock(t, t.deira.faq)}
-${ctaBand(t, lang)}
+${ctaBand(t)}
 `;
 
 /* ------------------------------------------------------------------ about */
@@ -476,7 +494,7 @@ ${breadcrumbs(lang, t, 'about')}
 </section>
 
 ${reviewCards(t)}
-${ctaBand(t, lang)}
+${ctaBand(t)}
 `;
 
 /* ---------------------------------------------------------------- contact */
@@ -496,9 +514,9 @@ ${breadcrumbs(lang, t, 'contact')}
     <div class="contact-info">
       <div class="contact-hours-head">
         <h2>${t.contact.hoursTitle}</h2>
-        <span class="open-pill" data-open-status
+        <span class="open-pill is-checking" data-open-status
           data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-          data-closes="${t.ui.closesAt}" data-opens="${t.ui.opensAt}">9:00 – 19:00</span>
+          data-closes="${t.ui.closesAt}" data-opens="${t.ui.opensAt}">${t.ui.hours}</span>
       </div>
       <table class="hours">
         <tbody>
@@ -542,6 +560,15 @@ ${breadcrumbs(lang, t, 'contact')}
         </select>
       </label>
       <label>
+        <span>${t.contact.formFields.visitDate}</span>
+        <input type="date" name="visitDate" aria-describedby="visit-date-error" data-error="${escAttr(t.contact.formFields.visitDateError)}">
+        <span class="field-error" id="visit-date-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>${t.contact.formFields.visitTime}</span>
+        <input type="time" name="visitTime">
+      </label>
+      <label>
         <span>${t.contact.formFields.message}</span>
         <textarea name="message" rows="4" placeholder="${t.contact.formFields.messagePlaceholder}"></textarea>
       </label>
@@ -549,7 +576,7 @@ ${breadcrumbs(lang, t, 'contact')}
         'whatsapp',
         'ico ico-sm',
       )}${t.contact.formFields.submit}</button>
-      <p class="form-note">${t.ui.formNote}</p>
+      <p class="form-note">${t.contact.formFields.visitNote} ${t.ui.formNote}</p>
     </form>
   </div>
 </section>
