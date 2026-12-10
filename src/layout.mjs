@@ -362,8 +362,9 @@ const POSTERS = [
   'b.jpg', 'c.jpg', 'e.jpg', 'f.jpg', 'g.jpg', 'h.jpg', 'i.jpg',
   'images.jpg', 'j.jpg', 'v.jpg',
 ];
+const INITIAL_VISIBLE_POSTERS = 6;
 
-export const serviceUpdates = (lang, t) => `
+export const serviceUpdates = (lang, t, posters = POSTERS) => `
 <section class="posters-band instagram-gallery service-gallery" id="gallery">
   <div class="wrap">
     <div class="service-gallery-head">
@@ -385,9 +386,11 @@ export const serviceUpdates = (lang, t) => `
         'ico ico-sm',
       )}</a>
     </div>
-    <div class="instagram-grid" role="group" aria-label="${t.home.socialTitle}">
-      ${POSTERS.map((file, i) => `
-        <button class="instagram-post" type="button" data-post-open data-index="${i + 1}"
+    <div class="instagram-grid" id="instagram-grid" role="group" aria-label="${t.home.socialTitle}">
+      ${posters.map((file, i) => `
+        <button class="instagram-post" type="button" data-post-open data-index="${i + 1}"${
+          i >= INITIAL_VISIBLE_POSTERS ? ' hidden' : ''
+        }
           data-src="${asset(lang, `posters/${file}`)}"
           data-alt="${t.home.galleryItemLabel} ${i + 1}"
           aria-label="${t.home.galleryItemLabel} ${i + 1}">
@@ -395,6 +398,16 @@ export const serviceUpdates = (lang, t) => `
           <span class="instagram-post-open" aria-hidden="true">${icon('search')}</span>
         </button>`).join('').trim()}
     </div>
+    ${
+      posters.length > INITIAL_VISIBLE_POSTERS
+        ? `<div class="instagram-gallery-actions">
+      <button class="btn btn-ghost instagram-gallery-toggle" type="button"
+        data-gallery-toggle aria-controls="instagram-grid" aria-expanded="false"
+        data-more-label="${esc(t.home.galleryViewMore)}"
+        data-less-label="${esc(t.home.galleryShowLess)}">${t.home.galleryViewMore}</button>
+    </div>`
+        : ''
+    }
     <dialog class="instagram-dialog" aria-label="${t.home.galleryDialogLabel}">
       <form method="dialog" class="instagram-dialog-bar">
         <span>${lang === 'ar' ? site.nameAr : site.name}</span>

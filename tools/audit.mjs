@@ -74,6 +74,39 @@ for (const file of html) {
     ) {
       add('verified Google rating is missing its business-profile link');
     }
+
+    const galleryPosts = [...src.matchAll(/<button class="instagram-post"[^>]*>[\s\S]*?<\/button>/g)].map(
+      (match) => match[0],
+    );
+    const visiblePosts = galleryPosts.filter(
+      (post) => !/^<button\b[^>]*\shidden(?:\s|>)/.test(post),
+    );
+    const galleryToggle = src.match(
+      /<button\b[^>]*data-gallery-toggle[^>]*>([\s\S]*?)<\/button>/,
+    );
+    const expectedVisiblePosts = Math.min(6, galleryPosts.length);
+    if (visiblePosts.length !== expectedVisiblePosts) {
+      add(`gallery initially shows ${visiblePosts.length} posts; expected ${expectedVisiblePosts}`);
+    }
+    if (galleryPosts.length > 6 && !galleryToggle) {
+      add('gallery expansion button is missing');
+    }
+    if (galleryPosts.length <= 6 && galleryToggle) {
+      add('gallery expansion button should be omitted when there are no hidden posts');
+    }
+    if (galleryToggle) {
+      const expectedLabel = rel.startsWith('ar/')
+        ? 'عرض المزيد'
+        : 'View More';
+      if (galleryToggle[1] !== expectedLabel) add('gallery expansion button label is incorrect');
+      if (
+        !/aria-controls="instagram-grid"/.test(galleryToggle[0]) ||
+        !/aria-expanded="false"/.test(galleryToggle[0]) ||
+        !src.includes('id="instagram-grid"')
+      ) {
+        add('gallery expansion button is missing its initial accessible state or target');
+      }
+    }
   }
 
   const lang = src.match(/<html lang="([^"]+)"/)?.[1];

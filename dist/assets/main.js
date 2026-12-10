@@ -327,6 +327,24 @@
   }
 
   /* -------------------------------------------------------------- gallery */
+  const galleryToggle = document.querySelector('[data-gallery-toggle]');
+
+  if (galleryToggle) {
+    const gallery = document.getElementById(galleryToggle.getAttribute('aria-controls'));
+    const hiddenPosts = [...gallery.querySelectorAll('.instagram-post[hidden]')];
+
+    galleryToggle.addEventListener('click', () => {
+      const expanded = galleryToggle.getAttribute('aria-expanded') === 'true';
+      hiddenPosts.forEach((post) => {
+        post.hidden = expanded;
+      });
+      galleryToggle.setAttribute('aria-expanded', String(!expanded));
+      galleryToggle.textContent = expanded
+        ? galleryToggle.dataset.moreLabel
+        : galleryToggle.dataset.lessLabel;
+    });
+  }
+
   const postDialog = document.querySelector('.instagram-dialog');
 
   if (postDialog) {

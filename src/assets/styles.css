@@ -4641,6 +4641,10 @@ body.nav-open {
   cursor: pointer;
 }
 
+.instagram-post[hidden] {
+  display: none;
+}
+
 .instagram-post img {
   width: 100%;
   height: 100%;
@@ -4671,6 +4675,17 @@ body.nav-open {
 
 .instagram-post:hover img {
   transform: scale(1.025);
+}
+
+.instagram-gallery-actions {
+  display: flex;
+  justify-content: center;
+  margin: clamp(16px, 2.4vw, 24px) auto 0;
+}
+
+.instagram-gallery-toggle {
+  min-height: 44px;
+  white-space: nowrap;
 }
 
 .instagram-dialog {
