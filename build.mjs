@@ -68,8 +68,6 @@ const businessLd = (lang) => ({
   telephone: site.phoneLandlineHref,
   email: site.email,
   image: `${siteUrl}/assets/og-image.png`,
-  priceRange: '$$',
-  currenciesAccepted: 'AED',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Shop M10, Mezzanine, Al Habtoor Building, 257-261 Abu Hail Street',
@@ -89,14 +87,6 @@ const businessLd = (lang) => ({
     opens: '09:00',
     closes: '19:00',
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: 5,
-    reviewCount: 16,
-    bestRating: 5,
-    worstRating: 1,
-  },
-  sameAs: [site.instagram],
   identifier: `DET ${site.licence}`,
   knowsLanguage: ['ar', 'en', 'hi', 'ur'],
 });
@@ -285,12 +275,31 @@ ErrorDocument 404 /404.html
 </IfModule>
 `;
 
+const CLEAN_ROUTE_ALIASES = {
+  services: 'services',
+  visa: 'visa-emirates-id',
+  'visa-emirates-id': 'visa-emirates-id',
+  business: 'business-setup',
+  'business-setup': 'business-setup',
+  attestation: 'attestation',
+  deira: 'typing-centre-deira',
+  'typing-centre-deira': 'typing-centre-deira',
+  about: 'about',
+  contact: 'contact',
+};
+
+const routeRedirects = Object.entries(CLEAN_ROUTE_ALIASES).flatMap(([alias, page]) => [
+  { source: `/${alias}`, destination: `/${fileFor(page)}`, permanent: true },
+  { source: `/ar/${alias}`, destination: `/ar/${fileFor(page)}`, permanent: true },
+]);
+
 const VERCEL = JSON.stringify(
   {
     trailingSlash: false,
     redirects: [
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/ar/index.html', destination: '/ar', permanent: true },
+      ...routeRedirects,
     ],
     headers: [
       {

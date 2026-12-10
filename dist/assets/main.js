@@ -136,7 +136,7 @@
   const form = document.getElementById('quote-form');
 
   if (form) {
-    const fields = ['name', 'phone', 'visitDate'];
+    const fields = ['name', 'phone', 'service', 'visitDate'];
     const visitDate = form.elements.visitDate;
 
     const setVisitDateMinimum = () => {
@@ -156,6 +156,7 @@
     const errorFor = (field) => {
       const value = field.value.trim();
       if (field.name === 'name') return value.length < 2 ? field.dataset.error : '';
+      if (field.name === 'service') return value ? '' : field.dataset.error;
       if (field.name === 'visitDate') {
         return value && value < field.min ? field.dataset.error : '';
       }
@@ -189,11 +190,13 @@
     fields.forEach((key) => {
       const field = form.elements[key];
       if (field) {
-        field.addEventListener('input', () => {
+        const updateError = () => {
           if (field.getAttribute('aria-invalid') === 'true') {
             showError(field, errorFor(field));
           }
-        });
+        };
+        field.addEventListener('input', updateError);
+        field.addEventListener('change', updateError);
       }
     });
 
@@ -283,11 +286,15 @@
       const urgency = quickQuote.elements.urgency.value;
       const service = serviceField.selectedOptions[0].textContent.trim();
       const message = `${quickQuote.dataset.messageGreeting} ${nameField.value.trim()}. ${quickQuote.dataset.messageQuote} ${service} (${urgency}).`;
-      window.open(
-        `https://wa.me/${quickQuote.dataset.wa}?text=${encodeURIComponent(message)}`,
-        '_blank',
-        'noopener,noreferrer',
-      );
+      const url = `https://wa.me/${quickQuote.dataset.wa}?text=${encodeURIComponent(message)}`;
+      const result = quickQuote.querySelector('[data-quote-result]');
+      const fallback = quickQuote.querySelector('[data-quote-fallback]');
+      const link = quickQuote.querySelector('[data-quote-link]');
+      fallback.textContent = quickQuote.dataset.fallbackLabel;
+      link.href = url;
+      link.textContent = quickQuote.dataset.fallbackOpen;
+      result.hidden = false;
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   }
 
@@ -317,39 +324,6 @@
       count.textContent = `${visible} ${serviceSearch.dataset.countLabel}`;
       empty.hidden = !query || visible > 0;
     });
-  }
-
-  /* -------------------------------------------------------------- post view */
-  const postDialog = document.querySelector('.instagram-dialog');
-
-  if (postDialog) {
-    const image = postDialog.querySelector('.instagram-dialog-image');
-    const count = postDialog.querySelector('.instagram-dialog-count');
-    let returnFocus = null;
-
-    document.addEventListener('click', (event) => {
-      const post = event.target.closest('[data-post-open]');
-      if (!post) return;
-
-      returnFocus = post;
-      image.src = post.dataset.src;
-      image.alt = post.dataset.alt;
-      count.textContent = `${post.dataset.index} / ${document.querySelectorAll('[data-post-open]').length}`;
-      postDialog.showModal();
-    });
-
-    postDialog.addEventListener('click', (event) => {
-      if (event.target === postDialog) postDialog.close();
-    });
-
-    postDialog.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        postDialog.close();
-      }
-    });
-
-    postDialog.addEventListener('close', () => returnFocus?.focus());
   }
 
   /* ------------------------------------------------------------ open status */
@@ -408,30 +382,40 @@
     button.addEventListener('click', async () => {
       const text = button.dataset.copy;
       const label = button.querySelector('span');
+      const original = label?.textContent || '';
+      let copied = false;
 
       try {
         await navigator.clipboard.writeText(text);
-      } catch (error) {
-        const helper = document.createElement('textarea');
-        helper.value = text;
-        helper.setAttribute('readonly', '');
-        helper.style.position = 'fixed';
-        helper.style.opacity = '0';
-        document.body.appendChild(helper);
-        helper.select();
-        document.execCommand('copy');
-        helper.remove();
+        copied = true;
+      } catch {
+        if (typeof document.execCommand === 'function') {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          try {
+            document.body.appendChild(helper);
+            helper.select();
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          } finally {
+            helper.remove();
+          }
+        }
       }
 
       if (label) {
-        const original = label.textContent;
-        label.textContent = button.dataset.copied;
-        button.classList.add('is-copied');
-        window.setTimeout(() => {
-          label.textContent = original;
-          button.classList.remove('is-copied');
-        }, 2200);
+        label.textContent = copied ? button.dataset.copied : button.dataset.copyError;
       }
+      button.classList.toggle('is-copied', copied);
+      button.classList.toggle('is-copy-error', !copied);
+      window.setTimeout(() => {
+        if (label) label.textContent = original;
+        button.classList.remove('is-copied', 'is-copy-error');
+      }, 3_000);
     });
   });
 

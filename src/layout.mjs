@@ -85,8 +85,6 @@ const ICONS = {
 export const icon = (name, cls = 'ico') =>
   `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor">${ICONS[name] || ''}</g></svg>`;
 
-const stars = `<span class="stars" aria-hidden="true">${icon('star')}${icon('star')}${icon('star')}${icon('star')}${icon('star')}</span>`;
-
 /* ------------------------------------------------------------------- logo */
 
 export const logo = (lang, t) => `
@@ -166,9 +164,6 @@ export const footer = (lang, t) => {
       <p>${t.footer.blurb}</p>
       <p class="footer-legal">${t.footer.legal}</p>
       <div class="footer-social">
-        <a href="${site.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon(
-          'instagram',
-        )}</a>
         <a href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon('whatsapp')}</a>
         <a href="tel:${site.phoneLandlineHref}" aria-label="${t.ui.phone}">${icon('phone')}</a>
       </div>
@@ -362,56 +357,17 @@ export const sectionHead = (eyebrow, title, lede = '') => `
   ${lede ? `<p class="section-lede">${lede}</p>` : ''}
 </div>`;
 
-const POSTERS = [
-  '1.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '8.jpg', '9.jpg',
-  'b.jpg', 'c.jpg', 'e.jpg', 'f.jpg', 'g.jpg', 'h.jpg', 'i.jpg',
-  'images.jpg', 'j.jpg', 'v.jpg',
-];
-
-export const posterGallery = (lang, t) => `
-<section class="posters-band instagram-gallery" id="posters">
-  <div class="wrap">
-    <div class="instagram-profile">
-      <img class="instagram-avatar" src="${asset(lang, 'logo-mark.png')}" alt="" width="150" height="150" loading="lazy">
-      <div class="instagram-profile-heading">
-        <p class="instagram-handle">@qaafdocumentsclearing</p>
-        <a class="btn btn-ghost btn-sm" href="${site.instagram}" target="_blank" rel="noopener">${t.ui.viewInstagram}${icon('instagram', 'ico ico-sm')}</a>
-      </div>
-      <p class="instagram-post-count"><strong>${POSTERS.length}</strong> ${t.ui.posts}</p>
-      <div class="instagram-profile-bio">
-        <h2>${lang === 'ar' ? site.nameAr : site.name}</h2>
-        <p>${lang === 'ar'
-          ? 'تحديثات الخدمات ومعلومات المكتب من قاف لتخليص المعاملات في هور العنز، ديرة، دبي.'
-          : 'Service updates and office information from Qaaf Documents Clearing Services in Hor Al Anz, Deira, Dubai.'}</p>
-      </div>
+export const serviceUpdates = (lang, t) => `
+<section class="posters-band service-updates">
+  <div class="wrap service-updates-inner">
+    <div>
+      <p class="eyebrow">${t.home.socialTitle}</p>
+      <h2>${lang === 'ar' ? site.nameAr : site.name}</h2>
+      <p>${t.home.socialBody}</p>
     </div>
-    <div class="instagram-tabs">
-      <span class="instagram-tab is-active" aria-current="page">${icon('grid', 'ico ico-sm')}<span>${t.ui.posts}</span></span>
-    </div>
-    <div class="instagram-grid" role="group" aria-label="${lang === 'ar' ? 'منشورات قاف' : 'Qaaf posts'}">
-      ${POSTERS.map((file, i) => `
-        <button class="instagram-post" type="button" data-post-open data-index="${i + 1}"
-          data-src="${asset(lang, `posters/${file}`)}"
-          data-alt="${lang === 'ar' ? `صورة ${i + 1} من منشورات قاف` : `Image ${i + 1} from Qaaf's posts`}"
-          aria-label="${t.ui.viewPost} ${i + 1}">
-          <img src="${asset(lang, `posters/${file}`)}" alt="" loading="lazy" decoding="async">
-          <span class="instagram-post-open" aria-hidden="true">${icon('search')}</span>
-        </button>`).join('')}
-    </div>
-    <dialog class="instagram-dialog" aria-label="${lang === 'ar' ? 'عرض المنشور' : 'Post preview'}">
-      <form method="dialog" class="instagram-dialog-bar">
-        <span>${lang === 'ar' ? site.nameAr : site.name}</span>
-        <button class="instagram-dialog-close" type="submit" aria-label="${t.nav.close}">${icon('close')}</button>
-      </form>
-      <img class="instagram-dialog-image" alt="">
-      <div class="instagram-dialog-footer">
-        <span class="instagram-dialog-count"></span>
-        <a href="${site.instagram}" target="_blank" rel="noopener">${t.ui.viewInstagram}${icon('arrow', 'ico ico-sm')}</a>
-      </div>
-    </dialog>
+    <a class="btn btn-ghost" href="${href('services', lang, lang)}">${t.home.socialCta}${icon('arrow', 'ico ico-sm')}</a>
   </div>
-</section>
-`;
+</section>`;
 
 export const ctaBand = (t) => `
 <section class="cta-band">
@@ -425,11 +381,14 @@ export const ctaBand = (t) => `
     <form class="quick-quote" id="quick-quote" novalidate
       data-wa="${site.whatsappNumber}"
       data-message-greeting="${esc(t.quickQuote.messageGreeting)}"
-      data-message-quote="${esc(t.quickQuote.messageQuote)}">
+      data-message-quote="${esc(t.quickQuote.messageQuote)}"
+      data-fallback-label="${esc(t.quickQuote.fallback)}"
+      data-fallback-open="${esc(t.quickQuote.fallbackOpen)}">
       <h3>${t.quickQuote.title}</h3>
       <label>
         <span>${t.quickQuote.name}</span>
         <input type="text" name="name" autocomplete="name" minlength="2" required
+          placeholder="${esc(t.quickQuote.namePlaceholder)}"
           aria-describedby="quick-quote-name-error" data-error="${esc(t.quickQuote.nameError)}">
         <span class="quick-quote-error" id="quick-quote-name-error" role="alert" hidden></span>
       </label>
@@ -453,6 +412,10 @@ export const ctaBand = (t) => `
       </fieldset>
       <p class="quick-quote-note">${t.quickQuote.note}</p>
       <button class="btn btn-invert btn-block" type="submit">${icon('whatsapp', 'ico ico-sm')}${t.quickQuote.submit}</button>
+      <p class="quick-quote-result" data-quote-result role="status" hidden>
+        <span data-quote-fallback></span>
+        <a data-quote-link target="_blank" rel="noopener noreferrer"></a>
+      </p>
     </form>
   </div>
 </section>`;
@@ -490,7 +453,9 @@ export const visitBlock = (t, lang) => {
         )}${t.ui.directions}</a>
         <button class="btn btn-ghost" type="button" data-copy="${esc(
           t.about.facts[6][1],
-        )}" data-copied="${t.ui.copied}">${icon('copy', 'ico ico-sm')}<span>${
+        )}" data-copied="${esc(t.ui.copied)}" data-copy-error="${esc(
+          t.ui.copyAddressError,
+        )}" aria-live="polite">${icon('copy', 'ico ico-sm')}<span>${
           t.ui.copyAddress
         }</span></button>
       </div>
@@ -528,37 +493,6 @@ export const faqBlock = (t, items, title = t.home.faqTitle) => `
         )
         .join('')}
     </div>
-  </div>
-</section>`;
-
-export const reviewCards = (t) => `
-<section class="reviews">
-  <div class="wrap review-layout">
-    <div class="review-summary">
-      <p class="eyebrow">${t.home.reviewsTitle}</p>
-      <div class="score">
-        <strong>5.0</strong>
-        <div>
-          ${stars}
-          <span class="score-meta">${t.trust.reviews}</span>
-        </div>
-      </div>
-      <a class="link-arrow" href="${site.maps}" target="_blank" rel="noopener">${
-        t.home.reviewsCta
-      }${icon('arrow', 'ico ico-sm')}</a>
-    </div>
-    <ul class="review-grid">
-      ${t.home.reviews
-        .map(
-          (r) => `
-      <li class="review-card">
-        ${stars}
-        <blockquote>“${r.quote}”</blockquote>
-        <p class="review-meta">${r.name} · ${r.meta}</p>
-      </li>`,
-        )
-        .join('')}
-    </ul>
   </div>
 </section>`;
 

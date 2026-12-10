@@ -1270,9 +1270,30 @@ body.nav-open {
   line-height: 1.6;
 }
 
+.service-card .service-price {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.65rem;
+  padding: 0.34rem 0.6rem;
+  color: var(--red-700);
+  background: var(--red-050);
+  border: 1px solid var(--red-100);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
 .service-card .link-arrow {
   margin-top: auto;
   padding-top: 0.9rem;
+}
+
+.service-pricing-disclaimer {
+  max-width: 70ch;
+  margin: 1rem auto 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
 }
 
 .services .center {
@@ -1952,6 +1973,24 @@ body.nav-open {
 .quick-quote .btn {
   width: 100%;
   justify-content: center;
+}
+
+.quick-quote-result:not([hidden]) {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  color: var(--ink-800);
+  background: var(--tint);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+}
+
+.quick-quote-result a {
+  color: var(--red-700);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .corporate-band {
@@ -4711,6 +4750,45 @@ body.nav-open {
   border-color: var(--red) !important;
   color: var(--red) !important;
   transform: scale(1.03);
+}
+
+[data-copy].is-copy-error {
+  background: var(--red-050) !important;
+  border-color: var(--red) !important;
+  color: var(--red-700) !important;
+}
+
+.service-updates-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.service-updates-inner h2 {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+}
+
+.service-updates-inner p:not(.eyebrow) {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--ink-600);
+}
+
+.service-updates-inner .btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .service-updates-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 @media print {

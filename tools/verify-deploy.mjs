@@ -7,9 +7,29 @@ const origin = `https://${site.domain}`;
 const problems = [];
 
 const vercelConfig = JSON.parse(read('vercel.json'));
-JSON.parse(read('dist/vercel.json'));
+const distVercelConfig = JSON.parse(read('dist/vercel.json'));
 JSON.parse(read('dist/site.webmanifest'));
 console.log('json: ok');
+
+const redirectSignature = (config) =>
+  (config.redirects || [])
+    .map(({ source, destination }) => `${source} -> ${destination}`)
+    .sort()
+    .join('\n');
+if (redirectSignature(vercelConfig) !== redirectSignature(distVercelConfig)) {
+  problems.push('root and generated Vercel redirect rules differ');
+}
+for (const [source, destination] of [
+  ['/services', '/services.html'],
+  ['/visa', '/visa-emirates-id.html'],
+  ['/ar/visa', '/ar/visa-emirates-id.html'],
+  ['/business', '/business-setup.html'],
+  ['/deira', '/typing-centre-deira.html'],
+]) {
+  if (!vercelConfig.redirects?.some((rule) => rule.source === source && rule.destination === destination)) {
+    problems.push(`Vercel clean-route redirect missing or incorrect: ${source}`);
+  }
+}
 
 if (vercelConfig.functions?.['api/chat.js']?.maxDuration !== 30) {
   problems.push('vercel.json: AI chat function configuration is missing');
@@ -41,6 +61,12 @@ if (
   Number(business?.geo?.longitude) !== 55.335831
 ) {
   problems.push('LocalBusiness geo-coordinates do not match the office location');
+}
+if (business?.aggregateRating) {
+  problems.push('LocalBusiness contains an unverified aggregate rating');
+}
+if (business?.telephone !== site.phoneLandlineHref) {
+  problems.push('LocalBusiness telephone does not match the confirmed landline');
 }
 for (const tag of [
   'property="og:title"',

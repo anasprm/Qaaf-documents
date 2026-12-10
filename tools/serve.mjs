@@ -2,12 +2,13 @@
 //   node tools/serve.mjs            -> http://127.0.0.1:4173
 //   PORT=8080 node tools/serve.mjs
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.env.PORT || 4173);
+const redirects = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')).redirects || [];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -41,7 +42,15 @@ const resolveFile = (urlPath) => {
 };
 
 createServer((req, res) => {
-  const file = resolveFile(req.url || '/');
+  const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
+  const redirect = redirects.find((entry) => entry.source === url.pathname);
+  if (redirect) {
+    res.writeHead(308, { Location: `${redirect.destination}${url.search}` });
+    res.end();
+    return;
+  }
+
+  const file = resolveFile(url.pathname);
 
   if (!file) {
     const notFound = join(root, '404.html');

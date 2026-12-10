@@ -1,7 +1,7 @@
 // Static audit for dist/: links, assets, metadata, schema, template leaks.
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
-import { site } from '../src/content.mjs';
+import { servicePricing, site } from '../src/content.mjs';
 
 const dist = resolve(process.argv[2] || 'dist');
 const files = [];
@@ -56,6 +56,18 @@ for (const file of html) {
     !/<p\b[^>]*data-service-empty(?=[\s>])[^>]*\shidden(?:\s|>)/i.test(src)
   ) {
     add('service filter empty-state is not hidden by default');
+  }
+  if (rel === 'index.html' || rel === 'ar/index.html') {
+    const cards = [...src.matchAll(/<li class="service-card"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    if (cards.length !== Object.keys(servicePricing).length) {
+      add(`expected ${Object.keys(servicePricing).length} service cards, found ${cards.length}`);
+    }
+    if (cards.some((card) => !/class="service-price">[^<]+<\/span>/.test(card))) {
+      add('one or more service cards are missing quote-only pricing labels');
+    }
+    if (/@qaafdocumentsclearing|5\.0|16 Google reviews/i.test(src)) {
+      add('contains unverified social or review claims');
+    }
   }
 
   const lang = src.match(/<html lang="([^"]+)"/)?.[1];
@@ -120,12 +132,7 @@ for (const file of html) {
   if (rel === 'index.html') {
     const business = jsonLdItems.find((item) => item['@type'] === 'LocalBusiness');
     if (!business) add('LocalBusiness JSON-LD is missing');
-    if (
-      Number(business?.aggregateRating?.ratingValue) !== 5 ||
-      Number(business?.aggregateRating?.reviewCount) !== 16
-    ) {
-      add('LocalBusiness aggregate rating is missing or incorrect');
-    }
+    if (business?.aggregateRating) add('LocalBusiness contains an unverified aggregate rating');
   }
 
   // anchors that should exist on the same page
@@ -141,6 +148,16 @@ for (const file of html) {
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locs = (sitemap.match(/<loc>/g) || []).length;
 if (locs !== 16) problems.push(`sitemap has ${locs} urls`);
+for (const [service, pricing] of Object.entries(servicePricing)) {
+  if (
+    pricing.type !== 'quote' ||
+    pricing.minimum !== null ||
+    pricing.maximum !== null ||
+    pricing.approved !== false
+  ) {
+    problems.push(`${service}: unapproved service pricing must remain quote-only`);
+  }
+}
 
 console.log(report.join('\n'));
 console.log(`\npages: ${documents.length}, files: ${files.length}, sitemap urls: ${locs}`);

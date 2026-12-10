@@ -8,6 +8,7 @@ Al Habtoor Building, Abu Hail Street, Hor Al Anz East, Deira, Dubai.
 - Forms and checklists hand off to WhatsApp; the optional AI assistant uses Gemini through `/api/chat`
 - Service-specific document checklists, quick quotes, official portal links and corporate enquiries
 - Bilingual AI Typing & PRO Assistant with user-confirmed WhatsApp lead handoff
+- Handover notes, verification results and remaining launch checks in [docs/client-handover.md](./docs/client-handover.md)
 
 ## Build
 
@@ -125,10 +126,13 @@ Internal links are prefetched on hover/focus, and navigating inside the site use
 
 ## Confirm with the owner before launch
 
-- Opening hours (site says Monday–Saturday 9:00–19:00, Sunday closed; 2GIS lists
-  daily 9:00–21:00).
-- Same-day service claim.
+- The site uses the owner-provided hours: Monday–Saturday 09:00–19:00, Sunday closed.
+  Reconcile the conflicting 2GIS listing (daily 09:00–21:00) before changing either listing.
 - Email `info@qaafdxb.ae` (the mailbox must exist on the domain).
-- Languages spoken (Arabic, English, Hindi, Urdu).
-- Office address line and Google Maps pin.
+- Languages spoken beyond Arabic and English (Hindi and Urdu appear in company facts).
+- Office address and Google Maps pin.
 - Licence number 1529320 (DET) is displayed in the footer.
+- Verify `GEMINI_API_KEY` and, if used, `LEAD_WEBHOOK_URL` in Vercel without exposing their values.
+- Review/rating claims and the Instagram link are intentionally omitted until the owner verifies
+  their current source and profile. Urgent or express requests are described without a timing
+  guarantee.

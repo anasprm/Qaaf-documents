@@ -1,5 +1,5 @@
 // Page bodies. Each function returns the inner HTML of <main>.
-import { site, wa } from './content.mjs';
+import { servicePricing, site, wa } from './content.mjs';
 import {
   href,
   icon,
@@ -7,16 +7,19 @@ import {
   ctaBand,
   visitBlock,
   faqBlock,
-  reviewCards,
   authoritiesBand,
   governmentHub,
   corporateBand,
   breadcrumbs,
-  posterGallery,
+  serviceUpdates,
 } from './layout.mjs';
 
 const escAttr = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const servicePriceLabel = (id, t) => {
+  if (!servicePricing[id]) throw new Error(`Missing pricing metadata for service "${id}"`);
+  return t.ui.pricingLabel;
+};
 
 const heroActions = (t, lang) => `
 <div class="btn-row">
@@ -44,7 +47,7 @@ ${breadcrumbs(lang, t, 'index')}
       ${heroActions(t, lang)}
       <p class="micro">${t.home.micro}</p>
       <ul class="trust-row">
-        <li><span class="trust-stars" aria-hidden="true">★ ★ ★ ★ ★</span><strong>${t.trust.ratingShort}</strong><span>${t.trust.reviews}</span></li>
+        <li>${icon('check', 'ico ico-sm')}<span>${t.trust.location}</span></li>
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.licensed}</span></li>
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.bilingual}</span></li>
       </ul>
@@ -74,7 +77,7 @@ ${breadcrumbs(lang, t, 'index')}
 
 <section class="stat-strip">
   <div class="wrap stat-grid">
-    <div class="stat"><strong>${t.trust.ratingShort}</strong><span>${t.trust.ratingLabel}</span></div>
+    <div class="stat"><strong>${t.trust.serviceCount}</strong><span>${t.trust.servicesLabel}</span></div>
     <div class="stat"><strong>1529320</strong><span>${t.trust.licenceShort}</span></div>
     <div class="stat"><strong>AR / EN</strong><span>${t.trust.languageShort}</span></div>
     <div class="stat"><strong>${t.trust.metroValue}</strong><span>${t.trust.metroShort}</span></div>
@@ -101,6 +104,7 @@ ${breadcrumbs(lang, t, 'index')}
         <span class="tag">${s.tag}</span>
         <h3>${s.title}</h3>
         <p>${s.body}</p>
+        <span class="service-price">${servicePriceLabel(s.id, t)}</span>
         <a class="link-arrow" href="${href('services', lang, lang)}#${s.id}">${t.ui.readMore}<span class="visually-hidden"> — ${s.title}</span>${icon(
           'arrow',
           'ico ico-sm',
@@ -109,6 +113,7 @@ ${breadcrumbs(lang, t, 'index')}
         )
         .join('')}
     </ul>
+    <p class="service-pricing-disclaimer">${t.ui.pricingDisclaimer}</p>
     <p class="service-empty" data-service-empty role="status" hidden>${t.ui.noServicesFound} <a href="${href('contact', lang, lang)}">${t.ui.talkToUs}</a></p>
     <p class="center"><a class="btn btn-ghost" href="${href('services', lang, lang)}">${
       t.home.servicesCta
@@ -164,8 +169,7 @@ ${corporateBand(t)}
   </div>
 </section>
 
-${reviewCards(t)}
-${posterGallery(lang, t)}
+${serviceUpdates(lang, t)}
 ${visitBlock(t, lang)}
 ${faqBlock(t, t.home.faq)}
 ${ctaBand(t)}
@@ -499,7 +503,6 @@ ${breadcrumbs(lang, t, 'about')}
   </div>
 </section>
 
-${reviewCards(t)}
 ${ctaBand(t)}
 `;
 
@@ -532,9 +535,7 @@ ${breadcrumbs(lang, t, 'contact')}
       <ul class="contact-list">
         <li>${icon('phone')}<div><span>${t.ui.phone}</span><a href="tel:${site.phoneLandlineHref}" dir="ltr">${
           site.phoneLandline
-        }</a><a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a><a href="tel:${site.phoneAltHref}" dir="ltr">${
-          site.phoneAlt
-        }</a></div></li>
+        }</a><a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a></div></li>
         <li>${icon('whatsapp')}<div><span>WhatsApp</span><a href="${wa()}" target="_blank" rel="noopener" dir="ltr">${
           site.phoneMobile
         }</a></div></li>
@@ -542,7 +543,6 @@ ${breadcrumbs(lang, t, 'contact')}
           site.email
         }</a></div></li>
         <li>${icon('pin')}<div><span>${t.ui.address}</span><p>${t.about.facts[6][1]}</p></div></li>
-        <li>${icon('instagram')}<div><span>${t.ui.follow}</span><a href="${site.instagram}" target="_blank" rel="noopener" dir="ltr">@qaafdocumentsclearing</a></div></li>
       </ul>
       <p class="note">${t.contact.note}</p>
     </div>
@@ -561,9 +561,15 @@ ${breadcrumbs(lang, t, 'contact')}
       </label>
       <label>
         <span>${t.contact.formFields.service}</span>
-        <select name="service">
-          ${t.contact.formOptions.map((o) => `<option>${o}</option>`).join('')}
+        <select name="service" required aria-describedby="service-error" data-error="${escAttr(
+          t.contact.formFields.serviceError,
+        )}">
+          <option value="" selected disabled>${t.contact.formFields.servicePlaceholder}</option>
+          ${t.contact.formOptions.map((o) => `<option value="${escAttr(o)}">${o}</option>`).join('')}
         </select>
+        <span class="field-error" id="service-error" role="alert" data-error="${escAttr(
+          t.contact.formFields.serviceError,
+        )}" hidden></span>
       </label>
       <label>
         <span>${t.contact.formFields.visitDate}</span>

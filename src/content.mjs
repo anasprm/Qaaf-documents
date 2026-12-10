@@ -14,11 +14,8 @@ export const site = {
   phoneLandlineHref: '+97145533042',
   phoneMobile: '+971 52 111 3478',
   phoneMobileHref: '+971521113478',
-  phoneAlt: '+971 52 201 3761',
-  phoneAltHref: '+971522013761',
   whatsappNumber: '971521113478',
   email: 'info@qaafdxb.ae',
-  instagram: 'https://www.instagram.com/qaafdocumentsclearing/',
   maps:
     'https://www.google.com/maps/search/?api=1&query=Qaaf+Documents+Clearing+Services+Abu+Hail+Deira+Dubai',
   mapEmbed:
@@ -30,7 +27,15 @@ export const site = {
   googleVerification: '39Ibl896NN3AfOH2',
   google_verification: '39Ibl896NN3AfOH2',
   verification: '39Ibl896NN3AfOH2',
-  
+};
+
+export const servicePricing = {
+  visa: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
+  eid: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
+  labour: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
+  business: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
+  attestation: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
+  pro: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
 };
 
 // WhatsApp deep link with a pre-filled message per language
@@ -77,19 +82,18 @@ const en = {
     phone: 'Phone',
     email: 'Email',
     licence: 'Trade licence',
-    follow: 'Instagram',
     openNow: 'Open Now',
-    closedNow: 'Closed Now · Replies on WhatsApp',
+    closedNow: 'Closed Now · Opens 9:00 AM',
     closesAt: 'Closes',
     copyAddress: 'Copy address',
     copied: 'Address copied',
+    copyAddressError: 'Could not copy the address. Please copy it manually.',
     askAbout: 'Ask about this',
     chatOnWhatsApp: 'Chat on WhatsApp',
     checkedCount: 'selected',
-    posts: 'posts',
-    viewPost: 'Open post',
-    closePost: 'Close post',
-    viewInstagram: 'View on Instagram',
+    pricingLabel: 'Request a Quote',
+    pricingDisclaimer:
+      'Service fees are confirmed before work begins. Government charges are separate unless stated otherwise.',
     serviceSearch: 'Find a service',
     serviceSearchHint: 'Search by service, authority or document',
     servicesCount: 'services',
@@ -103,12 +107,10 @@ const en = {
   },
 
   trust: {
-    rating: '5.0 on Google',
-    ratingShort: '5.0',
-    ratingLabel: 'Google rating',
-    reviews: '16 Google reviews',
     licensed: 'Licensed by Dubai DET',
     licenceShort: 'DET licence',
+    serviceCount: '6',
+    servicesLabel: 'Service categories',
     bilingual: 'Arabic & English',
     languageShort: 'Languages',
     location: 'Hor Al Anz, Deira',
@@ -150,11 +152,13 @@ const en = {
     ],
     urgency: 'Urgency',
     standard: 'Standard',
-    express: 'Express Same-Day',
-    note: 'Same-day requests depend on the service and availability. We will confirm timing before starting.',
+    note: 'Urgent requests depend on the service and availability. We will confirm timing before starting.',
     submit: 'Get quote on WhatsApp',
+    express: 'Urgent / time-sensitive',
     messageGreeting: 'Hello Qaaf Documents, my name is',
     messageQuote: 'I need a quote for',
+    fallback: 'If WhatsApp did not open, use this link.',
+    fallbackOpen: 'Open WhatsApp',
   },
 
   corporate: {
@@ -250,7 +254,7 @@ const en = {
     ctaPrimary: 'Get a quote on WhatsApp',
     ctaSecondary: 'Call 04 553 3042',
     micro:
-      'Walk in, or send a photo of your document on WhatsApp · Many single forms are typed while you wait',
+      'Walk in, or send a photo of your document on WhatsApp · We confirm the service steps and fee before starting',
     heroCardTitle: 'Service menu',
     heroCardItems: [
       'Visa renewal & cancellation',
@@ -266,6 +270,10 @@ const en = {
     officeCardAction: 'Plan your visit',
     officeShowcaseAlt: 'Illustrated placeholder for the Qaaf Documents office in Hor Al Anz, Deira',
     officeShowcaseCaption: 'Qaaf Documents Clearing Services · Hor Al Anz, Deira',
+    socialTitle: 'Service updates',
+    socialBody:
+      'The social preview is being refreshed. Browse the service list or contact Qaaf for current information.',
+    socialCta: 'Browse services',
     ticket: {
       feeLabel: 'Typing fee',
       feeValue: 'Quoted before we start',
@@ -300,7 +308,7 @@ const en = {
 
     whyTitle: 'Why clients stay with Qaaf',
     whyLede:
-      'A small office in Deira, licensed since 2025, rated 5.0 by the people who have used it.',
+      'A local Deira office with clear service steps, fee information and a direct way to get in touch.',
     why: [
       {
         title: 'Licensed and local',
@@ -313,38 +321,14 @@ const en = {
           'Every form is prepared in both languages where the authority requires it, and checked before submission. Rejections usually come from one wrong field.',
       },
       {
-        title: 'Same day where it can be',
+        title: 'Timelines confirmed first',
         body:
-          'Most single-form typing is done while you wait. Longer chains — attestation, licensing, medical — get a realistic timeline up front, not a promise.',
+          'Timing depends on the service and the relevant authority. We confirm what to expect before starting, without promising an approval date.',
       },
       {
         title: 'Fees you can see',
         body:
           'The typing fee is quoted before we start. Government fees are passed through at cost with the receipt, so nothing appears later.',
-      },
-    ],
-
-    reviewsTitle: 'What clients say',
-    reviewsLede: 'Rated 5.0 out of 5 across 16 Google reviews.',
-    reviewsCta: 'Read the reviews on Google',
-    reviews: [
-      {
-        quote:
-          'Their service is second to none. I am highly impressed with their professionalism.',
-        name: 'Google review',
-        meta: 'September 2025',
-      },
-      {
-        quote:
-          'Great service! The team was helpful and made the whole process super easy — I would happily recommend them.',
-        name: 'Google review',
-        meta: 'September 2025',
-      },
-      {
-        quote:
-          'I visited the office and their service was amazing, quick and responsive. I would recommend everyone to use their service.',
-        name: 'Google review',
-        meta: 'September 2025',
       },
     ],
 
@@ -367,7 +351,7 @@ const en = {
       },
       {
         q: 'How long will it take?',
-        a: 'Most single forms are typed while you wait. Multi-step transactions — attestation, a new licence, medical — depend on the authority and get a realistic range up front rather than a promise.',
+        a: 'Timing depends on the service, document and workload. We confirm an estimate before starting; multi-step transactions may also depend on the authority.',
       },
       {
         q: 'What should I bring?',
@@ -772,7 +756,7 @@ const en = {
     eyebrow: 'Deira centre',
     h1: 'A typing centre you can<br>actually walk into.',
     lede:
-      'Qaaf sits on Abu Hail Street in Hor Al Anz, a few minutes from Abu Hail Metro. If you live or work in Deira, the fastest route is usually to send the document first and collect the finished form later the same day.',
+      'Qaaf sits on Abu Hail Street in Hor Al Anz, a few minutes from Abu Hail Metro. If you live or work in Deira, send the document first so we can confirm the service steps and expected timing before you visit.',
     points: [
       {
         title: 'Three minutes from Abu Hail Metro',
@@ -782,7 +766,7 @@ const en = {
       {
         title: 'Walk in without an appointment',
         body:
-          'Monday to Saturday, 9:00–19:00. Sunday closed. Single forms are usually typed while you wait; longer chains are scheduled.',
+          'Monday to Saturday, 9:00–19:00. Sunday closed. Timing depends on the service and workload; we confirm an estimate before starting.',
       },
       {
         title: 'Serving Deira and the border',
@@ -830,7 +814,7 @@ const en = {
   about: {
     title: 'About Qaaf Documents Clearing Services | Deira, Dubai',
     description:
-      'Licensed documents clearing and typing centre in Hor Al Anz, Deira. DET trade licence 1529320, rated 5.0 on Google, working in Arabic and English.',
+      'Licensed documents clearing and typing centre in Hor Al Anz, Deira. DET trade licence 1529320, working in Arabic and English.',
     eyebrow: 'About',
     h1: 'A small office,<br>a straight answer.',
     lede:
@@ -891,6 +875,8 @@ const en = {
       nameError: 'Enter at least 2 characters for your name.',
       phoneError: 'Enter a phone number with at least 7 digits.',
       service: 'What do you need?',
+      servicePlaceholder: 'Choose a service',
+      serviceError: 'Choose a service.',
       visitDate: 'Preferred visit date (optional)',
       visitDateError: 'Choose today or a future date.',
       visitTime: 'Preferred visit time (optional)',
@@ -979,19 +965,18 @@ const ar = {
     phone: 'الهاتف',
     email: 'البريد الإلكتروني',
     licence: 'الرخصة التجارية',
-    follow: 'إنستغرام',
     openNow: 'مفتوح الآن',
-    closedNow: 'مغلق الآن · نرد على واتساب',
+    closedNow: 'مغلق الآن · يفتح ٩:٠٠ صباحاً',
     closesAt: 'يغلق',
     copyAddress: 'نسخ العنوان',
     copied: 'تم نسخ العنوان',
+    copyAddressError: 'تعذر نسخ العنوان. يرجى نسخه يدوياً.',
     askAbout: 'اسأل عن هذه الخدمة',
     chatOnWhatsApp: 'تحدث معنا على واتساب',
     checkedCount: 'محدد',
-    posts: 'منشور',
-    viewPost: 'افتح المنشور',
-    closePost: 'إغلاق المنشور',
-    viewInstagram: 'عرض على إنستغرام',
+    pricingLabel: 'اطلب عرض سعر',
+    pricingDisclaimer:
+      'تُؤكد رسوم الخدمة قبل البدء. الرسوم الحكومية منفصلة ما لم يُذكر خلاف ذلك.',
     serviceSearch: 'ابحث عن خدمة',
     serviceSearchHint: 'ابحث بالخدمة أو الجهة أو المستند',
     servicesCount: 'خدمات',
@@ -1005,12 +990,10 @@ const ar = {
   },
 
   trust: {
-    rating: '٥٫٠ على جوجل',
-    ratingShort: '٥٫٠',
-    ratingLabel: 'تقييم جوجل',
-    reviews: '١٦ تقييماً على جوجل',
     licensed: 'مرخّص من دائرة الاقتصاد في دبي',
     licenceShort: 'الرخصة التجارية',
+    serviceCount: '٦',
+    servicesLabel: 'فئات الخدمات',
     bilingual: 'العربية والإنجليزية',
     languageShort: 'اللغات',
     location: 'هور العنز، ديرة',
@@ -1052,11 +1035,13 @@ const ar = {
     ],
     urgency: 'مدى الاستعجال',
     standard: 'عادي',
-    express: 'مستعجل — في نفس اليوم',
-    note: 'طلبات الإنجاز في اليوم نفسه تعتمد على نوع المعاملة والتوفر. نؤكد المدة قبل البدء.',
+    express: 'مستعجل / حساس للوقت',
+    note: 'تعتمد الطلبات المستعجلة على نوع المعاملة والتوفر. نؤكد المدة قبل البدء.',
     submit: 'اطلب عرض سعر على واتساب',
     messageGreeting: 'مرحباً قاف لتخليص المعاملات، اسمي',
     messageQuote: 'أحتاج إلى عرض سعر لـ',
+    fallback: 'إذا لم يفتح واتساب، استخدم هذا الرابط.',
+    fallbackOpen: 'افتح واتساب',
   },
 
   corporate: {
@@ -1152,7 +1137,7 @@ const ar = {
     ctaPrimary: 'اطلب عرض سعر على واتساب',
     ctaSecondary: 'اتصل 04 553 3042',
     micro:
-      'زرنا في المكتب، أو أرسل صورة مستندك على واتساب · كثير من النماذج البسيطة تُنجز في نفس الوقت',
+      'زرنا في المكتب، أو أرسل صورة مستندك على واتساب · نؤكد خطوات الخدمة ورسومها قبل البدء',
     heroCardTitle: 'قائمة الخدمات',
     heroCardItems: [
       'تجديد وإلغاء التأشيرة',
@@ -1168,6 +1153,10 @@ const ar = {
     officeCardAction: 'خطط لزيارتك',
     officeShowcaseAlt: 'رسم توضيحي مؤقت لمكتب قاف لتخليص المعاملات في هور العنز، ديرة',
     officeShowcaseCaption: 'قاف لتخليص المعاملات · هور العنز، ديرة',
+    socialTitle: 'تحديثات الخدمات',
+    socialBody:
+      'نعمل على تحديث معاينة حسابات التواصل. تصفح قائمة الخدمات أو تواصل مع قاف للحصول على معلومات حديثة.',
+    socialCta: 'تصفح الخدمات',
     ticket: {
       feeLabel: 'رسوم الطباعة',
       feeValue: 'تُحدد قبل البدء',
@@ -1201,7 +1190,8 @@ const ar = {
     ],
 
     whyTitle: 'لماذا يبقى عملاؤنا مع قاف',
-    whyLede: 'مكتب صغير في ديرة، مرخّص منذ ٢٠٢٥، بتقييم ٥٫٠ من عملائه.',
+    whyLede:
+      'مكتب محلي في ديرة يوضح خطوات الخدمة ورسومها ويوفر وسيلة مباشرة للتواصل.',
     why: [
       {
         title: 'مرخّص وقريب',
@@ -1214,37 +1204,14 @@ const ar = {
           'يُعدّ كل نموذج باللغتين حيث تطلب الجهة ذلك، ويُراجع قبل التقديم. أكثر حالات الرفض سببها حقل واحد خاطئ.',
       },
       {
-        title: 'نفس اليوم عندما يمكن',
+        title: 'تأكيد المدة أولاً',
         body:
-          'معظم النماذج البسيطة تُنجز في نفس الوقت. المعاملات الأطول — التصديق، الترخيص، الفحص الطبي — تحصل فيها على مدة واقعية، لا وعد.',
+          'تعتمد المدة على نوع الخدمة والجهة المختصة. نوضح ما يمكن توقعه قبل البدء دون ضمان موعد للموافقة.',
       },
       {
         title: 'رسوم واضحة',
         body:
           'رسوم الطباعة تُحدد قبل البدء، والرسوم الحكومية تُمرَّر بسعر التكلفة مع الإيصال، فلا تظهر مبالغ لاحقاً.',
-      },
-    ],
-
-    reviewsTitle: 'ماذا يقول العملاء',
-    reviewsLede: 'تقييم ٥٫٠ من ٥ عبر ١٦ تقييماً على جوجل.',
-    reviewsCta: 'اقرأ التقييمات على جوجل',
-    reviews: [
-      {
-        quote: 'خدمتهم لا يعلى عليها. أعجبت كثيراً باحترافيتهم.',
-        name: 'تقييم على جوجل',
-        meta: 'سبتمبر ٢٠٢٥',
-      },
-      {
-        quote:
-          'خدمة ممتازة! الفريق متعاون وجعل العملية سهلة جداً — أنصح بهم بكل سرور.',
-        name: 'تقييم على جوجل',
-        meta: 'سبتمبر ٢٠٢٥',
-      },
-      {
-        quote:
-          'زرت المكتب وكانت الخدمة رائعة وسريعة ومتجاوبة. أنصح الجميع بالتعامل معهم.',
-        name: 'تقييم على جوجل',
-        meta: 'سبتمبر ٢٠٢٥',
       },
     ],
 
@@ -1267,7 +1234,7 @@ const ar = {
       },
       {
         q: 'كم يستغرق الإنجاز؟',
-        a: 'معظم النماذج البسيطة تُطبع في نفس الوقت. المعاملات متعددة الخطوات — التصديق، رخصة جديدة، الفحص الطبي — تعتمد على الجهة وتحصل فيها على نطاق واقعي مسبقاً لا وعد.',
+        a: 'تعتمد المدة على الخدمة والمستندات وحجم العمل. نؤكد تقديراً قبل البدء، وقد تعتمد المعاملات متعددة الخطوات أيضاً على الجهة المختصة.',
       },
       {
         q: 'ماذا يجب أن أحضر؟',
@@ -1677,7 +1644,7 @@ const ar = {
     eyebrow: 'فرع ديرة',
     h1: 'مركز طباعة<br>يمكنك زيارته فعلاً.',
     lede:
-      'يقع قاف في شارع أبو هيل بهور العنز، على دقائق من مترو أبو هيل. وإن كنت تعمل أو تسكن في ديرة، فأسرع طريق غالباً إرسال المستند أولاً واستلام النموذج في اليوم نفسه.',
+      'يقع قاف في شارع أبو هيل بهور العنز، على دقائق من مترو أبو هيل. وإن كنت تعمل أو تسكن في ديرة، أرسل المستند أولاً لنؤكد خطوات الخدمة والمدة المتوقعة قبل زيارتك.',
     points: [
       {
         title: 'ثلاث دقائق من مترو أبو هيل',
@@ -1687,7 +1654,7 @@ const ar = {
       {
         title: 'زيارة دون موعد',
         body:
-          'الاثنين إلى السبت ٩:٠٠–١٩:٠٠. الأحد مغلق. النماذج البسيطة تُنجز عادة في نفس الوقت، والمعاملات الأطول تُجدول.',
+          'الاثنين إلى السبت ٩:٠٠–١٩:٠٠. الأحد مغلق. تعتمد المدة على الخدمة وحجم العمل، ونؤكد تقديراً قبل البدء.',
       },
       {
         title: 'نخدم ديرة والحدود',
@@ -1735,7 +1702,7 @@ const ar = {
   about: {
     title: 'من نحن | قاف لتخليص المعاملات، ديرة، دبي',
     description:
-      'مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة. رخصة تجارية ١٥٢٩٣٢٠ من دائرة الاقتصاد، تقييم ٥٫٠ على جوجل، بالعربية والإنجليزية.',
+      'مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة. رخصة تجارية ١٥٢٩٣٢٠ من دائرة الاقتصاد، بالعربية والإنجليزية.',
     eyebrow: 'من نحن',
     h1: 'مكتب صغير،<br>وجواب صريح.',
     lede:
@@ -1796,6 +1763,8 @@ const ar = {
       nameError: 'أدخل اسمك في حرفين على الأقل.',
       phoneError: 'أدخل رقم هاتف يحتوي على ٧ أرقام على الأقل.',
       service: 'ما تحتاجه؟',
+      servicePlaceholder: 'اختر خدمة',
+      serviceError: 'اختر الخدمة المطلوبة.',
       visitDate: 'تاريخ الزيارة المفضّل (اختياري)',
       visitDateError: 'اختر اليوم أو تاريخاً لاحقاً.',
       visitTime: 'وقت الزيارة المفضّل (اختياري)',
