@@ -217,8 +217,10 @@ export const assistantWidget = (lang, t) => `
 <div class="qaaf-assistant" data-assistant data-wa="${site.whatsappNumber}"
   data-language="${lang}" data-copy="${esc(JSON.stringify(t.assistant))}">
   <button class="assistant-launcher" type="button" aria-controls="assistant-panel"
-    aria-expanded="false">
-    ${icon('chat', 'ico ico-sm')}<span>${t.assistant.launcher}</span>
+    aria-expanded="false" aria-label="${esc(t.assistant.launcher)}" title="${esc(t.assistant.launcher)}">
+    <span class="assistant-launcher-icon assistant-launcher-chat">${icon('chat', 'ico ico-sm')}</span>
+    <span class="assistant-launcher-icon assistant-launcher-close">${icon('close', 'ico ico-sm')}</span>
+    <span class="assistant-launcher-label">${t.assistant.launcher}</span>
   </button>
   <section class="assistant-panel" id="assistant-panel" role="region"
     aria-labelledby="assistant-title" hidden>

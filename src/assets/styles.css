@@ -3443,7 +3443,9 @@ body.nav-open {
   justify-content: center;
   width: min(300px, calc(100vw - 24px));
   height: 56px;
-  min-height: 56px;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
   gap: 0.55rem;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--ink);
@@ -3456,14 +3458,16 @@ body.nav-open {
   line-height: 1.35;
   text-align: center;
   cursor: pointer;
-  transition: box-shadow var(--duration-fast) var(--ease-out);
+  transition: width var(--duration-normal) var(--ease-out),
+    flex-basis var(--duration-normal) var(--ease-out),
+    padding var(--duration-normal) var(--ease-out),
+    border-radius var(--duration-normal) var(--ease-out);
 }
 
 .assistant-launcher:hover {
   color: #fff;
   background: var(--ink);
   border-color: var(--ink);
-  box-shadow: var(--shadow-md);
   transform: none;
 }
 
@@ -3474,13 +3478,50 @@ body.nav-open {
   transform: none;
 }
 
+.assistant-launcher[aria-expanded="true"] {
+  width: 56px;
+  flex-basis: 56px;
+  padding-inline: 0;
+  border-radius: 50%;
+}
+
+.assistant-launcher-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.assistant-launcher-close {
+  display: none;
+}
+
+.assistant-launcher-label {
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.assistant-launcher[aria-expanded="true"] .assistant-launcher-label {
+  display: none;
+}
+
+.assistant-launcher[aria-expanded="true"] .assistant-launcher-chat {
+  display: none;
+}
+
+.assistant-launcher[aria-expanded="true"] .assistant-launcher-close {
+  display: grid;
+}
+
 .assistant-launcher:focus-visible {
   outline: 3px solid rgba(200, 16, 46, 0.45);
   outline-offset: 3px;
 }
 
 .assistant-launcher .ico {
-  flex: 0 0 auto;
   color: #f0a3b0;
 }
 
@@ -4132,11 +4173,21 @@ body.nav-open {
   }
 
   .assistant-launcher {
-    width: min(300px, calc(100vw - 24px));
+    width: 56px;
     height: 56px;
     min-height: 56px;
-    padding: 0.6rem 0.75rem;
-    font-size: 0.76rem;
+    flex-basis: 56px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .assistant-launcher-label {
+    display: none;
+  }
+
+  .assistant-launcher-icon {
+    width: 21px;
+    height: 21px;
   }
 }
 

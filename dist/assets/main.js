@@ -617,6 +617,8 @@
     const setOpen = (open) => {
       panel.hidden = !open;
       launcher.setAttribute('aria-expanded', String(open));
+      launcher.setAttribute('aria-label', open ? copy.close : copy.launcher);
+      launcher.title = open ? copy.close : copy.launcher;
       if (open) input.focus({ preventScroll: true });
       else launcher.focus({ preventScroll: true });
     };
