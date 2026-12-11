@@ -3508,10 +3508,6 @@ body.nav-open {
   line-height: 1.35;
   text-align: center;
   cursor: pointer;
-  transition: width var(--duration-normal) var(--ease-out),
-    flex-basis var(--duration-normal) var(--ease-out),
-    padding var(--duration-normal) var(--ease-out),
-    border-radius var(--duration-normal) var(--ease-out);
 }
 
 .assistant-launcher:hover {
