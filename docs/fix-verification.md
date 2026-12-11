@@ -22,6 +22,12 @@ Run from the project root. Final results after the fixes:
   assistant error and long-response recovery, and Dubai opening/closing/Sunday boundaries.
 - The Google Maps frame loaded.
 
+## Live deployment
+
+After commit `e267fd0` was pushed to `main`, `https://qaafdocuments.vercel.app` served the updated
+site. Production browser checks confirmed the Arabic singular visa search, in-viewport assistant
+panel, corrected WhatsApp links, and single primary quote action on the visa detail page.
+
 ## Fix-specific regression checks
 
 - Arabic browser check: `تأشيرة` shows the visa card; a non-matching query hides cards and exposes
