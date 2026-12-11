@@ -210,7 +210,7 @@ export const floatCta = (lang, t) => `
 
 export const assistantWidget = (lang, t) => `
 <div class="qaaf-assistant" data-assistant data-wa="${site.whatsappNumber}"
-  data-language="${lang}" data-copy="${esc(JSON.stringify(t.assistant))}">
+  data-language="${lang}" data-assistant-copy="${esc(JSON.stringify(t.assistant))}">
   <button class="assistant-launcher" type="button" aria-controls="assistant-panel"
     aria-expanded="false" aria-label="${esc(t.assistant.launcher)}" title="${esc(t.assistant.launcher)}">
     <span class="assistant-launcher-icon assistant-launcher-chat">${icon('chat', 'ico ico-sm')}</span>

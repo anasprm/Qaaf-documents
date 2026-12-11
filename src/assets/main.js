@@ -610,7 +610,7 @@
   const assistantRoot = document.querySelector('[data-assistant]');
 
   if (assistantRoot) {
-    const copy = JSON.parse(assistantRoot.dataset.copy);
+    const copy = JSON.parse(assistantRoot.dataset.assistantCopy);
     const panel = assistantRoot.querySelector('.assistant-panel');
     const launcher = assistantRoot.querySelector('.assistant-launcher');
     const closeButton = assistantRoot.querySelector('.assistant-close');
