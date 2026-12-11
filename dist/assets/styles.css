@@ -5948,10 +5948,12 @@ summary {
   box-shadow: var(--shadow-sm);
 }
 
-.office-showcase img {
+.office-showcase iframe,
+.office-showcase .office-map {
+  display: block;
   width: 100%;
-  aspect-ratio: 12 / 5;
-  object-fit: cover;
+  aspect-ratio: 16 / 10;
+  border: 0;
   background: var(--tint);
 }
 
@@ -6149,6 +6151,11 @@ summary {
   }
 
   .office-showcase img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .office-showcase iframe,
+  .office-showcase .office-map {
     aspect-ratio: 4 / 3;
   }
 

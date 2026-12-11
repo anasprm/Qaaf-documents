@@ -537,12 +537,12 @@ export const visitBlock = (t, lang) => {
     </div>
     <div class="visit-map">
       <figure class="office-showcase">
-        <img src="${asset(lang, 'office-placeholder.svg')}" alt="${esc(
-          t.home.officeShowcaseAlt,
-        )}" width="1200" height="500" loading="lazy" decoding="async">
+        <iframe class="office-map" src="${site.mapEmbed}" loading="lazy"
+          title="${lang === 'ar' ? 'خريطة موقع قاف في ديرة، دبي' : 'Interactive map to Qaaf Documents Clearing Services in Deira, Dubai'}"
+          referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <figcaption>
-          <span>${t.home.officeShowcaseCaption}</span>
-          <a href="${site.streetViewUrl}" target="_blank" rel="noopener noreferrer">${t.home.officeShowcaseLink}</a>
+          <span>${t.ui.address}</span>
+          <a href="${site.maps}" target="_blank" rel="noopener noreferrer">${t.ui.openMaps}</a>
         </figcaption>
       </figure>
     </div>

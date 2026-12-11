@@ -44,7 +44,7 @@ test('primary navigation links to the redesigned sections in both languages', ()
   assert.match(arabic, /href="contact\.html"[^>]*>موقعنا/);
 });
 
-test('homepage uses a lightweight office illustration and keeps the address section map-free', () => {
+test('homepage uses an interactive office map and keeps lightweight performance behavior', () => {
   for (const [lang, copy] of Object.entries(COPY)) {
     const markup = home(lang, copy);
     const location = visitBlock(copy, lang);
@@ -53,9 +53,11 @@ test('homepage uses a lightweight office illustration and keeps the address sect
     assert.match(markup, /hero-office-license/);
     assert.doesNotMatch(markup, /class="stat-strip"/);
     assert.match(location, /class="office-showcase"/);
-    assert.match(location, /<img[^>]+loading="lazy"/);
+    assert.match(location, /<iframe[^>]+class="office-map"[^>]+loading="lazy"/);
+    assert.match(location, /referrerpolicy="no-referrer-when-downgrade"/);
+    assert.match(location, /allowfullscreen/);
     assert.match(location, /href="https:\/\/www\.google\.com\/maps/);
-    assert.doesNotMatch(location, /<iframe/);
+    assert.doesNotMatch(location, /office-placeholder\.svg/);
   }
 });
 
