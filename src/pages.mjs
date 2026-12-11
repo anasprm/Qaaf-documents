@@ -98,7 +98,9 @@ ${breadcrumbs(lang, t, 'index')}
       ${t.services.items
         .map(
           (s, i) => `
-      <li class="service-card" data-service-card>
+      <li class="service-card" data-service-card${
+        s.searchTerms?.length ? ` data-service-terms="${escAttr(s.searchTerms.join(' '))}"` : ''
+      }>
         <span class="service-index-no">0${i + 1}</span>
         <span class="service-icon">${icon(s.icon)}</span>
         <span class="tag">${s.tag}</span>
@@ -148,7 +150,6 @@ ${corporateBand(t)}
     <div class="why-head">
       ${sectionHead('', t.home.whyTitle, t.home.whyLede)}
       <div class="why-note">
-        <p>${t.home.visitBody}</p>
         <a class="link-arrow" href="${href('typing-centre-deira', lang, lang)}">${t.nav.deira}${icon(
           'arrow',
           'ico ico-sm',
@@ -372,17 +373,13 @@ ${breadcrumbs(lang, t, id)}
     </div>
     <aside class="detail-aside">
       <div class="aside-card">
-        <h2>${t.contact.formTitle}</h2>
-        <p>${t.contact.lede}</p>
+        <h2>${t.footer.contactTitle}</h2>
         <ul class="aside-contact">
           <li>${icon('phone')}<a href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a></li>
-          <li>${icon('whatsapp')}<a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a></li>
+          <li>${icon('whatsapp')}<a href="${wa()}" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="${t.ui.chatOnWhatsApp}">${site.phoneMobile}</a></li>
           <li>${icon('pin')}<span>${t.about.facts[6][1]}</span></li>
           <li>${icon('clock')}<span>${t.contact.hours[0][0]} ${t.contact.hours[0][1]}</span></li>
         </ul>
-        <a class="btn btn-primary btn-block" href="${wa(
-          lang === 'ar' ? 'مرحباً قاف، أحتاج إلى عرض سعر.' : 'Hello Qaaf, I would like a quote.',
-        )}" target="_blank" rel="noopener">${icon('whatsapp', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
       </div>
     </aside>
   </div>

@@ -316,7 +316,8 @@
       let visible = 0;
 
       cards.forEach((card) => {
-        const matches = !query || normalise(card.textContent).includes(query);
+        const searchableText = `${card.textContent} ${card.dataset.serviceTerms || ''}`;
+        const matches = !query || normalise(searchableText).includes(query);
         card.hidden = !matches;
         if (matches) visible += 1;
       });

@@ -181,7 +181,7 @@ export const footer = (lang, t) => {
       <ul class="footer-contact">
         <li>${icon('pin')}<span>${t.about.facts[6][1]}</span></li>
         <li>${icon('phone')}<a href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a></li>
-        <li>${icon('whatsapp')}<a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a></li>
+        <li>${icon('whatsapp')}<a href="${wa()}" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="${t.ui.chatOnWhatsApp}">${site.phoneMobile}</a></li>
         <li>${icon('mail')}<a href="mailto:${site.email}" dir="ltr">${site.email}</a></li>
         <li>${icon('clock')}<span>${t.contact.hours.map(([d, h]) => `${d}: ${h}`).join(' · ')}</span></li>
       </ul>

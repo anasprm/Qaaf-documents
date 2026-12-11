@@ -3587,7 +3587,13 @@ body.nav-open {
   bottom: calc(100% + 10px);
   display: flex;
   flex-direction: column;
-  width: min(420px, calc(100vw - 24px));
+  width: min(
+    420px,
+    calc(
+      100vw - 30px - env(safe-area-inset-left, 0px) -
+        env(safe-area-inset-right, 0px)
+    )
+  );
   max-height: min(680px, var(--assistant-panel-available-height));
   min-height: min(280px, var(--assistant-panel-available-height));
   overflow-y: auto;
@@ -4212,12 +4218,12 @@ body.nav-open {
   }
 
   .qaaf-assistant {
-    inset-inline-end: max(12px, env(safe-area-inset-right, 0px));
+    inset-inline-end: max(15px, env(safe-area-inset-right, 0px));
     bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   }
 
   [dir="rtl"] .qaaf-assistant {
-    inset-inline-end: max(12px, env(safe-area-inset-left, 0px));
+    inset-inline-end: max(15px, env(safe-area-inset-left, 0px));
   }
 
   .assistant-panel {
@@ -5536,14 +5542,13 @@ h4 {
     inset-block:
       max(68px, env(safe-area-inset-top, 0px))
       max(12px, env(safe-area-inset-bottom, 0px));
-    inset-inline-end: max(12px, env(safe-area-inset-right, 0px));
-    width: min(420px, calc(100vw - 24px));
+    inset-inline-end: max(15px, env(safe-area-inset-right, 0px));
     min-height: 0;
     max-height: none;
   }
 
   [dir="rtl"] .assistant-panel {
-    inset-inline-end: max(12px, env(safe-area-inset-left, 0px));
+    inset-inline-end: max(15px, env(safe-area-inset-left, 0px));
   }
 
   .assistant-compose {
