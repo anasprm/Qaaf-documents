@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COPY } from '../src/content.mjs';
-import { footer } from '../src/layout.mjs';
-import { home, visa } from '../src/pages.mjs';
+import { footer, header, visitBlock } from '../src/layout.mjs';
+import { contact, home, visa } from '../src/pages.mjs';
 
 test('Arabic homepage visa card includes singular search terms', () => {
   const markup = home('ar', COPY.ar);
@@ -30,4 +30,42 @@ test('footer WhatsApp icon links to WhatsApp rather than the phone dialer', () =
 
   assert.ok(whatsappContact, 'footer should label its WhatsApp contact');
   assert.match(whatsappContact[1], /^https:\/\/wa\.me\/971521113478$/);
+});
+
+test('primary navigation links to the redesigned sections in both languages', () => {
+  const english = header('services', 'en', COPY.en);
+  const arabic = header('services', 'ar', COPY.ar);
+
+  assert.match(english, /href="\.\/#how">How it works/);
+  assert.match(english, /href="business-setup\.html">Business PRO/);
+  assert.match(english, /href="contact\.html"[^>]*>Visit us/);
+  assert.match(arabic, /href="\.\/#how">كيف نعمل/);
+  assert.match(arabic, /href="business-setup\.html">خدمات الشركات PRO/);
+  assert.match(arabic, /href="contact\.html"[^>]*>موقعنا/);
+});
+
+test('homepage uses a lightweight office illustration and keeps the address section map-free', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const markup = home(lang, copy);
+    const location = visitBlock(copy, lang);
+
+    assert.match(markup, /class="hero-actions"/);
+    assert.match(markup, /hero-office-license/);
+    assert.doesNotMatch(markup, /class="stat-strip"/);
+    assert.match(location, /class="office-showcase"/);
+    assert.match(location, /<img[^>]+loading="lazy"/);
+    assert.match(location, /href="https:\/\/www\.google\.com\/maps/);
+    assert.doesNotMatch(location, /<iframe/);
+  }
+});
+
+test('contact quote form exposes a real WhatsApp fallback action', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const markup = contact(lang, copy);
+
+    assert.match(markup, /data-contact-result role="status" hidden/);
+    assert.match(markup, /data-fallback-label=/);
+    assert.match(markup, /data-fallback-open=/);
+    assert.match(markup, /data-contact-fallback-link target="_blank"/);
+  }
 });

@@ -9,6 +9,7 @@
   const nav = document.getElementById('nav');
 
   if (toggle && nav) {
+    const header = document.querySelector('.site-header');
     const setOpen = (open) => {
       body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', String(open));
@@ -26,11 +27,28 @@
       if (event.key === 'Escape' && body.classList.contains('nav-open')) {
         setOpen(false);
         toggle.focus();
+        return;
+      }
+
+      if (event.key === 'Tab' && body.classList.contains('nav-open')) {
+        const focusable = Array.from(
+          header.querySelectorAll('a[href], button:not([disabled])'),
+        ).filter((element) => element.getClientRects().length > 0);
+        const first = focusable[0];
+        const last = focusable.at(-1);
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1000) setOpen(false);
+      if (window.innerWidth > 1080) setOpen(false);
     });
 
     document.addEventListener('click', (event) => {
@@ -138,6 +156,21 @@
   if (form) {
     const fields = ['name', 'phone', 'service', 'visitDate'];
     const visitDate = form.elements.visitDate;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const result = form.querySelector('[data-contact-result]');
+    const fallback = form.querySelector('[data-contact-fallback]');
+    const fallbackLink = form.querySelector('[data-contact-fallback-link]');
+    let submitted = false;
+
+    const resetSubmission = () => {
+      if (!submitted) return;
+      submitted = false;
+      submitButton.disabled = false;
+      result.hidden = true;
+    };
+
+    form.addEventListener('input', resetSubmission);
+    form.addEventListener('change', resetSubmission);
 
     const setVisitDateMinimum = () => {
       if (!visitDate) return;
@@ -202,6 +235,7 @@
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (submitted) return;
 
       setVisitDateMinimum();
       const firstInvalid = validate();
@@ -238,7 +272,14 @@
 
       const text = lines.filter(Boolean).join('\n');
       const number = form.dataset.wa || '971521113478';
-      window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+      fallback.textContent = form.dataset.fallbackLabel;
+      fallbackLink.href = url;
+      fallbackLink.textContent = form.dataset.fallbackOpen;
+      result.hidden = false;
+      submitted = true;
+      submitButton.disabled = true;
+      window.open(url, '_blank', 'noopener');
     });
   }
 
@@ -250,6 +291,19 @@
     const serviceField = quickQuote.elements.service;
     const nameError = quickQuote.querySelector('#quick-quote-name-error');
     const serviceError = quickQuote.querySelector('#quick-quote-service-error');
+    const submitButton = quickQuote.querySelector('button[type="submit"]');
+    const result = quickQuote.querySelector('[data-quote-result]');
+    let submitted = false;
+
+    const resetSubmission = () => {
+      if (!submitted) return;
+      submitted = false;
+      submitButton.disabled = false;
+      result.hidden = true;
+    };
+
+    quickQuote.addEventListener('input', resetSubmission);
+    quickQuote.addEventListener('change', resetSubmission);
 
     const validateName = () => {
       const message =
@@ -272,6 +326,8 @@
 
     quickQuote.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (submitted) return;
+
       const invalidName = validateName();
       const invalidService = !serviceField.value;
       serviceField.setAttribute('aria-invalid', String(invalidService));
@@ -287,13 +343,14 @@
       const service = serviceField.selectedOptions[0].textContent.trim();
       const message = `${quickQuote.dataset.messageGreeting} ${nameField.value.trim()}. ${quickQuote.dataset.messageQuote} ${service} (${urgency}).`;
       const url = `https://wa.me/${quickQuote.dataset.wa}?text=${encodeURIComponent(message)}`;
-      const result = quickQuote.querySelector('[data-quote-result]');
       const fallback = quickQuote.querySelector('[data-quote-fallback]');
       const link = quickQuote.querySelector('[data-quote-link]');
       fallback.textContent = quickQuote.dataset.fallbackLabel;
       link.href = url;
       link.textContent = quickQuote.dataset.fallbackOpen;
       result.hidden = false;
+      submitted = true;
+      submitButton.disabled = true;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
   }

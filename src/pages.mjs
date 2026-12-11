@@ -22,15 +22,18 @@ const servicePriceLabel = (id, t) => {
 };
 
 const heroActions = (t, lang) => `
-<div class="btn-row">
-  <a class="btn btn-primary btn-lg" href="${wa(
+<div class="hero-actions">
+  <div class="btn-row">
+    <a class="btn btn-primary btn-lg" href="${wa(
     lang === 'ar'
       ? 'مرحباً قاف، أحتاج إلى عرض سعر لطباعة مستند.'
       : 'Hello Qaaf, I would like a quote for a document.',
   )}" target="_blank" rel="noopener">
     ${icon('whatsapp', 'ico ico-sm')}${t.home.ctaPrimary}
-  </a>
-  <a class="btn btn-ghost btn-lg" href="tel:${site.phoneLandlineHref}" dir="ltr">${t.home.ctaSecondary}</a>
+    </a>
+    <a class="btn btn-ghost btn-lg" href="#services">${t.home.ctaSecondary}${icon('arrow', 'ico ico-sm')}</a>
+  </div>
+  <a class="hero-call" href="tel:${site.phoneLandlineHref}">${icon('phone', 'ico ico-sm')}<span>${t.home.ctaCall}</span></a>
 </div>`;
 
 /* ------------------------------------------------------------------- home */
@@ -64,7 +67,11 @@ ${breadcrumbs(lang, t, 'index')}
       <p class="hero-office-description">${t.home.visitBody}</p>
       <div class="hero-office-address">
         <span>${t.ui.address}</span>
-        <p>${t.about.facts[6][1]}</p>
+        <p>${t.home.officeLocationShort}</p>
+      </div>
+      <div class="hero-office-license">
+        <span>${t.ui.licence} · DET</span>
+        <strong>${site.licence}</strong>
       </div>
       <p class="hero-office-transit">${icon('train', 'ico ico-sm')}<strong>${t.trust.metroValue}</strong><span>${t.trust.metroShort}</span></p>
       <div class="hero-office-actions">
@@ -72,15 +79,6 @@ ${breadcrumbs(lang, t, 'index')}
         <a class="btn btn-ghost" href="${href('typing-centre-deira', lang, lang)}">${t.home.officeCardAction}${icon('arrow', 'ico ico-sm')}</a>
       </div>
     </aside>
-  </div>
-</section>
-
-<section class="stat-strip">
-  <div class="wrap stat-grid">
-    <div class="stat"><strong>${t.trust.serviceCount}</strong><span>${t.trust.servicesLabel}</span></div>
-    <div class="stat"><strong>1529320</strong><span>${t.trust.licenceShort}</span></div>
-    <div class="stat"><strong>AR / EN</strong><span>${t.trust.languageShort}</span></div>
-    <div class="stat"><strong>${t.trust.metroValue}</strong><span>${t.trust.metroShort}</span></div>
   </div>
 </section>
 
@@ -544,7 +542,9 @@ ${breadcrumbs(lang, t, 'contact')}
       <p class="note">${t.contact.note}</p>
     </div>
 
-    <form class="quote-form" id="quote-form" novalidate data-wa="${site.whatsappNumber}">
+    <form class="quote-form" id="quote-form" novalidate data-wa="${site.whatsappNumber}"
+      data-fallback-label="${escAttr(t.quickQuote.fallback)}"
+      data-fallback-open="${escAttr(t.quickQuote.fallbackOpen)}">
       <h2>${t.contact.formTitle}</h2>
       <label>
         <span>${t.contact.formFields.name}</span>
@@ -585,6 +585,10 @@ ${breadcrumbs(lang, t, 'contact')}
         'whatsapp',
         'ico ico-sm',
       )}${t.contact.formFields.submit}</button>
+      <p class="form-result" data-contact-result role="status" hidden>
+        <span data-contact-fallback></span>
+        <a data-contact-fallback-link target="_blank" rel="noopener noreferrer"></a>
+      </p>
       <p class="form-note">${t.contact.formFields.visitNote} ${t.ui.formNote}</p>
     </form>
   </div>

@@ -42,11 +42,10 @@ export const PAGES = [
 
 export const NAV = [
   { key: 'services', id: 'services' },
-  { key: 'visa', id: 'visa-emirates-id' },
-  { key: 'business', id: 'business-setup' },
-  { key: 'attestation', id: 'attestation' },
+  { key: 'business', labelKey: 'businessPro', id: 'business-setup' },
+  { key: 'how', anchor: 'how' },
   { key: 'about', id: 'about' },
-  { key: 'contact', id: 'contact' },
+  { key: 'visit', id: 'contact' },
 ];
 
 export const fileFor = (id) => (id === 'index' ? 'index.html' : `${id}.html`);
@@ -116,7 +115,9 @@ export const icon = (name, cls = 'ico') =>
 /* ------------------------------------------------------------------- logo */
 
 export const logo = (lang, t) => `
-<a class="brand" href="${href('index', lang, lang)}" aria-label="${esc(site.name)}">
+<a class="brand" href="${href('index', lang, lang)}" aria-label="${esc(
+  lang === 'ar' ? site.nameAr : site.name,
+)}">
   <span class="brand-mark" aria-hidden="true">
     <img src="${asset(lang, 'logo-mark.png')}" alt="" width="46" height="52" decoding="async">
   </span>
@@ -129,18 +130,22 @@ export const logo = (lang, t) => `
 /* ----------------------------------------------------------------- header */
 
 export const header = (active, lang, t) => {
-  const navLinks = NAV.map(
-    (item) => `<li><a href="${href(item.id, lang, lang)}"${
+  const navLinks = NAV.map((item) => {
+    const destination = item.anchor
+      ? `${href('index', lang, lang)}#${item.anchor}`
+      : href(item.id, lang, lang);
+    const label = t.nav[item.labelKey || item.key];
+    return `<li><a href="${destination}"${
       active === item.id ? ' aria-current="page"' : ''
-    }>${t.nav[item.key]}</a></li>`,
-  ).join('');
+    }>${label}</a></li>`;
+  }).join('');
 
   return `
 <a class="skip-link" href="#main">${t.ui.skip}</a>
 <header class="site-header">
   <div class="wrap header-inner">
     ${logo(lang, t)}
-    <nav class="nav" id="nav" aria-label="${lang === 'ar' ? 'التنقل الرئيسي' : 'Main'}">
+    <nav class="nav" id="nav" aria-label="${lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}">
       <ul>${navLinks}</ul>
     </nav>
     <div class="header-actions">
@@ -207,7 +212,7 @@ export const footer = (lang, t) => {
     <div>
       <h2 class="footer-title">${t.footer.contactTitle}</h2>
       <ul class="footer-contact">
-        <li>${icon('pin')}<span>${t.about.facts[6][1]}</span></li>
+        <li>${icon('pin')}<span>${t.footer.locationShort}</span></li>
         <li>${icon('phone')}<a href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a></li>
         <li>${icon('whatsapp')}<a href="${wa()}" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="${t.ui.chatOnWhatsApp}">${site.phoneMobile}</a></li>
         <li>${icon('mail')}<a href="mailto:${site.email}" dir="ltr">${site.email}</a></li>
@@ -443,7 +448,7 @@ export const serviceUpdates = (lang, t, posters = POSTERS) => `
 </section>`;
 
 export const ctaBand = (t) => `
-<section class="cta-band">
+<section class="cta-band" id="quote">
   <div class="wrap cta-inner">
     <div>
       <h2>${t.home.ctaTitle}</h2>
@@ -494,9 +499,6 @@ export const ctaBand = (t) => `
 </section>`;
 
 export const visitBlock = (t, lang) => {
-  const embed = `<iframe class="map" src="${site.mapEmbed}" loading="lazy" title="${
-    lang === 'ar' ? 'موقع قاف على الخريطة' : 'Qaaf location map'
-  }" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
   return `
 <section class="visit" id="visit">
   <div class="wrap visit-grid">
@@ -535,14 +537,14 @@ export const visitBlock = (t, lang) => {
     </div>
     <div class="visit-map">
       <figure class="office-showcase">
-        <iframe src="${site.streetViewEmbed}" title="${esc(t.home.officeShowcaseAlt)}"
-          loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <img src="${asset(lang, 'office-placeholder.svg')}" alt="${esc(
+          t.home.officeShowcaseAlt,
+        )}" width="1200" height="500" loading="lazy" decoding="async">
         <figcaption>
           <span>${t.home.officeShowcaseCaption}</span>
           <a href="${site.streetViewUrl}" target="_blank" rel="noopener noreferrer">${t.home.officeShowcaseLink}</a>
         </figcaption>
       </figure>
-      ${embed}
     </div>
   </div>
 </section>`;
