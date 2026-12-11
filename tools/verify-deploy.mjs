@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { site } from '../src/content.mjs';
+import { CONTENT_SECURITY_POLICY } from '../src/layout.mjs';
 
 const read = (p) => readFileSync(p, 'utf8');
 const uniq = (arr) => [...new Set(arr)];
 const origin = `https://${site.domain}`;
 const problems = [];
+const apacheConfig = read('dist/.htaccess');
 
 const vercelConfig = JSON.parse(read('vercel.json'));
 const distVercelConfig = JSON.parse(read('dist/vercel.json'));
@@ -16,8 +18,21 @@ const redirectSignature = (config) =>
     .map(({ source, destination }) => `${source} -> ${destination}`)
     .sort()
     .join('\n');
+const contentSecurityPolicy = (config) =>
+  config.headers
+    ?.flatMap((rule) => rule.headers || [])
+    .find((header) => header.key === 'Content-Security-Policy')?.value;
 if (redirectSignature(vercelConfig) !== redirectSignature(distVercelConfig)) {
   problems.push('root and generated Vercel redirect rules differ');
+}
+if (
+  contentSecurityPolicy(vercelConfig) !== CONTENT_SECURITY_POLICY ||
+  contentSecurityPolicy(distVercelConfig) !== CONTENT_SECURITY_POLICY
+) {
+  problems.push('root or generated Vercel CSP does not match the page bootstrap');
+}
+if (!apacheConfig.includes(`Header always set Content-Security-Policy "${CONTENT_SECURITY_POLICY}"`)) {
+  problems.push('generated Apache CSP does not match the page bootstrap');
 }
 for (const [source, destination] of [
   ['/services', '/services.html'],

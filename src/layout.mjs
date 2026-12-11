@@ -1,5 +1,33 @@
 // Layout: document shell, header, footer, shared components.
+import { createHash } from 'node:crypto';
 import { site, wa } from './content.mjs';
+
+export const PAGE_BOOTSTRAP = `(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    if (!document.referrer) return;
+    if (new URL(document.referrer).origin !== location.origin) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('is-entering');
+  } catch (error) {}
+})();`;
+
+const pageBootstrapHash = createHash('sha256').update(PAGE_BOOTSTRAP).digest('base64');
+export const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${pageBootstrapHash}'`,
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  'frame-src https://www.google.com',
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  'upgrade-insecure-requests',
+].join('; ');
 
 export const PAGES = [
   'index',
@@ -319,18 +347,7 @@ ${lang === 'ar'
 <link rel="preload" href="${prefix}assets/fonts/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin>`
   : `<link rel="preload" href="${prefix}assets/fonts/jakarta-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${prefix}assets/fonts-${lang}.css${version}">
-<script>
-  (function () {
-    var root = document.documentElement;
-    root.classList.add('js');
-    try {
-      if (!document.referrer) return;
-      if (new URL(document.referrer).origin !== location.origin) return;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      root.classList.add('is-entering');
-    } catch (error) {}
-  })();
-</script>
+<script>${PAGE_BOOTSTRAP}</script>
 <link rel="stylesheet" href="${prefix}assets/styles.css${version}">
 ${jsonLd.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n')}
 </head>

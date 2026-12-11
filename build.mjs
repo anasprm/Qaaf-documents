@@ -7,7 +7,12 @@ import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 
 import { site, COPY } from './src/content.mjs';
-import { document as doc, PAGES, fileFor } from './src/layout.mjs';
+import {
+  CONTENT_SECURITY_POLICY,
+  document as doc,
+  PAGES,
+  fileFor,
+} from './src/layout.mjs';
 import * as pages from './src/pages.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -214,7 +219,7 @@ ${urls.join('\n')}
 
   await writeFile(
     join(dist, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
     'utf8',
   );
 
@@ -269,6 +274,7 @@ ErrorDocument 404 /404.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "${CONTENT_SECURITY_POLICY}"
   <FilesMatch "\\.(css|js|svg|png|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
@@ -317,6 +323,7 @@ const VERCEL = JSON.stringify(
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'geolocation=(), microphone=(), camera=()' },
+          { key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY },
         ],
       },
     ],

@@ -35,18 +35,16 @@
 <link rel="apple-touch-icon" sizes="192x192" href="assets/favicon-192.png">
 <link rel="preload" href="assets/fonts/jakarta-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts-en.css?v=5eb062410be3">
-<script>
-  (function () {
-    var root = document.documentElement;
-    root.classList.add('js');
-    try {
-      if (!document.referrer) return;
-      if (new URL(document.referrer).origin !== location.origin) return;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      root.classList.add('is-entering');
-    } catch (error) {}
-  })();
-</script>
+<script>(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  try {
+    if (!document.referrer) return;
+    if (new URL(document.referrer).origin !== location.origin) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('is-entering');
+  } catch (error) {}
+})();</script>
 <link rel="stylesheet" href="assets/styles.css?v=5eb062410be3">
 
 </head>

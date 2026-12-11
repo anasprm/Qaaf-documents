@@ -187,6 +187,8 @@ for (const file of html) {
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locs = (sitemap.match(/<loc>/g) || []).length;
 if (locs !== 16) problems.push(`sitemap has ${locs} urls`);
+const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
+if (!/^Disallow: \/api\/$/m.test(robots)) problems.push('robots.txt does not disallow API routes');
 for (const [service, pricing] of Object.entries(servicePricing)) {
   if (
     pricing.type !== 'quote' ||
