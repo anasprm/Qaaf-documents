@@ -1,11 +1,11 @@
 # Qaaf Documents production audit
 
 **Audit date:** 2026-12-11 · **Production origin:** <https://qaafdocuments.vercel.app>
-**Current status:** Implementation and local verification passed; confirmation of the pushed
-production headers and robots file is pending. The intended final status is READY WITH DOCUMENTED
-LIMITATIONS if post-deployment checks pass. Owner confirmation is still required for business facts,
-webhook handling and privacy retention. This is not a legal-compliance certification or a
-penetration test.
+**Current status:** READY WITH DOCUMENTED LIMITATIONS. Hardening from commit `e0a3263` (`fix: harden
+production security and crawl rules`) is live. Post-deployment checks confirmed the security headers
+and crawl rules, all 16 canonical routes, and the English/Arabic map embeds. Owner confirmation is
+still required for business facts, webhook handling and privacy retention. This is not a
+legal-compliance certification or a penetration test.
 
 ## Executive summary
 
@@ -16,8 +16,10 @@ responsive layouts passed the available checks.
 
 This audit adds a restrictive, hash-based Content Security Policy (CSP), keeps it synchronized
 across Vercel and generated Apache configuration, adds a verification check for policy drift, and
-disallows crawling `/api/` in `robots.txt`. Build and automated checks pass. A non-sensitive
-production Gemini request returned a response. No WhatsApp message or real lead was sent.
+disallows crawling `/api/` in `robots.txt`. The deployed CSP and `robots.txt` were verified, as were
+all 16 English/Arabic routes. A non-sensitive request through the production assistant returned a
+response; the Google Maps embed loaded in both contact-page locales. These browser checks had no
+CSP violations or JavaScript exceptions. No WhatsApp message or real lead was sent.
 
 The deployment uses `qaafdocuments.vercel.app`; the `www` subdomain has a certificate-name
 mismatch and is not a supported canonical host. The optional lead webhook destination and its data
@@ -117,17 +119,20 @@ domain and its DNS/parking status must be confirmed before changing the configur
 - **Checklist:** missing service/document selection produced the expected hint. Selecting a
   checklist item in Arabic produced the localized WhatsApp draft with the selected service and
   document. No message was sent.
-- **AI:** one non-sensitive production request returned HTTP 200 and the expected closing question.
-  Local browser tests exercised mocked success and failure UI paths; the failure UI retained a
-  WhatsApp support link and restored the composer. No sensitive prompt was used.
+- **AI:** a non-sensitive prompt sent through the production browser UI returned a response and the
+  expected closing question. No CSP violation or JavaScript exception occurred. Local browser tests
+  exercised mocked success and failure UI paths; the failure UI retained a WhatsApp support link and
+  restored the composer. No sensitive prompt was used.
 - **Lead endpoint:** production GET returned 405; a POST with `consent:false` returned 400. No
   valid lead was submitted, no webhook was invoked, and no customer data was used.
 - **Language and navigation:** production route inspection showed `lang="en"`/`dir="ltr"` and
   `lang="ar"`/`dir="rtl"` on corresponding pages. At 375 px, the mobile menu opened, moved focus to
   navigation, and Escape closed it and restored focus.
-- **Map and external links:** the contact page contains a titled lazy-loaded Google Maps iframe.
-  It requests Google Maps content from a third-party host. Official portal links use HTTPS and
-  `target="_blank" rel="noopener noreferrer"`.
+- **Map and external links:** after scrolling the English and Arabic production contact pages into
+  view, the titled Google Maps iframe loaded its `google.com/maps/embed` frame in both. No CSP
+  violation occurred. Google’s embedded view still logs blocked accelerometer/device-orientation
+  warnings under the Permissions Policy; no sensor permission was granted. Official portal links
+  use HTTPS and `target="_blank" rel="noopener noreferrer"`.
 
 WhatsApp receipt/delivery was deliberately not tested. Repeated clicks on a draft-based form can
 open another draft; there is no server-side submission to deduplicate. The AI composer disables
@@ -176,7 +181,7 @@ itself while its request is pending.
   consent box. The production webhook configuration, processor, location and retention were not
   inspected or exercised.
 - No analytics or tracking implementation was found in the project source. The Google Maps iframe
-  connects to Google when loaded.
+  connects to Google when loaded; its frame was confirmed loading on both production contact routes.
 - Existing localized notices disclose Gemini use, discourage sharing identity numbers/OTPs/payment
   details/documents, and describe optional consent. No standalone privacy policy exists. Do not
   claim that hosting or third-party providers never retain data. Confirm the webhook processor,
@@ -193,7 +198,8 @@ itself while its request is pending.
   alt text intentionally.
 - Manual browser checks covered the skip link/visible focus pattern, mobile navigation keyboard
   open/Escape/focus return, form labels and error announcements, the Arabic RTL route, and the
-  localized checklist.
+  localized checklist. On the production homepage, the first Tab focused the “Skip to content” link
+  with a visible outline.
 - Local English homepage and Arabic contact page were checked at widths 320, 375, 390, 768, 1024
   and 1440 px; no horizontal overflow was measured.
 - The project has no axe/WCAG automation dependency. Color contrast was not measured, and a
@@ -202,9 +208,9 @@ itself while its request is pending.
 
 ## Performance and compatibility
 
-- A single Chromium production navigation sample reported FCP/LCP 188 ms, CLS 0, DOMContentLoaded
-  127 ms and load 678 ms. This was an unthrottled, cached lab sample, not field data or a formal
-  Lighthouse run; it should not be compared directly with Core Web Vitals targets.
+- A single Chromium navigation sample on the deployed release reported FCP/LCP 164 ms, CLS 0,
+  DOMContentLoaded 109 ms and load 540 ms. This was an unthrottled, cached lab sample, not field
+  data or a formal Lighthouse run; it should not be compared directly with Core Web Vitals targets.
 - INP field data is unavailable because the site has no real-user monitoring. No INP value is
   claimed.
 - Generated homepage HTML is about 76 KB; `styles.css` is about 102 KB and `main.js` about 37 KB.
@@ -220,6 +226,8 @@ itself while its request is pending.
 
 | Check | Result |
 |---|---|
+| Production deployment (2026-12-11) | Passed; CSP/headers and robots verified; all 16 routes returned HTTP 200 |
+| Production browser smoke checks | Passed; assistant, bilingual map frames, skip-link focus; no CSP violations or JS exceptions |
 | `npm run build` | Passed; generated 18 content/404 pages |
 | `npm test` | Passed; 18/18 tests |
 | `npm run audit` | Passed; 18 HTML documents, 72 generated files, 16 sitemap URLs, no problems |

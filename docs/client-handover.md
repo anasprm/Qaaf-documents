@@ -25,12 +25,13 @@ into `dist/vercel.json`.
 
 The brochure forms create WhatsApp links in the visitor's browser; there is no lead database.
 The optional consent-based lead backup needs `LEAD_WEBHOOK_URL`. The AI assistant needs
-`GEMINI_API_KEY`. These Vercel environment variables, the external webhook, and live Gemini
-delivery are not verified from this repository. Do not copy secret values into this document or
-the repository.
+`GEMINI_API_KEY`. Vercel environment configuration and the external webhook are not verifiable from
+this repository. A non-sensitive live Gemini UI request was smoke-tested; no key was inspected.
+Do not copy secret values into this document or the repository.
 
-The office map uses a configured Dubai location and a Google Maps iframe. Confirm the pin against
-the office entrance before making it the definitive customer route.
+The office map uses a configured Dubai location and a Google Maps iframe; it loaded on both
+production contact-page locales. Confirm the pin against the office entrance before making it the
+definitive customer route.
 
 ## Owner confirmations before handover
 
@@ -65,7 +66,11 @@ Verified in this workspace:
   handoff were exercised. Required service selection and clipboard failure feedback were also
   checked.
 
-The browser checks used local preview content. A non-sensitive live Gemini request returned a
-valid answer; no API key was inspected. WhatsApp messages were not sent, and no real lead was sent
-to the optional webhook. Its provider, configuration and retention remain unverified. Address
-naming, mailbox activity, hours and other business facts still require owner confirmation.
+Interactive feature checks used local preview content unless noted above. Production smoke checks on
+2026-12-11 confirmed all 16 English/Arabic content routes returned HTTP 200 with correct language
+and direction, the deployed CSP and `/api/` crawl exclusion, map-frame loading in both contact-page
+locales, a non-sensitive live Gemini UI response, and visible keyboard focus on the homepage skip
+link. No CSP violations or JavaScript exceptions occurred. WhatsApp messages were not sent, and no
+real lead was sent to the optional webhook. Its provider, configuration and retention remain
+unverified. Address naming, mailbox activity, hours and other business facts still require owner
+confirmation.
