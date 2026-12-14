@@ -99,8 +99,6 @@ const en = {
     chatOnWhatsApp: 'Chat on WhatsApp',
     checkedCount: 'selected',
     pricingLabel: 'Request a Quote',
-    pricingDisclaimer:
-      'Service fees are confirmed before work begins. Government charges are separate unless stated otherwise.',
     serviceSearch: 'Find a service',
     serviceSearchHint: 'Search by service, authority or document',
     servicesCount: 'services',
@@ -998,8 +996,6 @@ const ar = {
     chatOnWhatsApp: 'تحدث معنا على واتساب',
     checkedCount: 'محدد',
     pricingLabel: 'اطلب عرض سعر',
-    pricingDisclaimer:
-      'تُؤكد رسوم الخدمة قبل البدء. الرسوم الحكومية منفصلة ما لم يُذكر خلاف ذلك.',
     serviceSearch: 'ابحث عن خدمة',
     serviceSearchHint: 'ابحث بالخدمة أو الجهة أو المستند',
     servicesCount: 'خدمات',

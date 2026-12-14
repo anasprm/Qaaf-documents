@@ -120,7 +120,6 @@ ${breadcrumbs(lang, t, 'index')}
         )
         .join('')}
     </ul>
-    <p class="service-pricing-disclaimer">${t.ui.pricingDisclaimer}</p>
     <p class="service-empty" data-service-empty role="status" hidden>${t.ui.noServicesFound} <a href="${href('contact', lang, lang)}">${t.ui.talkToUs}</a></p>
     <p class="center"><a class="btn btn-ghost" href="${href('services', lang, lang)}">${
       t.home.servicesCta
