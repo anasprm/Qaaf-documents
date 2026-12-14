@@ -51,11 +51,9 @@ export const NAV = [
 export const fileFor = (id) => (id === 'index' ? 'index.html' : `${id}.html`);
 
 /** Link to a page in a given language, relative to the current page's folder. */
-export function href(id, lang, currentLang) {
-  const home = id === 'index';
-  if (lang === currentLang) return home ? './' : fileFor(id);
-  if (lang === 'ar') return home ? 'ar' : `ar/${fileFor(id)}`;
-  return home ? '../' : `../${fileFor(id)}`;
+export function href(id, lang, _currentLang) {
+  if (id === 'index') return lang === 'ar' ? '/ar' : '/';
+  return lang === 'ar' ? `/ar/${fileFor(id)}` : `/${fileFor(id)}`;
 }
 
 export const asset = (lang, path) => (lang === 'ar' ? `../assets/${path}` : `assets/${path}`);
@@ -561,7 +559,7 @@ export const breadcrumbs = (lang, t, id) => {
     contact: t.nav.contact,
   }[id];
   return `<nav class="crumbs wrap" aria-label="Breadcrumb">
-    <a href="${fileFor('index')}">${t.nav.home}</a>
+    <a href="${href('index', lang, lang)}">${t.nav.home}</a>
     <span aria-hidden="true">/</span>
     <span>${label}</span>
   </nav>`;

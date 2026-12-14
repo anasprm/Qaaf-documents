@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COPY } from '../src/content.mjs';
-import { footer, header, visitBlock } from '../src/layout.mjs';
-import { contact, home, services, visa } from '../src/pages.mjs';
+import { breadcrumbs, footer, header, href, PAGES, visitBlock } from '../src/layout.mjs';
+import { contact, home, notFound, services, visa } from '../src/pages.mjs';
 
 test('Arabic homepage visa card includes singular search terms', () => {
   const markup = home('ar', COPY.ar);
@@ -36,12 +36,42 @@ test('primary navigation links to the redesigned sections in both languages', ()
   const english = header('services', 'en', COPY.en);
   const arabic = header('services', 'ar', COPY.ar);
 
-  assert.match(english, /href="\.\/#how">How it works/);
-  assert.match(english, /href="business-setup\.html">Business PRO/);
-  assert.match(english, /href="contact\.html"[^>]*>Visit us/);
-  assert.match(arabic, /href="\.\/#how">كيف نعمل/);
-  assert.match(arabic, /href="business-setup\.html">خدمات الشركات PRO/);
-  assert.match(arabic, /href="contact\.html"[^>]*>موقعنا/);
+  assert.match(english, /href="\/#how">How it works/);
+  assert.match(english, /href="\/business-setup\.html">Business PRO/);
+  assert.match(english, /href="\/contact\.html"[^>]*>Visit us/);
+  assert.match(arabic, /href="\/ar#how">كيف نعمل/);
+  assert.match(arabic, /href="\/ar\/business-setup\.html">خدمات الشركات PRO/);
+  assert.match(arabic, /href="\/ar\/contact\.html"[^>]*>موقعنا/);
+});
+
+test('bilingual route map keeps every internal page in its selected language', () => {
+  assert.equal(href('index', 'en', 'ar'), '/');
+  assert.equal(href('index', 'ar', 'en'), '/ar');
+
+  for (const id of PAGES) {
+    assert.match(href(id, 'ar', 'en'), /^\/ar(?:$|\/.*\.html)$/);
+  }
+  for (const id of PAGES) {
+    if (id === 'index') assert.equal(href(id, 'en', 'ar'), '/');
+    else assert.equal(href(id, 'en', 'ar'), `/${id === 'index' ? 'index.html' : `${id}.html`}`);
+  }
+});
+
+test('language switch and 404 links preserve the matching language', () => {
+  const english = header('services', 'en', COPY.en);
+  const arabic = header('services', 'ar', COPY.ar);
+
+  assert.match(english, /class="lang-switch"[^>]+href="\/ar\/services\.html"/);
+  assert.match(arabic, /class="lang-switch"[^>]+href="\/services\.html"/);
+  assert.match(notFound('ar', COPY.ar), /href="\/ar"/);
+  assert.match(notFound('ar', COPY.ar), /href="\/ar\/services\.html"/);
+  assert.match(notFound('en', COPY.en), /href="\//);
+  assert.match(notFound('en', COPY.en), /href="\/services\.html"/);
+});
+
+test('breadcrumbs use locale-aware absolute home routes', () => {
+  assert.match(breadcrumbs('ar', COPY.ar, 'services'), /href="\/ar"/);
+  assert.match(breadcrumbs('en', COPY.en, 'services'), /href="\//);
 });
 
 test('homepage uses an interactive office map and keeps lightweight performance behavior', () => {

@@ -622,8 +622,8 @@ export const notFound = (lang, t) => `
     <h1>${t.notFound.h1}</h1>
     <p class="lede">${t.notFound.body}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="index.html">${t.ui.backHome}</a>
-      <a class="btn btn-ghost" href="services.html">${t.ui.allServices}</a>
+      <a class="btn btn-primary" href="${href('index', lang, lang)}">${t.ui.backHome}</a>
+      <a class="btn btn-ghost" href="${href('services', lang, lang)}">${t.ui.allServices}</a>
     </div>
   </div>
 </section>

@@ -35,7 +35,10 @@ for (const file of files) {
   for (const ref of refs) {
     const clean = ref.split('#')[0].split('?')[0];
     if (!clean) continue;
-    if (!existsSync(resolve(dirname(file), clean))) {
+    const base = clean.startsWith('/')
+      ? resolve('dist', clean === '/' ? 'index.html' : clean.slice(1))
+      : resolve(dirname(file), clean);
+    if (!existsSync(base) && !existsSync(`${base}.html`) && !existsSync(join(base, 'index.html'))) {
       console.log('MISSING', rel, '->', ref);
       bad += 1;
     }

@@ -1,0 +1,691 @@
+CLIENT PRESENTATION
+
+QAAF DOCUMENTS
+CLEARING SERVICES
+WEBSITE OVERVIEW & BUSINESS VALUE
+A detailed presentation of the website experience,
+customer-facing features, and business benefits.
+
+https://qaafdocuments.vercel.app/
+
+QAAF DOCUMENTS CLEARING SERVICES | 1
+
+PRESENTATION GUIDE
+
+Contents
+01
+
+Executive summary
+
+02
+
+The website at a glance
+
+03
+
+Homepage: first impressions
+
+04
+
+Service page: document attestation
+
+05
+
+Service page: business setup
+
+06
+
+Visa and Emirates ID
+
+07
+
+About the business
+
+08
+
+Contact and directions
+
+09
+
+Enquiry form
+
+10
+
+Frequently asked questions
+
+11
+
+English and Arabic experience
+
+12
+
+Customer journey
+
+13
+
+Business benefits
+
+14
+
+Visual website gallery
+
+15
+
+Handover priorities
+
+16
+
+Final summary
+
+QAAF DOCUMENTS CLEARING SERVICES | 2
+
+SECTION 01
+
+Executive summary
+Qaaf Documents Clearing Services has a dedicated bilingual website that introduces the business, organises service
+information and provides clear routes for visitors to make contact. The public route set includes the homepage, a general
+services page, visa and Emirates ID information, business setup, attestation, a Deira centre page, an about page and a
+contact page. Each area is also available in Arabic.
+The customer journey begins with a clear introduction and continues through relevant service pages, supporting
+information and direct communication. The result is a more complete visitor experience than a simple brochure: it gives
+customers a clear place to learn, prepare and contact the business, while giving Qaaf one consistent destination to
+share.
+
+Homepage
+The main English visitor destination.
+
+Website roles
+Role
+
+Purpose
+
+Customer benefit
+
+Discover
+
+Introduce the business
+
+Immediate context
+
+Understand
+
+Explain services
+
+Relevant information
+
+Prepare
+
+Support document questions
+
+More organised enquiries
+
+Contact
+
+Provide direct routes
+
+Clear next step
+
+QAAF DOCUMENTS CLEARING SERVICES | 3
+
+SECTION 02
+
+The website at a glance
+Page
+
+Primary purpose
+
+Visitor action
+
+Homepage
+
+Introduce Qaaf
+
+Explore services or contact
+
+Services
+
+Organise service categories
+
+Search, review and open a checklist
+
+Visa & Emirates ID
+
+Present a specific service group
+
+Review details and continue
+
+Business setup
+
+Present a separate business
+category
+
+Understand and make an enquiry
+
+Attestation
+
+Present a dedicated attestation page
+
+Review information and contact
+
+Deira centre
+
+Present office and visit information
+
+View address, hours and directions
+
+About
+
+Provide business context
+
+Understand the organisation
+
+Contact
+
+Concentrate communication routes
+
+Call, message or prepare an enquiry
+
+Services page
+The general services destination.
+
+QAAF DOCUMENTS CLEARING SERVICES | 4
+
+SECTION 03
+
+Homepage: first impressions and navigation
+
+English homepage
+Navigation, business introduction and primary contact routes.
+
+What it communicates
+The homepage provides immediate orientation: the business name, operating location, main service areas and the
+available ways to make contact.
+
+Why it matters
+Visitors can understand the business before navigating a larger service catalogue. The main navigation keeps service,
+business setup, office and about information within a short route.
+
+Business value
+The homepage is a central destination for email signatures, social profiles and direct customer links. It presents the
+business consistently while directing visitors to more detailed pages.
+
+QAAF DOCUMENTS CLEARING SERVICES | 5
+
+SECTION 04
+
+Service page: document attestation
+
+Attestation service page
+A dedicated destination for attestation information.
+
+Purpose
+A dedicated attestation page keeps this subject distinct from a general service list. It gives visitors a clear title, supporting
+detail and a route to continue contact.
+
+Business value
+The page provides a direct reference for a customer asking about attestation and makes it possible to share a servicespecific destination.
+
+Information discipline
+The page presents attestation as a clearly defined service category. Government requirements, individual cases and
+fees remain specific to the applicable transaction.
+
+QAAF DOCUMENTS CLEARING SERVICES | 6
+
+SECTION 05
+
+Service page: business setup
+
+Business setup service page
+A dedicated destination for business setup information.
+
+Why the dedicated destination is useful
+Business setup is separated from typing and attestation categories, giving visitors a clear place to review the service.
+
+Visitor journey
+A visitor can move from general interest to a relevant service description and then to the contact journey without
+navigating through unrelated information.
+
+Business value
+The category creates a specific, shareable reference for customer conversations while keeping the wider services page
+organised.
+
+QAAF DOCUMENTS CLEARING SERVICES | 7
+
+SECTION 06
+
+Visa and Emirates ID information
+
+Visa and Emirates ID page
+Dedicated information for a high-interest service category.
+
+Information role
+This route gives visa and Emirates ID enquiries their own destination. The separate page keeps the subject easy to find
+and supports a more focused conversation.
+
+Enquiry support
+The page works alongside the general services page, the document checklist and direct communication routes. Together
+they give a visitor a practical path from interest to enquiry.
+
+QAAF DOCUMENTS CLEARING SERVICES | 8
+
+SECTION 07
+
+About the business
+
+About page
+Public business context presented in the same visual system.
+
+Purpose
+The About page gives visitors context beyond the service list. It provides a consistent place to understand the
+organisation and the way it presents its work.
+
+How it supports the journey
+A visitor arriving from a social profile or direct message can use this page to understand who they are contacting without
+leaving the main website.
+
+QAAF DOCUMENTS CLEARING SERVICES | 9
+
+SECTION 08
+
+Contact and directions
+
+English contact page
+Office, opening hours, direct contact methods and enquiry form.
+
+Clear contact information
+The dedicated contact page brings together the office, telephone, WhatsApp, email and enquiry information in one
+destination.
+
+Why separation is useful
+Contact information remains easy to find after a visitor has reviewed a service page. The page can also be shared
+directly when a customer needs the office details.
+
+Available routes
+
+
+
+
+
+
+Landline telephone
+Mobile and WhatsApp
+Email
+Office address and map
+Opening-hours information
+
+QAAF DOCUMENTS CLEARING SERVICES | 10
+
+SECTION 09
+
+Enquiry form
+
+English enquiry form
+
+Arabic enquiry form
+
+Structured fields in the English layout.
+
+Corresponding fields in the Arabic layout.
+
+Intended purpose
+The structured form allows a visitor to provide a name, phone or WhatsApp number, service category, optional visit date
+and time, and a short message.
+
+Practical benefit
+The form gives the visitor a composed way to describe an enquiry. A named service and requested visit details provide
+useful context for the next conversation.
+
+QAAF DOCUMENTS CLEARING SERVICES | 11
+
+SECTION 10
+
+Frequently asked questions
+
+Expanded FAQ state
+A clear answer displayed within the homepage FAQ area.
+
+Why the feature matters
+FAQs give visitors a place to review common questions before direct contact. They make supporting information
+accessible and help people prepare a more relevant enquiry.
+
+Customer experience
+An expanded answer keeps the information close to the visitor's position on the homepage, without requiring another
+page or a separate conversation.
+
+QAAF DOCUMENTS CLEARING SERVICES | 12
+
+SECTION 11
+
+English and Arabic experience
+
+English homepage
+
+Arabic homepage
+
+Left-to-right navigation and presentation.
+
+Right-to-left navigation and presentation.
+
+Bilingual accessibility
+English and Arabic destinations make the website usable by a wider audience in Dubai. The Arabic version uses right-toleft document direction and localised navigation.
+
+Consistent interface
+
+
+
+
+
+
+Navigation direction
+Text and card alignment
+Form labels
+Service terminology
+Mixed Arabic and English information
+
+QAAF DOCUMENTS CLEARING SERVICES | 13
+
+SECTION 12
+
+Customer journey
+Step
+
+Stage
+
+Visitor experience
+
+1
+
+Discover
+
+The visitor reaches the homepage
+through a link or direct address.
+
+2
+
+Understand
+
+The homepage introduces Qaaf and
+the main service areas.
+
+3
+
+Explore
+
+The visitor selects a service or
+reviews a dedicated page.
+
+4
+
+Prepare
+
+The checklist or FAQ helps organise
+documents and questions.
+
+5
+
+Contact
+
+The visitor calls, opens WhatsApp or
+prepares an enquiry.
+
+How the structure supports the journey
+The website provides several relevant next steps rather than a single, forced action. A visitor can learn more before
+calling or continue directly to a telephone or WhatsApp route when ready.
+
+QAAF DOCUMENTS CLEARING SERVICES | 14
+
+SECTION 13
+
+Business benefits
+Benefit
+
+Explanation
+
+Practical example
+
+Professional presence
+
+A dedicated website provides a
+shareable destination.
+
+Use the address in email signatures
+and social profiles.
+
+Service clarity
+
+Dedicated pages make each subject
+easier to locate.
+
+Direct a customer to attestation or
+business setup.
+
+Information access
+
+Visitors can review available
+information.
+
+A customer can prepare a more
+relevant question.
+
+Enquiry organisation
+
+Structured fields help organise an
+initial request.
+
+The selected service provides useful
+context.
+
+Bilingual accessibility
+
+English and Arabic editions serve
+different visitors.
+
+Each visitor can use the easier
+language.
+
+Consistent presentation
+
+One website keeps information and
+contact routes organised.
+
+A shared link presents one
+consistent destination.
+
+Commercial context
+These benefits reflect the organisational role of the website. The content and interface help customers understand and
+navigate Qaaf's services; results depend on the business's ongoing use and the nature of each enquiry.
+
+QAAF DOCUMENTS CLEARING SERVICES | 15
+
+SECTION 14
+
+Visual website gallery
+
+Homepage
+
+Services
+
+Primary English destination.
+
+General service catalogue.
+
+Visa & Emirates ID
+
+Business setup
+
+Dedicated service route.
+
+Dedicated business setup route.
+
+QAAF DOCUMENTS CLEARING SERVICES | 16
+
+VISUAL GALLERY
+
+English website pages
+
+Attestation
+
+Deira centre
+
+Dedicated attestation route.
+
+Local office and visit information.
+
+About
+
+Contact
+
+Business context.
+
+Hours, address and enquiry route.
+
+QAAF DOCUMENTS CLEARING SERVICES | 17
+
+VISUAL GALLERY
+
+Arabic, mobile and interactive states
+
+Arabic homepage
+RTL Arabic opening view.
+
+Mobile navigation
+Expanded mobile menu.
+
+QAAF DOCUMENTS CLEARING SERVICES | 18
+
+VISUAL GALLERY
+
+Arabic, mobile and interactive states
+
+Document checklist
+Selected service and document state.
+
+Service search
+Visa search filtering.
+
+QAAF DOCUMENTS CLEARING SERVICES | 19
+
+VISUAL GALLERY
+
+Arabic, mobile and interactive states
+
+Arabic enquiry form
+Bilingual form layout.
+
+Assistant greeting
+Desktop assistant interface.
+
+QAAF DOCUMENTS CLEARING SERVICES | 20
+
+SECTION 15
+
+Handover priorities
+Priority
+
+Purpose
+
+Presentation outcome
+
+Business information
+
+Keep approved details current
+
+A consistent public record
+
+Service descriptions
+
+Maintain accurate category
+information
+
+Clear visitor guidance
+
+Contact routes
+
+Preserve direct communication
+options
+
+A simple enquiry journey
+
+Bilingual content
+
+Maintain aligned English and Arabic
+information
+
+A coherent two-language experience
+
+Mobile experience
+
+Preserve responsive layouts
+
+Consistent access across screen
+sizes
+
+Navigation
+
+Keep links and calls to action clear
+
+A reliable visitor journey
+
+Deployment ownership
+
+Retain access to approved accounts
+
+Controlled future maintenance
+
+Ongoing presentation
+The approved content, screenshots and source project should remain organised as one controlled client handover. This
+makes future updates, bilingual review and operational maintenance easier to manage.
+
+QAAF DOCUMENTS CLEARING SERVICES | 21
+
+SECTION 16
+
+Final summary
+The Qaaf website brings the business identity, service categories, office information and customer contact routes into a
+consistent English and Arabic experience. The available presentation shows a structured website with dedicated service
+pages, practical document information and clear navigation for a Dubai-based audience.
+The website gives visitors an organised route from discovery to preparation and contact. Accurate content and clear
+communication routes remain central to a professional, useful presentation.
+
+Presentation overview
+Element
+
+Role
+
+Client value
+
+Homepage
+
+Introduce and orient
+
+Immediate context
+
+Service pages
+
+Explain key categories
+
+Focused information
+
+Checklist
+
+Support preparation
+
+More organised enquiries
+
+Arabic experience
+
+Serve Arabic-reading visitors
+
+Bilingual accessibility
+
+Contact page
+
+Concentrate next steps
+
+Clear communication routes
+
+https://qaafdocuments.vercel.app/
+
+QAAF DOCUMENTS CLEARING SERVICES | 22
+
+

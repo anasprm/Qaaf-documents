@@ -1,0 +1,295 @@
+{
+  "website": "https://qaafdocuments.vercel.app",
+  "desktopVideo": "captures/desktop-showcase.webm",
+  "mobileVideo": "captures/mobile-navigation.webm",
+  "durationSeconds": 111.678,
+  "cues": [
+    {
+      "start": 0.055,
+      "end": 2.656,
+      "label": "Qaaf · Documents Clearing Services"
+    },
+    {
+      "start": 4.959,
+      "end": 8.56,
+      "label": "Qaaf · Website overview"
+    },
+    {
+      "start": 8.56,
+      "end": 12.296,
+      "label": "Find a service"
+    },
+    {
+      "start": 12.296,
+      "end": 16.294,
+      "label": "Language switch · Arabic RTL"
+    },
+    {
+      "start": 17.378,
+      "end": 20.766,
+      "label": "Services · Interactive document checklist"
+    },
+    {
+      "start": 21.672,
+      "end": 24.776,
+      "label": "Visa & Emirates ID · English"
+    },
+    {
+      "start": 25.657,
+      "end": 28.776,
+      "label": "Business setup · English"
+    },
+    {
+      "start": 29.962,
+      "end": 33.075,
+      "label": "Attestation · English"
+    },
+    {
+      "start": 34.047,
+      "end": 37.178,
+      "label": "Deira typing centre · English"
+    },
+    {
+      "start": 38.25,
+      "end": 41.359,
+      "label": "About Qaaf · English"
+    },
+    {
+      "start": 42.249,
+      "end": 45.391,
+      "label": "Contact · English"
+    },
+    {
+      "start": 46.487,
+      "end": 49.631,
+      "label": "الرئيسية · العربية"
+    },
+    {
+      "start": 50.428,
+      "end": 53.542,
+      "label": "الخدمات · العربية"
+    },
+    {
+      "start": 54.426,
+      "end": 57.541,
+      "label": "التأشيرات والهوية · العربية"
+    },
+    {
+      "start": 58.43,
+      "end": 61.542,
+      "label": "تأسيس الأعمال · العربية"
+    },
+    {
+      "start": 62.604,
+      "end": 65.707,
+      "label": "التصديقات · العربية"
+    },
+    {
+      "start": 66.734,
+      "end": 69.861,
+      "label": "مركز ديرة · العربية"
+    },
+    {
+      "start": 70.905,
+      "end": 74.025,
+      "label": "عن قاف · العربية"
+    },
+    {
+      "start": 75.121,
+      "end": 78.286,
+      "label": "التواصل · العربية"
+    },
+    {
+      "start": 79.19,
+      "end": 82.307,
+      "label": "Not found · English"
+    },
+    {
+      "start": 83.391,
+      "end": 86.506,
+      "label": "غير موجود · العربية"
+    },
+    {
+      "start": 87.385,
+      "end": 90.35,
+      "label": "Contact options · Form validation"
+    },
+    {
+      "start": 91.28,
+      "end": 102.452,
+      "label": "Qaaf AI · Live answer"
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "label": "Homepage · English",
+      "result": {
+        "route": "/",
+        "status": 200,
+        "title": "Qaaf Documents Clearing Services | Typing Centre in Deira, Dubai"
+      }
+    },
+    {
+      "route": "/services.html",
+      "label": "Services · English",
+      "result": {
+        "route": "/services.html",
+        "status": 200,
+        "title": "Services & Document Checklists | Qaaf Documents Clearing, Deira"
+      }
+    },
+    {
+      "route": "/visa-emirates-id.html",
+      "label": "Visa & Emirates ID · English",
+      "result": {
+        "route": "/visa-emirates-id.html",
+        "status": 200,
+        "title": "Visa & Emirates ID Typing in Deira, Dubai | Qaaf"
+      }
+    },
+    {
+      "route": "/business-setup.html",
+      "label": "Business setup · English",
+      "result": {
+        "route": "/business-setup.html",
+        "status": 200,
+        "title": "Trade Licence & Business Setup in Dubai | Qaaf Documents Clearing"
+      }
+    },
+    {
+      "route": "/attestation.html",
+      "label": "Attestation · English",
+      "result": {
+        "route": "/attestation.html",
+        "status": 200,
+        "title": "MOFA & Embassy Attestation in Dubai | Qaaf Documents Clearing"
+      }
+    },
+    {
+      "route": "/typing-centre-deira.html",
+      "label": "Deira typing centre · English",
+      "result": {
+        "route": "/typing-centre-deira.html",
+        "status": 200,
+        "title": "Typing Centre in Hor Al Anz, Deira | Qaaf Documents Clearing"
+      }
+    },
+    {
+      "route": "/about.html",
+      "label": "About Qaaf · English",
+      "result": {
+        "route": "/about.html",
+        "status": 200,
+        "title": "About Qaaf Documents Clearing Services | Deira, Dubai"
+      }
+    },
+    {
+      "route": "/contact.html",
+      "label": "Contact · English",
+      "result": {
+        "route": "/contact.html",
+        "status": 200,
+        "title": "Contact Qaaf Documents Clearing Services | Hor Al Anz, Deira"
+      }
+    },
+    {
+      "route": "/ar/",
+      "label": "الرئيسية · العربية",
+      "result": {
+        "route": "/ar/",
+        "status": 200,
+        "title": "قاف لتخليص المعاملات | مركز طباعة في ديرة، دبي"
+      }
+    },
+    {
+      "route": "/ar/services.html",
+      "label": "الخدمات · العربية",
+      "result": {
+        "route": "/ar/services.html",
+        "status": 200,
+        "title": "الخدمات وقوائم المستندات | قاف لتخليص المعاملات، ديرة"
+      }
+    },
+    {
+      "route": "/ar/visa-emirates-id.html",
+      "label": "التأشيرات والهوية · العربية",
+      "result": {
+        "route": "/ar/visa-emirates-id.html",
+        "status": 200,
+        "title": "طباعة التأشيرات والهوية الإماراتية في ديرة | قاف"
+      }
+    },
+    {
+      "route": "/ar/business-setup.html",
+      "label": "تأسيس الأعمال · العربية",
+      "result": {
+        "route": "/ar/business-setup.html",
+        "status": 200,
+        "title": "الرخصة التجارية وتأسيس الأعمال في دبي | قاف"
+      }
+    },
+    {
+      "route": "/ar/attestation.html",
+      "label": "التصديقات · العربية",
+      "result": {
+        "route": "/ar/attestation.html",
+        "status": 200,
+        "title": "تصديق وزارة الخارجية والسفارات في دبي | قاف"
+      }
+    },
+    {
+      "route": "/ar/typing-centre-deira.html",
+      "label": "مركز ديرة · العربية",
+      "result": {
+        "route": "/ar/typing-centre-deira.html",
+        "status": 200,
+        "title": "مركز طباعة في هور العنز، ديرة | قاف لتخليص المعاملات"
+      }
+    },
+    {
+      "route": "/ar/about.html",
+      "label": "عن قاف · العربية",
+      "result": {
+        "route": "/ar/about.html",
+        "status": 200,
+        "title": "من نحن | قاف لتخليص المعاملات، ديرة، دبي"
+      }
+    },
+    {
+      "route": "/ar/contact.html",
+      "label": "التواصل · العربية",
+      "result": {
+        "route": "/ar/contact.html",
+        "status": 200,
+        "title": "اتصل بقاف لتخليص المعاملات | هور العنز، ديرة"
+      }
+    },
+    {
+      "route": "/404.html",
+      "label": "Not found · English",
+      "result": {
+        "route": "/404.html",
+        "status": 200,
+        "title": "Page not found | Qaaf Documents Clearing Services"
+      }
+    },
+    {
+      "route": "/ar/404.html",
+      "label": "غير موجود · العربية",
+      "result": {
+        "route": "/ar/404.html",
+        "status": 200,
+        "title": "الصفحة غير موجودة | قاف لتخليص المعاملات"
+      }
+    }
+  ],
+  "aiOutcome": "You\n\nWhat documents are commonly needed for an Emirates ID renewal?\n\nQaaf AI\n\nFor an Emirates ID renewal in Dubai, commonly required documents include:\n\n* Original valid Emirates ID card\n* Original Passport with valid UAE Residence Visa\n* Recent passport-sized photograph (if requested by ICP)\n\n*Note: Exact document requirements and timelines vary by case and the Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) regulations. Exact typing and government fees are confirmed on WhatsApp. We are a licensed typing centre (DET Licence 1529320) and not a government entity; approvals are at authority discretion.*\n\nWould you like Qaaf Documents to handle this application for you?\n\nYes, handle it for me\nAsk another question",
+  "interactions": [
+    "Service search filtered by a safe query.",
+    "Checklist service and document selection; copy action, no WhatsApp handoff.",
+    "Contact form blank-submit validation; no enquiry submitted.",
+    "Live AI assistant response requested with a generic, non-personal question.",
+    "Mobile menu opened; no external navigation or message sent."
+  ]
+}

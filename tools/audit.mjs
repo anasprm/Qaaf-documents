@@ -111,7 +111,9 @@ for (const file of html) {
   for (const ref of refs) {
     const clean = ref.split('#')[0].split('?')[0];
     if (!clean) continue;
-    const base = resolve(dirname(file), clean.endsWith('/') ? `${clean}index.html` : clean);
+    const base = clean.startsWith('/')
+      ? resolve(dist, clean === '/' ? 'index.html' : `.${clean}`)
+      : resolve(dirname(file), clean.endsWith('/') ? `${clean}index.html` : clean);
     const ok =
       (await exists(base)) ||
       (await exists(`${base}.html`)) ||
