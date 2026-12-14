@@ -271,7 +271,9 @@ ${breadcrumbs(lang, t, 'services')}
       data-hint-service="${escAttr(t.services.checklist.chooseService)}"
       data-hint-docs="${escAttr(t.services.checklist.chooseDocument)}"
       data-copy-success="${escAttr(t.services.checklist.copied)}"
-      data-copy-error="${escAttr(t.services.checklist.copyError)}">
+      data-copy-error="${escAttr(t.services.checklist.copyError)}"
+      data-handoff-fallback="${escAttr(t.services.checklist.handoffFallback)}"
+      data-handoff-open="${escAttr(t.services.checklist.handoffOpen)}">
       <label class="checklist-service">
         <span>${t.services.checklist.serviceLabel}</span>
         <select name="service" id="checklist-service" aria-controls="checklist-groups">
@@ -317,6 +319,10 @@ ${breadcrumbs(lang, t, 'services')}
         <button class="btn btn-ghost" type="reset">${t.services.checklist.clear}</button>
         <p class="checklist-hint" data-hint role="status" hidden></p>
         <p class="checklist-toast" data-copy-toast role="status" aria-live="polite" hidden></p>
+        <p class="checklist-handoff" data-checklist-handoff role="status" hidden>
+          <span></span>
+          <a target="_blank" rel="noopener noreferrer"></a>
+        </p>
       </div>
     </form>
   </div>

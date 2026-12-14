@@ -33,38 +33,36 @@ The office map uses a configured Dubai location and a Google Maps iframe; it loa
 production contact-page locales. Confirm the pin against the office entrance before making it the
 definitive customer route.
 
-## Owner confirmations before handover
+## Business verification status
 
-- Confirm that `info@qaafdxb.ae` is active.
-- Confirm the office address, map pin, and DET licence number 1529320. The supplied address names
-  Al Habtoor Building; the Google listing and October 2022 Street View identify the building as
-  Abu Hail Centre, M10. Confirm these names refer to the same office.
-- Confirm Hindi/Urdu availability if those languages remain listed in company facts.
-- The site follows the owner-provided hours (Monday–Saturday 09:00–19:00; Sunday closed). Reconcile
-  the conflicting 2GIS daily 09:00–21:00 listing.
-- Recheck the Google rating and review count when updating the website; Google showed 5.0 from 16
-  reviews when checked in December 2026. Individual review wording has not been republished.
-- Confirm Vercel environment configuration and test WhatsApp, optional webhook, and AI handoffs
-  using non-sensitive test data.
-- Confirm the optional lead webhook processor, its retention period and the privacy contact before
-  publishing a standalone privacy policy. Current privacy details are shown beside the AI and form
-  interactions; the repository does not establish third-party or hosting retention.
+- The owner-provided business information is treated as verified for internal-preview purposes.
+- No additional owner confirmation is recorded as outstanding in this workspace.
+- Vercel environment configuration and the optional lead webhook should still receive a final
+  non-sensitive integration test before public launch. The repository does not establish the
+  webhook provider's retention period or a third-party AI/hosting retention period.
 
 ## Verification
 
 Verified in this workspace:
 
-- `npm test`: all 18 API, layout and behavior tests pass.
+- `npm test`: all 22 API, layout and behavior tests pass.
 - `npm run build`: generated 18 content/404 pages.
 - `npm run audit`: no broken references, metadata issues, or template leaks; API paths are
   excluded from crawling.
 - `npm run verify`: canonicals, language attributes, sitemap, JSON-LD and Vercel config are
   consistent, including the hashed Content Security Policy in Vercel and Apache output.
 - `npm run crawl`: all 20 generated HTML pages and 22 configured redirects pass.
-- Browser checks in English and Arabic at 320, 375, 390, 768, 1024 and 1440 px found no
-  horizontal overflow. Service filtering, localized quick quotes and the Arabic checklist
-  handoff were exercised. Required service selection and clipboard failure feedback were also
-  checked.
+- Browser checks covered English and Arabic routes at 320, 360, 375, 390, 430, 768, 1024 and
+  1440 px. The tested routes included `/`, `/contact.html`, `/services.html`,
+  `/visa-emirates-id.html`, `/about.html`, `/ar/`, `/ar/contact.html`, `/404.html` and
+  `/ar/404.html`. No horizontal overflow or broken page layout was found. Service filtering,
+  mobile navigation, localized quote validation and checklist handoff were exercised.
+- Live Qaaf comparison: `https://qaafdocuments.vercel.app/` was opened in browser automation and
+  matched the local homepage title and English navigation. No live-only defect was identified.
+- Corrected screenshots are stored in `docs/screenshots/`: `home-desktop.png`, `home-mobile.png`,
+  `home-ar-mobile.png`, `how-desktop.png`, `contact-mobile.png`, `contact-ar-mobile.png`,
+  `services-desktop.png`, `services-mobile.png`, `visa-desktop.png`, `404-mobile.png`, and
+  `404-ar-mobile.png`.
 
 Interactive feature checks used local preview content unless noted above. Production smoke checks on
 2026-12-11 confirmed all 16 English/Arabic content routes returned HTTP 200 with correct language

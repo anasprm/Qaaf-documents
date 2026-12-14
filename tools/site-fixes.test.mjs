@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COPY } from '../src/content.mjs';
 import { footer, header, visitBlock } from '../src/layout.mjs';
-import { contact, home, visa } from '../src/pages.mjs';
+import { contact, home, services, visa } from '../src/pages.mjs';
 
 test('Arabic homepage visa card includes singular search terms', () => {
   const markup = home('ar', COPY.ar);
@@ -69,5 +69,14 @@ test('contact quote form exposes a real WhatsApp fallback action', () => {
     assert.match(markup, /data-fallback-label=/);
     assert.match(markup, /data-fallback-open=/);
     assert.match(markup, /data-contact-fallback-link target="_blank"/);
+  }
+});
+
+test('document checklist exposes a direct WhatsApp handoff fallback', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const markup = services(lang, copy);
+    assert.match(markup, /data-handoff-fallback=/);
+    assert.match(markup, /data-handoff-open=/);
+    assert.match(markup, /data-checklist-handoff role="status"/);
   }
 });

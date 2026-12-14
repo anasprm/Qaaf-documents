@@ -271,7 +271,13 @@
           ];
 
       const text = lines.filter(Boolean).join('\n');
-      const number = form.dataset.wa || '971521113478';
+      const number = form.dataset.wa;
+      if (!number) {
+        result.hidden = false;
+        result.textContent = 'WhatsApp contact is temporarily unavailable. Please call the office instead.';
+        submitButton.disabled = false;
+        return;
+      }
       const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
       fallback.textContent = form.dataset.fallbackLabel;
       fallbackLink.href = url;
@@ -531,6 +537,9 @@
     const hint = checklist.querySelector('[data-hint]');
     const copyButton = checklist.querySelector('[data-checklist-copy]');
     const copyToast = checklist.querySelector('[data-copy-toast]');
+    const handoff = checklist.querySelector('[data-checklist-handoff]');
+    const handoffText = handoff?.querySelector('span');
+    const handoffLink = handoff?.querySelector('a');
     let copyToastTimer = 0;
 
     const activeGroup = () =>
@@ -550,6 +559,7 @@
       });
       if (hint) hint.hidden = true;
       if (copyToast) copyToast.hidden = true;
+      if (handoff) handoff.hidden = true;
       sync();
     };
 
@@ -571,6 +581,7 @@
     checklist.addEventListener('reset', () => {
       if (hint) hint.hidden = true;
       if (copyToast) copyToast.hidden = true;
+      if (handoff) handoff.hidden = true;
       window.setTimeout(setActiveGroup, 0);
     });
 
@@ -656,11 +667,14 @@
       const selected = selectedDocuments();
       if (!selected) return;
 
-      window.open(
-        `https://wa.me/${checklist.dataset.wa}?text=${encodeURIComponent(selected.message)}`,
-        '_blank',
-        'noopener',
-      );
+      const url = `https://wa.me/${checklist.dataset.wa}?text=${encodeURIComponent(selected.message)}`;
+      if (handoff && handoffText && handoffLink) {
+        handoffText.textContent = checklist.dataset.handoffFallback;
+        handoffLink.href = url;
+        handoffLink.textContent = checklist.dataset.handoffOpen;
+        handoff.hidden = false;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   }
 
