@@ -59,6 +59,10 @@ Verified in this workspace:
   mobile navigation, localized quote validation and checklist handoff were exercised.
 - Live Qaaf comparison: `https://qaafdocuments.vercel.app/` was opened in browser automation and
   matched the local homepage title and English navigation. No live-only defect was identified.
+- Quote controls were converted to direct WhatsApp enquiry links. The embedded "Get a Quick Quote"
+  form was removed so visitors no longer submit a quote into a broken local interaction.
+- The floating AI launcher uses a fixed 56 × 56 px circular control on desktop and mobile. Its
+  idle and hover sizes match the floating WhatsApp control instead of expanding to a wide tab.
 - Corrected screenshots are stored in `docs/screenshots/`: `home-desktop.png`, `home-mobile.png`,
   `home-ar-mobile.png`, `how-desktop.png`, `contact-mobile.png`, `contact-ar-mobile.png`,
   `services-desktop.png`, `services-mobile.png`, `visa-desktop.png`, `404-mobile.png`, and

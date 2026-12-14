@@ -447,7 +447,7 @@ export const serviceUpdates = (lang, t, posters = POSTERS) => `
   </div>
 </section>`;
 
-export const ctaBand = (t) => `
+export const ctaBand = (t, lang = 'en') => `
 <section class="cta-band" id="quote">
   <div class="wrap cta-inner">
     <div>
@@ -456,45 +456,14 @@ export const ctaBand = (t) => `
       <p class="cta-note">${t.home.ctaNote}</p>
       <a class="cta-phone" href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a>
     </div>
-    <form class="quick-quote" id="quick-quote" novalidate
-      data-wa="${site.whatsappNumber}"
-      data-message-greeting="${esc(t.quickQuote.messageGreeting)}"
-      data-message-quote="${esc(t.quickQuote.messageQuote)}"
-      data-fallback-label="${esc(t.quickQuote.fallback)}"
-      data-fallback-open="${esc(t.quickQuote.fallbackOpen)}">
-      <h3>${t.quickQuote.title}</h3>
-      <label>
-        <span>${t.quickQuote.name}</span>
-        <input type="text" name="name" autocomplete="name" minlength="2" required
-          placeholder="${esc(t.quickQuote.namePlaceholder)}"
-          aria-describedby="quick-quote-name-error" data-error="${esc(t.quickQuote.nameError)}">
-        <span class="quick-quote-error" id="quick-quote-name-error" role="alert" hidden></span>
-      </label>
-      <label>
-        <span>${t.quickQuote.service}</span>
-        <select name="service" required aria-describedby="quick-quote-service-error"
-          data-error="${esc(t.quickQuote.serviceError)}">
-          <option value="">${t.quickQuote.servicePlaceholder}</option>
-          ${t.quickQuote.services
-            .map((service) => `<option value="${service.value}">${esc(service.label)}</option>`)
-            .join('')}
-        </select>
-        <span class="quick-quote-error" id="quick-quote-service-error" role="alert" hidden></span>
-      </label>
-      <fieldset class="quick-quote-urgency">
-        <legend>${t.quickQuote.urgency}</legend>
-        <div class="quick-quote-options">
-          <label><input type="radio" name="urgency" value="${esc(t.quickQuote.standard)}" checked><span>${t.quickQuote.standard}</span></label>
-          <label><input type="radio" name="urgency" value="${esc(t.quickQuote.express)}"><span>${t.quickQuote.express}</span></label>
-        </div>
-      </fieldset>
-      <p class="quick-quote-note">${t.quickQuote.note}</p>
-      <button class="btn btn-invert btn-block" type="submit">${icon('whatsapp', 'ico ico-sm')}${t.quickQuote.submit}</button>
-      <p class="quick-quote-result" data-quote-result role="status" hidden>
-        <span data-quote-fallback></span>
-        <a data-quote-link target="_blank" rel="noopener noreferrer"></a>
-      </p>
-    </form>
+    <a class="btn btn-invert cta-whatsapp" href="${wa(
+      lang === 'ar'
+        ? 'مرحباً قاف، أحتاج إلى عرض سعر لطباعة مستند.'
+        : 'Hello Qaaf, I would like a quote for a document.',
+    )}" target="_blank" rel="noopener noreferrer">${icon(
+      'whatsapp',
+      'ico ico-sm',
+    )}${t.home.ctaPrimary}</a>
   </div>
 </section>`;
 

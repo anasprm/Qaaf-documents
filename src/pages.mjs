@@ -105,10 +105,17 @@ ${breadcrumbs(lang, t, 'index')}
         <h3>${s.title}</h3>
         <p>${s.body}</p>
         <span class="service-price">${servicePriceLabel(s.id, t)}</span>
-        <a class="link-arrow" href="${href('services', lang, lang)}#${s.id}">${t.ui.readMore}<span class="visually-hidden"> — ${s.title}</span>${icon(
-          'arrow',
-          'ico ico-sm',
-        )}</a>
+        <div class="service-card-actions">
+          <a class="service-card-quote" href="${wa(
+            lang === 'ar'
+              ? `مرحباً قاف، أحتاج إلى عرض سعر لخدمة: ${s.title}`
+              : `Hello Qaaf, I would like a quote for: ${s.title}`,
+          )}" target="_blank" rel="noopener noreferrer">${t.ui.pricingLabel}</a>
+          <a class="link-arrow" href="${href('services', lang, lang)}#${s.id}">${t.ui.readMore}<span class="visually-hidden"> — ${s.title}</span>${icon(
+            'arrow',
+            'ico ico-sm',
+          )}</a>
+        </div>
       </li>`,
         )
         .join('')}
@@ -171,7 +178,7 @@ ${corporateBand(t)}
 ${serviceUpdates(lang, t)}
 ${visitBlock(t, lang)}
 ${faqBlock(t, t.home.faq)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* --------------------------------------------------------------- services */
@@ -329,7 +336,7 @@ ${breadcrumbs(lang, t, 'services')}
 </section>
 
 ${faqBlock(t, t.services.faq, t.services.faqTitle)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* --------------------------------------------------------- service detail */
@@ -390,7 +397,7 @@ ${breadcrumbs(lang, t, id)}
 </section>
 
 ${faqBlock(t, data.faq)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 export const visa = (lang, t) => detailPage(lang, t, t.visa, 'visa-emirates-id');
@@ -454,7 +461,7 @@ ${breadcrumbs(lang, t, 'typing-centre-deira')}
 
 ${visitBlock(t, lang)}
 ${faqBlock(t, t.deira.faq)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* ------------------------------------------------------------------ about */
@@ -504,7 +511,7 @@ ${breadcrumbs(lang, t, 'about')}
   </div>
 </section>
 
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* ---------------------------------------------------------------- contact */

@@ -80,3 +80,14 @@ test('document checklist exposes a direct WhatsApp handoff fallback', () => {
     assert.match(markup, /data-checklist-handoff role="status"/);
   }
 });
+
+test('quote controls use direct WhatsApp links and the quick-quote form is absent', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const homepage = home(lang, copy);
+    const servicesPage = services(lang, copy);
+    assert.doesNotMatch(homepage, /id="quick-quote"/);
+    assert.doesNotMatch(servicesPage, /id="quick-quote"/);
+    assert.match(homepage, /class="service-card-quote"/);
+    assert.match(homepage, /https:\/\/wa\.me\/971521113478/);
+  }
+});
