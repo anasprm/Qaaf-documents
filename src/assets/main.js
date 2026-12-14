@@ -318,50 +318,6 @@
     });
   }
 
-  /* -------------------------------------------------------------- gallery */
-  const galleryToggle = document.querySelector('[data-gallery-toggle]');
-
-  if (galleryToggle) {
-    const gallery = document.getElementById(galleryToggle.getAttribute('aria-controls'));
-    const hiddenPosts = [...gallery.querySelectorAll('.instagram-post[hidden]')];
-
-    galleryToggle.addEventListener('click', () => {
-      const expanded = galleryToggle.getAttribute('aria-expanded') === 'true';
-      hiddenPosts.forEach((post) => {
-        post.hidden = expanded;
-      });
-      galleryToggle.setAttribute('aria-expanded', String(!expanded));
-      galleryToggle.textContent = expanded
-        ? galleryToggle.dataset.moreLabel
-        : galleryToggle.dataset.lessLabel;
-    });
-  }
-
-  const postDialog = document.querySelector('.instagram-dialog');
-
-  if (postDialog) {
-    const image = postDialog.querySelector('.instagram-dialog-image');
-    const count = postDialog.querySelector('.instagram-dialog-count');
-    let returnFocus = null;
-
-    document.addEventListener('click', (event) => {
-      const post = event.target.closest('[data-post-open]');
-      if (!post) return;
-
-      returnFocus = post;
-      image.src = post.dataset.src;
-      image.alt = post.dataset.alt;
-      count.textContent = `${post.dataset.index} / ${document.querySelectorAll('[data-post-open]').length}`;
-      postDialog.showModal();
-    });
-
-    postDialog.addEventListener('click', (event) => {
-      if (event.target === postDialog) postDialog.close();
-    });
-
-    postDialog.addEventListener('close', () => returnFocus?.focus());
-  }
-
   /* ------------------------------------------------------------ open status */
   const pills = document.querySelectorAll('[data-open-status]');
 

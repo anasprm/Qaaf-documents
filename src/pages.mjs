@@ -11,7 +11,6 @@ import {
   governmentHub,
   corporateBand,
   breadcrumbs,
-  serviceUpdates,
 } from './layout.mjs';
 
 const escAttr = (s) =>
@@ -174,7 +173,6 @@ ${corporateBand(t)}
   </div>
 </section>
 
-${serviceUpdates(lang, t)}
 ${visitBlock(t, lang)}
 ${faqBlock(t, t.home.faq)}
 ${ctaBand(t, lang)}

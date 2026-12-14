@@ -91,3 +91,11 @@ test('quote controls use direct WhatsApp links and the quick-quote form is absen
     assert.match(homepage, /https:\/\/wa\.me\/971521113478/);
   }
 });
+
+test('homepage does not render a gallery section', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const markup = home(lang, copy);
+    assert.doesNotMatch(markup, /id="gallery"/);
+    assert.doesNotMatch(markup, /instagram-gallery|instagram-post|gallery-rating/);
+  }
+});
