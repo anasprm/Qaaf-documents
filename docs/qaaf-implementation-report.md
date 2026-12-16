@@ -33,6 +33,7 @@ A dedicated bilingual consultation-request route and cautious privacy/terms draf
 - Removed the quote/enquiry form from the English and Arabic Visit Us/Contact pages; those pages now keep verified contact details, hours and the location map, while consultation requests remain available on the dedicated Appointment page.
 - Added a controlled Pexels photography library and integrated local, optimized WebP/JPG assets into the About, Appointment and Visa/Emirates ID detail pages. The homepage was retained without a large new photograph.
 - Browser review completed at 1440 px desktop and 390 px mobile for About, Appointment and Visa/Emirates ID in English; About and Visa routes were also reviewed in RTL Arabic. All local photography loaded at 1600 px, and no horizontal overflow was observed.
+- Applied a global zero-border-radius art-direction rule to cards, buttons, controls, photographs, status pills and utility surfaces; browser checks confirmed `0px` on representative elements.
 - Screenshot evidence: `docs/about-desktop-art-direction.png`, `docs/appointment-desktop-art-direction.png`, `docs/visa-desktop-art-direction.png`, `docs/about-mobile-art-direction.png`, `docs/appointment-mobile-art-direction.png`, `docs/visa-mobile-art-direction.png`, plus RTL About/RTL desktop/mobile variants.
 
 ## Known blockers / owner actions

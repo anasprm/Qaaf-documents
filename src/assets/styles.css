@@ -6890,3 +6890,11 @@ summary {
     min-height: 0;
   }
 }
+
+/* ------------------------------------------------ global art-direction radius */
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
