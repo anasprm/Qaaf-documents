@@ -116,7 +116,11 @@ test('Visit Us page contains contact details and no quote form', () => {
     const markup = contact(lang, copy);
 
     assert.match(markup, /class="contact-info"/);
+    assert.match(markup, /class="contact-visual"/);
+    assert.match(markup, /qaaf-client-consultation\.webp/);
+    assert.match(markup, /Need assistance\?|تحدث مع فريقنا/u);
     assert.match(markup, /class="map wide"/);
+    assert.equal((markup.match(/class="map wide"/g) || []).length, 1);
     assert.doesNotMatch(markup, /<form\b/);
     assert.doesNotMatch(markup, /class="quote-form"/);
   }

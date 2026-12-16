@@ -31,6 +31,9 @@ A dedicated bilingual consultation-request route and cautious privacy/terms draf
 - Added `docs/art-direction.md` defining the restrained editorial visual direction, preserved Qaaf tokens, typography, layout, media, motion and reference adaptations.
 - Completed a second visual pass: shifted the homepage from the dark hero treatment to a light editorial text/office-panel composition, softened service presentation, and retained the deep footer.
 - Removed the quote/enquiry form from the English and Arabic Visit Us/Contact pages; those pages now keep verified contact details, hours and the location map, while consultation requests remain available on the dedicated Appointment page.
+- Redesigned the Contact page with a compact bilingual introduction, balanced contact-information/photography two-column layout, direct WhatsApp action and a single retained map section.
+- Verified Contact page rendering at 1440, 1280, 1024, 768, 390 and 360 px in English and RTL Arabic. The page has one iframe/map, no horizontal overflow, a 1600 px local photograph and one verified WhatsApp action.
+- Contact screenshots: `docs/contact-desktop-art-direction.png`, `docs/contact-mobile-art-direction.png`, `docs/contact-ar-mobile-art-direction.png`.
 - Added a controlled Pexels photography library and integrated local, optimized WebP/JPG assets into the About, Appointment and Visa/Emirates ID detail pages. The homepage was retained without a large new photograph.
 - Browser review completed at 1440 px desktop and 390 px mobile for About, Appointment and Visa/Emirates ID in English; About and Visa routes were also reviewed in RTL Arabic. All local photography loaded at 1600 px, and no horizontal overflow was observed.
 - Applied a global zero-border-radius art-direction rule to cards, buttons, controls, photographs, status pills and utility surfaces; browser checks confirmed `0px` on representative elements.

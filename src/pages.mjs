@@ -581,11 +581,39 @@ ${breadcrumbs(lang, t, 'contact')}
       </ul>
       <p class="note">${t.contact.note}</p>
     </div>
+
+    <aside class="contact-visual" aria-label="${lang === 'ar' ? 'التواصل مع فريق قاف' : 'Speak with the Qaaf team'}">
+      <figure class="contact-photo">
+        <picture>
+          <source srcset="/assets/photography/qaaf-client-consultation.webp" type="image/webp">
+          <img src="/assets/photography/qaaf-client-consultation.jpg"
+            width="1600" height="1068" loading="lazy"
+            alt="${lang === 'ar'
+              ? 'مهنيون يراجعون مستندات ومعلومات مالية حول مكتب'
+              : 'Professionals reviewing documents and financial information around an office table'}">
+        </picture>
+      </figure>
+      <div class="contact-assistance">
+        <p class="eyebrow">${lang === 'ar' ? 'تواصل مباشر' : 'Need assistance?'}</p>
+        <h2>${lang === 'ar' ? 'تحدث مع فريقنا' : 'Speak to our team'}</h2>
+        <p>${lang === 'ar'
+          ? 'تحدث معنا على واتساب عن متطلبات معاملتك.'
+          : 'Send your document requirements to our team on WhatsApp.'}</p>
+        <a class="btn btn-primary" href="${wa(
+          lang === 'ar'
+            ? 'مرحباً قاف، أحتاج إلى مساعدة بخصوص معاملتي.'
+            : 'Hello Qaaf, I need assistance with my documents.',
+        )}" target="_blank" rel="noopener noreferrer">${icon('whatsapp', 'ico ico-sm')}${
+          lang === 'ar' ? 'تحدث معنا على واتساب' : 'Chat on WhatsApp'
+        }</a>
+      </div>
+    </aside>
   </div>
 </section>
 
 <section class="contact-map">
   <div class="wrap">
+    <h2>${lang === 'ar' ? 'اعثر على مكتبنا' : 'Find our office'}</h2>
     <iframe class="map wide" src="${site.mapEmbed}" loading="lazy" title="${
       lang === 'ar' ? 'موقع قاف على الخريطة' : 'Qaaf location map'
     }" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>

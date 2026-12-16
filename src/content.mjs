@@ -876,10 +876,10 @@ const en = {
     title: 'Contact Qaaf Documents Clearing Services | Hor Al Anz, Deira',
     description:
       'Call +971 4 553 3042 or WhatsApp +971 52 111 3478. Visit Shop M10, Al Habtoor Building, Abu Hail Street, Hor Al Anz, Deira. Mon–Sat 9:00–19:00; Sunday closed.',
-    eyebrow: 'Contact',
-    h1: 'Send the document.<br>We will tell you the rest.',
+    eyebrow: 'CONTACT QAAF',
+    h1: "Let’s get your documents sorted.",
     lede:
-      'A photo on WhatsApp is usually enough to confirm the form, the documents and the fee. If you would rather come in, the office is on Abu Hail Street in Hor Al Anz, three minutes from the metro.',
+      'Send us a document or tell us what you need. Our team can help clarify the form, papers and next step.',
     formTitle: 'Request a quote',
     formFields: {
       name: 'Your name',
@@ -1796,10 +1796,10 @@ const ar = {
     title: 'اتصل بقاف لتخليص المعاملات | هور العنز، ديرة',
     description:
       'اتصل ‎+971 4 553 3042‎ أو واتساب ‎+971 52 111 3478‎، أو زر محل M10، مبنى الحبتور، شارع أبو هيل، هور العنز، ديرة، دبي. من الاثنين إلى السبت ٩:٠٠–١٩:٠٠، والأحد مغلق.',
-    eyebrow: 'اتصل بنا',
-    h1: 'أرسل المستند.<br>ونخبرك بالباقي.',
+    eyebrow: 'اتصل بقاف',
+    h1: 'لنرتّب معاملاتك.',
     lede:
-      'صورة على واتساب تكفي عادةً لتأكيد النموذج والمستندات والرسوم. وإن فضّلت الحضور، فالمكتب في شارع أبو هيل بهور العنز، على ثلاث دقائق من المترو.',
+      'أرسل لنا المستند أو أخبرنا بما تحتاجه. يساعدك فريقنا في توضيح النموذج والأوراق والخطوة التالية.',
     formTitle: 'اطلب عرض سعر',
     formFields: {
       name: 'اسمك',
