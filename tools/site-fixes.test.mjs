@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COPY } from '../src/content.mjs';
-import { breadcrumbs, footer, header, href, PAGES, visitBlock } from '../src/layout.mjs';
+import { breadcrumbs, customerCountBlock, footer, header, href, PAGES, visitBlock } from '../src/layout.mjs';
 import { about, appointment, contact, home, notFound, services, visa } from '../src/pages.mjs';
 
 test('Arabic homepage visa card includes singular search terms', () => {
@@ -14,6 +14,19 @@ test('homepage displays the verified Google review count with an animation hook'
   for (const [lang, copy] of Object.entries(COPY)) {
     const markup = home(lang, copy);
     assert.match(markup, /data-count-up="16">16<\/strong>/);
+  }
+});
+
+test('customer count stays unpublished until an approved target is configured', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    assert.equal(copy.trust.customerCount, null);
+    assert.doesNotMatch(home(lang, copy), /class="customer-stat"/);
+
+    const configured = structuredClone(copy);
+    configured.trust.customerCount = 1250;
+    const markup = customerCountBlock(configured, lang);
+    assert.match(markup, /class="customer-stat"/);
+    assert.match(markup, /data-count-up="1250"/);
   }
 });
 

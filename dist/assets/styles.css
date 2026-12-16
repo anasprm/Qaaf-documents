@@ -6898,3 +6898,50 @@ summary {
 *::after {
   border-radius: 0 !important;
 }
+
+.customer-stat {
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.customer-stat-inner {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.customer-stat-number {
+  min-width: 7ch;
+  margin: 0;
+  color: var(--red);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  letter-spacing: -0.04em;
+}
+
+[dir="rtl"] .customer-stat-number {
+  letter-spacing: 0;
+}
+
+.customer-stat-label {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--ink-800);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .customer-stat-inner {
+    min-height: 132px;
+  }
+
+  .customer-stat-number {
+    min-width: 6ch;
+  }
+}

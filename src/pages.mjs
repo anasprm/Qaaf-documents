@@ -11,6 +11,7 @@ import {
   governmentHub,
   corporateBand,
   breadcrumbs,
+  customerCountBlock,
 } from './layout.mjs';
 
 const escAttr = (s) =>
@@ -81,6 +82,8 @@ ${breadcrumbs(lang, t, 'index')}
     </aside>
   </div>
 </section>
+
+${customerCountBlock(t, lang)}
 
 <section class="services" id="services">
   <div class="wrap">

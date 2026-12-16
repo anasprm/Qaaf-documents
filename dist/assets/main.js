@@ -937,6 +937,12 @@
   const countElements = document.querySelectorAll('[data-count-up]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  if (countElements.length && !reduceMotion) {
+    countElements.forEach((element) => {
+      element.textContent = '0';
+    });
+  }
+
   if (countElements.length && 'IntersectionObserver' in window && !reduceMotion) {
     const countObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -944,14 +950,22 @@
           if (!entry.isIntersecting) return;
           const element = entry.target;
           const target = Number.parseInt(element.dataset.countUp || '0', 10);
-          const duration = 900;
+          const locale = element.dataset.locale || (root.lang === 'ar' ? 'ar-AE' : 'en-AE');
+          const formatter = new Intl.NumberFormat(locale, {
+            maximumFractionDigits: 0,
+          });
+          const duration = 1800;
           const startedAt = performance.now();
 
           const tick = (now) => {
             const progress = Math.min((now - startedAt) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            element.textContent = String(Math.round(target * eased));
-            if (progress < 1) window.requestAnimationFrame(tick);
+            element.textContent = formatter.format(Math.round(target * eased));
+            if (progress < 1) {
+              window.requestAnimationFrame(tick);
+            } else {
+              element.textContent = formatter.format(target);
+            }
           };
 
           window.requestAnimationFrame(tick);

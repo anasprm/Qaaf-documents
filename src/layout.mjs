@@ -384,6 +384,29 @@ export const sectionHead = (eyebrow, title, lede = '') => `
   ${lede ? `<p class="section-lede">${lede}</p>` : ''}
 </div>`;
 
+export const customerCountBlock = (t, lang) => {
+  const target = t.trust.customerCount;
+  if (!Number.isInteger(target) || target < 1) return '';
+
+  const locale = lang === 'ar' ? 'ar-AE' : 'en-AE';
+  const formatted = new Intl.NumberFormat(locale, {
+    maximumFractionDigits: 0,
+  }).format(target);
+
+  return `
+<section class="customer-stat" aria-label="${esc(
+    `${formatted} ${t.trust.customerCountLabel}`,
+  )}">
+  <div class="wrap customer-stat-inner">
+    <p class="customer-stat-number">
+      <span data-count-up="${target}" data-locale="${locale}" aria-hidden="true">0</span>
+      <span class="visually-hidden">${formatted} ${t.trust.customerCountLabel}</span>
+    </p>
+    <p class="customer-stat-label">${t.trust.customerCountLabel}</p>
+  </div>
+</section>`;
+};
+
 export const ctaBand = (t, lang = 'en') => `
 <section class="cta-band" id="quote">
   <div class="wrap cta-inner">
