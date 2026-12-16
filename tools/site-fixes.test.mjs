@@ -98,14 +98,14 @@ test('homepage uses an interactive office map and keeps lightweight performance 
   }
 });
 
-test('contact quote form exposes a real WhatsApp fallback action', () => {
+test('Visit Us page contains contact details and no quote form', () => {
   for (const [lang, copy] of Object.entries(COPY)) {
     const markup = contact(lang, copy);
 
-    assert.match(markup, /data-contact-result role="status" hidden/);
-    assert.match(markup, /data-fallback-label=/);
-    assert.match(markup, /data-fallback-open=/);
-    assert.match(markup, /data-contact-fallback-link target="_blank"/);
+    assert.match(markup, /class="contact-info"/);
+    assert.match(markup, /class="map wide"/);
+    assert.doesNotMatch(markup, /<form\b/);
+    assert.doesNotMatch(markup, /class="quote-form"/);
   }
 });
 

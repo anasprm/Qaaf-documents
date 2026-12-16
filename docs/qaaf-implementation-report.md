@@ -30,6 +30,7 @@ A dedicated bilingual consultation-request route and cautious privacy/terms draf
 - Homepage trust row now includes the repository-verified Google listing review count (`16`), with a reduced-motion-safe count-up presentation.
 - Added `docs/art-direction.md` defining the restrained editorial visual direction, preserved Qaaf tokens, typography, layout, media, motion and reference adaptations.
 - Completed a second visual pass: shifted the homepage from the dark hero treatment to a light editorial text/office-panel composition, softened service presentation, and retained the deep footer.
+- Removed the quote/enquiry form from the English and Arabic Visit Us/Contact pages; those pages now keep verified contact details, hours and the location map, while consultation requests remain available on the dedicated Appointment page.
 
 ## Known blockers / owner actions
 

@@ -6239,6 +6239,15 @@ summary {
   .contact-map .map {
     aspect-ratio: 4 / 3;
   }
+
+  /* Contact/Visit Us page intentionally has no enquiry form. */
+  .contact-grid {
+    grid-template-columns: minmax(0, 760px);
+  }
+
+  .contact-info {
+    width: 100%;
+  }
 }
 
 @media (max-width: 640px) {

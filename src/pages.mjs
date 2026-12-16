@@ -552,56 +552,6 @@ ${breadcrumbs(lang, t, 'contact')}
       </ul>
       <p class="note">${t.contact.note}</p>
     </div>
-
-    <form class="quote-form" id="quote-form" novalidate data-wa="${site.whatsappNumber}"
-      data-fallback-label="${escAttr(t.quickQuote.fallback)}"
-      data-fallback-open="${escAttr(t.quickQuote.fallbackOpen)}">
-      <h2>${t.contact.formTitle}</h2>
-      <label>
-        <span>${t.contact.formFields.name}</span>
-        <input type="text" name="name" autocomplete="name" minlength="2" required aria-describedby="name-error" data-error="${escAttr(t.contact.formFields.nameError)}">
-        <span class="field-error" id="name-error" role="alert" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.phone}</span>
-        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" required aria-describedby="phone-error" data-error="${escAttr(t.contact.formFields.phoneError)}">
-        <span class="field-error" id="phone-error" role="alert" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.service}</span>
-        <select name="service" required aria-describedby="service-error" data-error="${escAttr(
-          t.contact.formFields.serviceError,
-        )}">
-          <option value="" selected disabled>${t.contact.formFields.servicePlaceholder}</option>
-          ${t.contact.formOptions.map((o) => `<option value="${escAttr(o)}">${o}</option>`).join('')}
-        </select>
-        <span class="field-error" id="service-error" role="alert" data-error="${escAttr(
-          t.contact.formFields.serviceError,
-        )}" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.visitDate}</span>
-        <input type="date" name="visitDate" aria-describedby="visit-date-error" data-error="${escAttr(t.contact.formFields.visitDateError)}">
-        <span class="field-error" id="visit-date-error" role="alert" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.visitTime}</span>
-        <input type="time" name="visitTime">
-      </label>
-      <label>
-        <span>${t.contact.formFields.message}</span>
-        <textarea name="message" rows="4" placeholder="${t.contact.formFields.messagePlaceholder}"></textarea>
-      </label>
-      <button class="btn btn-primary btn-block" type="submit">${icon(
-        'whatsapp',
-        'ico ico-sm',
-      )}${t.contact.formFields.submit}</button>
-      <p class="form-result" data-contact-result role="status" hidden>
-        <span data-contact-fallback></span>
-        <a data-contact-fallback-link target="_blank" rel="noopener noreferrer"></a>
-      </p>
-      <p class="form-note">${t.contact.formFields.visitNote} ${t.ui.formNote}</p>
-    </form>
   </div>
 </section>
 
