@@ -28,6 +28,8 @@ A dedicated bilingual consultation-request route and cautious privacy/terms draf
 - Mobile English and Arabic consultation routes each returned `scrollWidth: 375`, `clientWidth: 375`, with no horizontal overflow.
 - RTL Arabic consultation rendering was visually inspected in the browser.
 - Homepage trust row now includes the repository-verified Google listing review count (`16`), with a reduced-motion-safe count-up presentation.
+- Added `docs/art-direction.md` defining the restrained editorial visual direction, preserved Qaaf tokens, typography, layout, media, motion and reference adaptations.
+- Completed a second visual pass: shifted the homepage from the dark hero treatment to a light editorial text/office-panel composition, softened service presentation, and retained the deep footer.
 
 ## Known blockers / owner actions
 
