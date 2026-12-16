@@ -57,29 +57,29 @@ ${breadcrumbs(lang, t, 'index')}
       </ul>
     </div>
 
-    <aside class="hero-visual hero-office-card" aria-labelledby="office-card-title">
-      <div class="hero-office-top">
-        <p class="hero-office-label">${icon('pin', 'ico ico-sm')}${t.home.officeCardLabel}</p>
-        <span class="open-pill is-checking" data-open-status
-          data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-          data-closes="${t.ui.closesAt}">${t.ui.hours}</span>
-      </div>
-      <h2 id="office-card-title">${t.home.officeCardTitle}</h2>
-      <p class="hero-office-description">${t.home.visitBody}</p>
-      <div class="hero-office-address">
-        <span>${t.ui.address}</span>
-        <p>${t.home.officeLocationShort}</p>
-      </div>
-      <div class="hero-office-license">
-        <span>${t.ui.licence} · DET</span>
-        <strong>${site.licence}</strong>
-      </div>
-      <p class="hero-office-transit">${icon('train', 'ico ico-sm')}<strong>${t.trust.metroValue}</strong><span>${t.trust.metroShort}</span></p>
-      <div class="hero-office-actions">
-        <a class="btn btn-primary" href="${site.maps}" target="_blank" rel="noopener">${icon('pin', 'ico ico-sm')}${t.ui.directions}</a>
-        <a class="btn btn-ghost" href="${href('typing-centre-deira', lang, lang)}">${t.home.officeCardAction}${icon('arrow', 'ico ico-sm')}</a>
-      </div>
-    </aside>
+    <figure class="hero-visual hero-photo" aria-label="${lang === 'ar'
+      ? 'مستشارون يراجعون مستندات في مكتب'
+      : 'Professionals reviewing documents in an office'}">
+      <picture>
+        <source srcset="/assets/photography/qaaf-business-meeting-800.webp 800w, /assets/photography/qaaf-business-meeting.webp 1600w"
+          sizes="(max-width: 960px) calc(100vw - 40px), 58vw" type="image/webp">
+        <img src="/assets/photography/qaaf-business-meeting.jpg"
+          width="1600" height="1067" fetchpriority="high" decoding="async"
+          alt="${lang === 'ar'
+            ? 'مهنيان يناقشان المستندات خلال اجتماع مكتبي'
+            : 'Professionals discussing documents during an office meeting'}">
+      </picture>
+      <figcaption class="hero-photo-caption">
+        <div>
+          <p class="hero-office-label">${icon('pin', 'ico ico-sm')}${t.home.officeCardLabel}</p>
+          <strong>${t.home.officeLocationShort}</strong>
+        </div>
+        <a class="btn btn-primary" href="${site.maps}" target="_blank" rel="noopener">${icon(
+          'pin',
+          'ico ico-sm',
+        )}${t.ui.directions}</a>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -127,6 +127,54 @@ ${customerCountBlock(t, lang)}
     <p class="center"><a class="btn btn-ghost" href="${href('services', lang, lang)}">${
       t.home.servicesCta
     }${icon('arrow', 'ico ico-sm')}</a></p>
+  </div>
+</section>
+
+<section class="home-about">
+  <div class="wrap home-about-grid">
+    <figure class="home-about-photo">
+      <picture>
+        <source srcset="/assets/photography/qaaf-client-consultation-800.webp 800w, /assets/photography/qaaf-client-consultation.webp 1600w"
+          sizes="(max-width: 960px) calc(100vw - 40px), 48vw" type="image/webp">
+        <img src="/assets/photography/qaaf-client-consultation.jpg"
+          width="1600" height="1068" loading="lazy"
+          alt="${lang === 'ar'
+            ? 'مستشارون يراجعون المستندات والمعلومات حول مكتب'
+            : 'Consultants reviewing documents and information around an office table'}">
+      </picture>
+    </figure>
+    <div class="home-about-copy">
+      <p class="eyebrow">${t.nav.about}</p>
+      <h2>${t.about.storyTitle}</h2>
+      <p>${t.about.story[0]}</p>
+      <a class="link-arrow" href="${href('about', lang, lang)}">${t.ui.readMore}${icon(
+        'arrow',
+        'ico ico-sm',
+      )}</a>
+    </div>
+  </div>
+</section>
+
+<section class="photo-band" aria-label="${lang === 'ar'
+  ? 'بيئة استشارات قاف'
+  : 'Qaaf consultation environment'}">
+  <picture>
+    <source srcset="/assets/photography/qaaf-professional-team-800.webp 800w, /assets/photography/qaaf-professional-team.webp 1600w"
+      sizes="100vw" type="image/webp">
+    <img src="/assets/photography/qaaf-professional-team.jpg"
+      width="1600" height="1067" loading="lazy"
+      alt="">
+  </picture>
+  <div class="photo-band-overlay">
+    <div class="wrap photo-band-inner">
+      <p class="eyebrow">${t.home.officeCardLabel}</p>
+      <h2>${t.home.visitTitle}</h2>
+      <p>${t.home.visitBody}</p>
+      <a class="btn btn-invert" href="${href('typing-centre-deira', lang, lang)}">${t.home.officeCardAction}${icon(
+        'arrow',
+        'ico ico-sm',
+      )}</a>
+    </div>
   </div>
 </section>
 

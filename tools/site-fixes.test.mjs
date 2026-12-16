@@ -98,7 +98,8 @@ test('homepage uses an interactive office map and keeps lightweight performance 
     const location = visitBlock(copy, lang);
 
     assert.match(markup, /class="hero-actions"/);
-    assert.match(markup, /hero-office-license/);
+    assert.match(markup, /class="hero-visual hero-photo"/);
+    assert.match(markup, /qaaf-business-meeting-800\.webp/);
     assert.doesNotMatch(markup, /class="stat-strip"/);
     assert.match(location, /class="office-showcase"/);
     assert.match(location, /<iframe[^>]+class="office-map"[^>]+loading="lazy"/);
@@ -126,10 +127,15 @@ test('Visit Us page contains contact details and no quote form', () => {
 
 test('photography placements are local, responsive and not mislabelled', () => {
   for (const [lang, copy] of Object.entries(COPY)) {
+    const homeMarkup = home(lang, copy);
     const aboutMarkup = about(lang, copy);
     const appointmentMarkup = appointment(lang, copy);
     const visaMarkup = visa(lang, copy);
 
+    assert.match(homeMarkup, /class="hero-visual hero-photo"/);
+    assert.match(homeMarkup, /qaaf-business-meeting-800\.webp/);
+    assert.match(homeMarkup, /class="home-about"/);
+    assert.match(homeMarkup, /class="photo-band"/);
     assert.match(aboutMarkup, /class="story-photo"/);
     assert.match(aboutMarkup, /\/assets\/photography\/qaaf-client-consultation\.webp/);
     assert.match(appointmentMarkup, /class="page-head appointment-hero"/);
