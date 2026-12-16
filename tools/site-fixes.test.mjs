@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COPY } from '../src/content.mjs';
 import { breadcrumbs, footer, header, href, PAGES, visitBlock } from '../src/layout.mjs';
-import { contact, home, notFound, services, visa } from '../src/pages.mjs';
+import { about, appointment, contact, home, notFound, services, visa } from '../src/pages.mjs';
 
 test('Arabic homepage visa card includes singular search terms', () => {
   const markup = home('ar', COPY.ar);
@@ -106,6 +106,20 @@ test('Visit Us page contains contact details and no quote form', () => {
     assert.match(markup, /class="map wide"/);
     assert.doesNotMatch(markup, /<form\b/);
     assert.doesNotMatch(markup, /class="quote-form"/);
+  }
+});
+
+test('photography placements are local, responsive and not mislabelled', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const aboutMarkup = about(lang, copy);
+    const appointmentMarkup = appointment(lang, copy);
+    const visaMarkup = visa(lang, copy);
+
+    assert.match(aboutMarkup, /class="story-photo"/);
+    assert.match(aboutMarkup, /\/assets\/photography\/qaaf-client-consultation\.webp/);
+    assert.match(appointmentMarkup, /class="page-head appointment-hero"/);
+    assert.match(appointmentMarkup, /qaaf-document-review\.webp/);
+    assert.match(visaMarkup, /qaaf-business-meeting\.webp/);
   }
 });
 

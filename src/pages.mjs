@@ -381,6 +381,20 @@ ${breadcrumbs(lang, t, id)}
       }
     </div>
     <aside class="detail-aside">
+      ${
+        id === 'visa-emirates-id'
+          ? `<figure class="detail-photo">
+        <picture>
+          <source srcset="/assets/photography/qaaf-business-meeting.webp" type="image/webp">
+          <img src="/assets/photography/qaaf-business-meeting.jpg"
+            width="1600" height="1067" loading="lazy"
+            alt="${lang === 'ar'
+              ? 'مهنيان يناقشان المستندات خلال اجتماع مكتبي'
+              : 'Professionals discussing documents during an office meeting'}">
+        </picture>
+      </figure>`
+          : ''
+      }
       <div class="aside-card">
         <h2>${t.footer.contactTitle}</h2>
         <ul class="aside-contact">
@@ -476,17 +490,29 @@ ${breadcrumbs(lang, t, 'about')}
 
 <section class="story">
   <div class="wrap story-grid">
-    <div class="story-text">
-      <h2>${t.about.storyTitle}</h2>
-      ${t.about.story.map((p) => `<p>${p}</p>`).join('')}
-    </div>
-    <div class="story-card">
-      <p class="eyebrow">${t.about.factsTitle}</p>
-      <dl class="facts">
-        ${t.about.facts
-          .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
-          .join('')}
-      </dl>
+    <figure class="story-photo">
+      <picture>
+        <source srcset="/assets/photography/qaaf-client-consultation.webp" type="image/webp">
+        <img src="/assets/photography/qaaf-client-consultation.jpg"
+          width="1600" height="1068" loading="lazy"
+          alt="${lang === 'ar'
+            ? 'مستشارون يحلون المعلومات المالية والمستندات حول مكتب'
+            : 'Professionals reviewing financial information and documents around an office table'}">
+      </picture>
+    </figure>
+    <div class="story-copy">
+      <div class="story-text">
+        <h2>${t.about.storyTitle}</h2>
+        ${t.about.story.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+      <div class="story-card">
+        <p class="eyebrow">${t.about.factsTitle}</p>
+        <dl class="facts">
+          ${t.about.facts
+            .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+            .join('')}
+        </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -568,8 +594,8 @@ ${breadcrumbs(lang, t, 'contact')}
 
 export const appointment = (lang, t) => `
 ${breadcrumbs(lang, t, 'appointment')}
-<section class="page-head">
-  <div class="wrap narrow">
+<section class="page-head appointment-hero">
+  <div class="wrap appointment-hero-inner">
     <p class="eyebrow">${t.appointment.eyebrow}</p>
     <h1>${t.appointment.h1}</h1>
     <p class="lede">${t.appointment.lede}</p>
@@ -597,6 +623,17 @@ ${breadcrumbs(lang, t, 'appointment')}
       </ul>
       <p class="note">${t.contact.formFields.visitNote}</p>
     </div>
+
+    <figure class="appointment-photo">
+      <picture>
+        <source srcset="/assets/photography/qaaf-document-review.webp" type="image/webp">
+        <img src="/assets/photography/qaaf-document-review.jpg"
+          width="1600" height="2397" loading="lazy"
+          alt="${lang === 'ar'
+            ? 'شخص يراجع أوراقاً ومستندات عمل حول مكتب'
+            : 'A person reviewing office documents and paperwork at a table'}">
+      </picture>
+    </figure>
 
     <form class="quote-form" id="quote-form" novalidate data-wa="${site.whatsappNumber}"
       data-fallback-label="${escAttr(t.quickQuote.fallback)}"
