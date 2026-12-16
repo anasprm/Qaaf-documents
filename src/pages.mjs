@@ -388,7 +388,7 @@ ${breadcrumbs(lang, t, id)}
         id === 'visa-emirates-id'
           ? `<figure class="detail-photo">
         <picture>
-          <source srcset="/assets/photography/qaaf-business-meeting.webp" type="image/webp">
+          <source srcset="/assets/photography/qaaf-business-meeting-800.webp 800w, /assets/photography/qaaf-business-meeting.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), 520px" type="image/webp">
           <img src="/assets/photography/qaaf-business-meeting.jpg"
             width="1600" height="1067" loading="lazy"
             alt="${lang === 'ar'
@@ -495,7 +495,7 @@ ${breadcrumbs(lang, t, 'about')}
   <div class="wrap story-grid">
     <figure class="story-photo">
       <picture>
-        <source srcset="/assets/photography/qaaf-client-consultation.webp" type="image/webp">
+        <source srcset="/assets/photography/qaaf-client-consultation-800.webp 800w, /assets/photography/qaaf-client-consultation.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) 46vw, 520px" type="image/webp">
         <img src="/assets/photography/qaaf-client-consultation.jpg"
           width="1600" height="1068" loading="lazy"
           alt="${lang === 'ar'
@@ -585,7 +585,7 @@ ${breadcrumbs(lang, t, 'contact')}
     <aside class="contact-visual" aria-label="${lang === 'ar' ? 'التواصل مع فريق قاف' : 'Speak with the Qaaf team'}">
       <figure class="contact-photo">
         <picture>
-          <source srcset="/assets/photography/qaaf-client-consultation.webp" type="image/webp">
+            <source srcset="/assets/photography/qaaf-client-consultation-800.webp 800w, /assets/photography/qaaf-client-consultation.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) 46vw, 520px" type="image/webp">
           <img src="/assets/photography/qaaf-client-consultation.jpg"
             width="1600" height="1068" loading="lazy"
             alt="${lang === 'ar'
@@ -635,36 +635,36 @@ ${breadcrumbs(lang, t, 'appointment')}
 
 <section class="contact">
   <div class="wrap contact-grid">
-    <div class="contact-info">
-      <div class="contact-hours-head">
-        <h2>${t.contact.hoursTitle}</h2>
-        <span class="open-pill is-checking"
-          data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-          data-closes="${t.ui.closesAt}" data-open-status>${t.ui.hours}</span>
+    <div class="appointment-left">
+      <figure class="appointment-photo">
+        <picture>
+          <source srcset="/assets/photography/qaaf-document-review-800.webp 800w, /assets/photography/qaaf-document-review.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) 46vw, 520px" type="image/webp">
+          <img src="/assets/photography/qaaf-document-review.jpg"
+            width="1600" height="2397" loading="lazy"
+            alt="${lang === 'ar'
+              ? 'شخص يراجع أوراقاً ومستندات عمل حول مكتب'
+              : 'A person reviewing office documents and paperwork at a table'}">
+        </picture>
+      </figure>
+      <div class="contact-info appointment-info">
+        <div class="contact-hours-head">
+          <h2>${t.contact.hoursTitle}</h2>
+          <span class="open-pill is-checking"
+            data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
+            data-closes="${t.ui.closesAt}" data-open-status>${t.ui.hours}</span>
+        </div>
+        <table class="hours">
+          <tbody>
+            ${t.contact.hours.map(([d, h]) => `<tr><th scope="row">${d}</th><td>${h}</td></tr>`).join('')}
+          </tbody>
+        </table>
+        <ul class="contact-list">
+          <li>${icon('pin')}<div><span>${t.ui.address}</span><p>${t.about.facts[6][1]}</p></div></li>
+          <li>${icon('phone')}<div><span>${t.ui.phone}</span><a href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a></div></li>
+          <li>${icon('whatsapp')}<div><span>WhatsApp</span><a href="${wa()}" target="_blank" rel="noopener" dir="ltr">${site.phoneMobile}</a></div></li>
+        </ul>
       </div>
-      <table class="hours">
-        <tbody>
-          ${t.contact.hours.map(([d, h]) => `<tr><th scope="row">${d}</th><td>${h}</td></tr>`).join('')}
-        </tbody>
-      </table>
-      <ul class="contact-list">
-        <li>${icon('pin')}<div><span>${t.ui.address}</span><p>${t.about.facts[6][1]}</p></div></li>
-        <li>${icon('phone')}<div><span>${t.ui.phone}</span><a href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a></div></li>
-        <li>${icon('whatsapp')}<div><span>WhatsApp</span><a href="${wa()}" target="_blank" rel="noopener" dir="ltr">${site.phoneMobile}</a></div></li>
-      </ul>
-      <p class="note">${t.contact.formFields.visitNote}</p>
     </div>
-
-    <figure class="appointment-photo">
-      <picture>
-        <source srcset="/assets/photography/qaaf-document-review.webp" type="image/webp">
-        <img src="/assets/photography/qaaf-document-review.jpg"
-          width="1600" height="2397" loading="lazy"
-          alt="${lang === 'ar'
-            ? 'شخص يراجع أوراقاً ومستندات عمل حول مكتب'
-            : 'A person reviewing office documents and paperwork at a table'}">
-      </picture>
-    </figure>
 
     <form class="quote-form" id="quote-form" novalidate data-wa="${site.whatsappNumber}"
       data-fallback-label="${escAttr(t.quickQuote.fallback)}"

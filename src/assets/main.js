@@ -951,20 +951,35 @@
           const element = entry.target;
           const target = Number.parseInt(element.dataset.countUp || '0', 10);
           const locale = element.dataset.locale || (root.lang === 'ar' ? 'ar-AE' : 'en-AE');
-          const formatter = new Intl.NumberFormat(locale, {
-            maximumFractionDigits: 0,
-          });
+          const formatValue = (value) => {
+            if (element.dataset.format === 'compact') {
+              if (root.lang !== 'ar') {
+                if (value >= 1000) {
+                  const thousands = value / 1000;
+                  return `${thousands.toFixed(thousands >= 10 ? 0 : 1).replace(/\.0$/, '')}K`;
+                }
+              } else {
+                return new Intl.NumberFormat(locale, {
+                  notation: 'compact',
+                  maximumFractionDigits: 1,
+                }).format(value);
+              }
+            }
+            return new Intl.NumberFormat(locale, {
+              maximumFractionDigits: 0,
+            }).format(value);
+          };
           const duration = 1800;
           const startedAt = performance.now();
 
           const tick = (now) => {
             const progress = Math.min((now - startedAt) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            element.textContent = formatter.format(Math.round(target * eased));
+            element.textContent = formatValue(Math.round(target * eased));
             if (progress < 1) {
               window.requestAnimationFrame(tick);
             } else {
-              element.textContent = formatter.format(target);
+              element.textContent = formatValue(target);
             }
           };
 

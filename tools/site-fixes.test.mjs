@@ -17,16 +17,14 @@ test('homepage displays the verified Google review count with an animation hook'
   }
 });
 
-test('customer count stays unpublished until an approved target is configured', () => {
+test('customer count and second statistic use the requested targets', () => {
   for (const [lang, copy] of Object.entries(COPY)) {
-    assert.equal(copy.trust.customerCount, null);
-    assert.doesNotMatch(home(lang, copy), /class="customer-stat"/);
-
-    const configured = structuredClone(copy);
-    configured.trust.customerCount = 1250;
-    const markup = customerCountBlock(configured, lang);
+    assert.equal(copy.trust.customerCount, 1400);
+    assert.equal(copy.trust.secondCustomerCount, 532);
+    const markup = customerCountBlock(copy, lang);
     assert.match(markup, /class="customer-stat"/);
-    assert.match(markup, /data-count-up="1250"/);
+    assert.match(markup, /data-count-up="1400"[^>]*data-format="compact"/);
+    assert.match(markup, /data-count-up="532"/);
   }
 });
 

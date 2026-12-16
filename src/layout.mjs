@@ -385,24 +385,35 @@ export const sectionHead = (eyebrow, title, lede = '') => `
 </div>`;
 
 export const customerCountBlock = (t, lang) => {
-  const target = t.trust.customerCount;
-  if (!Number.isInteger(target) || target < 1) return '';
-
+  const firstTarget = t.trust.customerCount;
+  const secondTarget = t.trust.secondCustomerCount;
+  if (!Number.isInteger(firstTarget) || firstTarget < 1) return '';
+  if (!Number.isInteger(secondTarget) || secondTarget < 1) return '';
   const locale = lang === 'ar' ? 'ar-AE' : 'en-AE';
-  const formatted = new Intl.NumberFormat(locale, {
+  const firstFormatted = lang === 'ar' ? '١٫٤ ألف' : '1.4K';
+  const secondFormatted = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 0,
-  }).format(target);
+  }).format(secondTarget);
 
   return `
 <section class="customer-stat" aria-label="${esc(
-    `${formatted} ${t.trust.customerCountLabel}`,
+    `${firstFormatted} ${t.trust.customerCountLabel}`,
   )}">
   <div class="wrap customer-stat-inner">
-    <p class="customer-stat-number">
-      <span data-count-up="${target}" data-locale="${locale}" aria-hidden="true">0</span>
-      <span class="visually-hidden">${formatted} ${t.trust.customerCountLabel}</span>
-    </p>
-    <p class="customer-stat-label">${t.trust.customerCountLabel}</p>
+    <div class="customer-stat-item">
+      <p class="customer-stat-number">
+        <span data-count-up="${firstTarget}" data-format="compact" data-locale="${locale}" aria-hidden="true">${firstFormatted}</span>
+        <span class="visually-hidden">${firstFormatted} ${t.trust.customerCountLabel}</span>
+      </p>
+      <p class="customer-stat-label">${t.trust.customerCountLabel}</p>
+    </div>
+    <div class="customer-stat-item">
+      <p class="customer-stat-number">
+        <span data-count-up="${secondTarget}" data-locale="${locale}" aria-hidden="true">${secondFormatted}</span>
+        <span class="visually-hidden">${secondFormatted} ${t.trust.secondCustomerCountLabel}</span>
+      </p>
+      <p class="customer-stat-label">${t.trust.secondCustomerCountLabel}</p>
+    </div>
   </div>
 </section>`;
 };
