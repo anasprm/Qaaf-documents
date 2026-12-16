@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a3a">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A guided presentation of the live Qaaf Documents Clearing Services website.">
+  <link rel="canonical" href="https://qaafdocuments.vercel.app/demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Qaaf Digital Experience — Guided Demo">
+  <meta property="og:description" content="A guided presentation of the live Qaaf website.">
+  <meta property="og:url" content="https://qaafdocuments.vercel.app/demo.html">
+  <meta property="og:image" content="https://qaafdocuments.vercel.app/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Qaaf Digital Experience — Guided Demo">
+  <meta name="twitter:description" content="A guided presentation of the live Qaaf website.">
+  <meta name="twitter:image" content="https://qaafdocuments.vercel.app/assets/og-image.png">
+  <link rel="apple-touch-icon" href="/assets/favicon-192.png">
+  <link rel="preload" href="/assets/fonts/jakarta-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Qaaf Digital Experience — Guided Demo</title>
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/assets/fonts-en.css?v=746143d0816a">
+  <link rel="stylesheet" href="/assets/demo.css?v=129b3294cd96">
+</head>
+<body class="qaaf-demo">
+  <a class="demo-skip" id="demoSkip" href="#demoStage">Skip to presentation</a>
+  <div class="demo-introduction" id="demoIntroduction" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-orbit" aria-hidden="true"></div>
+    <div class="intro-brand">
+      <img src="/assets/logo-mark.png" width="54" height="54" alt="">
+      <span><strong>QAAF</strong><small>DIGITAL EXPERIENCE</small></span>
+    </div>
+    <div class="intro-copy">
+      <p>Explore the website. Understand the experience. Discover the value.</p>
+      <h1 id="introTitle">A clearer digital experience for Qaaf.</h1>
+      <div class="intro-actions">
+        <button type="button" id="startGuided">Start guided experience</button>
+        <button type="button" id="skipIntroduction">Skip introduction</button>
+      </div>
+    </div>
+  </div>
+  <header class="demo-topbar">
+    <a class="demo-brand" href="/" aria-label="Qaaf homepage">
+      <img src="/assets/logo-mark.png" width="38" height="38" alt="">
+      <span>
+        <strong>QAAF</strong>
+        <small>DIGITAL EXPERIENCE</small>
+      </span>
+    </a>
+    <div class="demo-status" id="demoStatus" role="status" aria-live="polite"><span></span><b>Live website</b></div>
+    <div class="demo-top-actions">
+      <button type="button" id="demoExploreTop" class="demo-top-button">Explore website</button>
+      <a class="demo-back" href="/">Exit</a>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <aside class="demo-rail" aria-label="Chapter navigation">
+      <div class="rail-heading"><p>CHAPTERS</p><span id="railCount">01 / 07</span></div>
+      <nav class="demo-steps" role="tablist" aria-label="Experience chapters" aria-orientation="vertical">
+        <button class="demo-step is-active" id="demoTab0" role="tab" aria-selected="true" aria-current="step" aria-controls="demoStage" type="button" data-chapter="0"><span>01</span><strong>The First Impression</strong><small>Identity and arrival</small></button>
+        <button class="demo-step" id="demoTab1" role="tab" aria-selected="false" tabindex="-1" aria-controls="demoStage" type="button" data-chapter="1"><span>02</span><strong>Discover Services</strong><small>Clear information</small></button>
+        <button class="demo-step" id="demoTab2" role="tab" aria-selected="false" tabindex="-1" aria-controls="demoStage" type="button" data-chapter="2"><span>03</span><strong>Organise Documents</strong><small>Practical preparation</small></button>
+        <button class="demo-step" id="demoTab3" role="tab" aria-selected="false" tabindex="-1" aria-controls="demoStage" type="button" data-chapter="3"><span>04</span><strong>Start a Conversation</strong><small>Quote and contact</small></button>
+        <button class="demo-step" id="demoTab4" role="tab" aria-selected="false" tabindex="-1" aria-controls="demoStage" type="button" data-chapter="4"><span>05</span><strong>Explore Qaaf AI</strong><small>Website assistance</small></button>
+        <button class="demo-step" id="demoTab5" role="tab" aria-selected="false" tabindex="-1" aria-controls="demoStage" type="button" data-chapter="5"><span>06</span><strong>English &amp; Arabic</strong><small>Supported languages</small></button>
+        <button class="demo-step" id="demoTab6" role="tab" aria-selected="false" tabindex="-1" aria-controls="demoStage" type="button" data-chapter="6"><span>07</span><strong>The Mobile Experience</strong><small>Responsive in hand</small></button>
+      </nav>
+      <div class="rail-progress"><span id="railProgress"></span></div>
+    </aside>
+
+    <section class="demo-stage" id="demoStage" role="tabpanel" tabindex="-1" aria-busy="true" aria-roledescription="slide" aria-live="polite" aria-label="Website presentation" aria-labelledby="demoTab0 demoTitle" aria-describedby="demoCaption">
+      <div class="demo-stage-heading">
+        <div class="mode-switch" role="group" aria-label="Viewing mode">
+          <button type="button" data-mode="immersive">Immersive</button>
+          <button type="button" data-mode="guided" class="is-active">Guided</button>
+          <button type="button" data-mode="explore">Explore</button>
+        </div>
+        <div class="stage-identity"><p id="demoEyebrow">DIGITAL DESTINATION</p><h2 id="demoTitle" aria-live="polite">The First Impression</h2></div>
+        <button type="button" id="demoPause" class="demo-pause" aria-label="Pause guided sequence">Pause</button>
+      </div>
+
+      <div class="demo-browser" id="demoBrowser">
+        <p class="demo-loading" id="demoLoading" role="status" aria-live="polite" hidden>Loading live website…</p>
+        <div class="demo-browser-bar" aria-label="Live website preview">
+          <div class="demo-browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="demo-address"><span aria-hidden="true">⌁</span><span id="demoAddress">qaafdocuments.vercel.app</span></div>
+          <div class="browser-actions"><button type="button" id="demoRefresh" aria-label="Reload website preview">↻</button></div>
+        </div>
+        <iframe
+          id="demoFrame"
+          title="Live Qaaf website preview"
+          src="/"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin"
+          aria-busy="true"
+        >
+          <p><a href="/">Open the live Qaaf website</a>.</p>
+        </iframe>
+        <div class="demo-spotlight" id="demoSpotlight" hidden><span class="spotlight-pointer" aria-hidden="true"></span></div>
+        <div class="demo-hotspots" id="demoHotspots"></div>
+      </div>
+
+      <aside class="demo-guide" id="demoGuide" aria-live="polite">
+        <div class="guide-step"><span id="guideStep">01</span><p id="demoEyebrowPanel">FIRST IMPRESSION</p></div>
+        <h3 id="demoGuideTitle">A dedicated digital destination</h3>
+        <p id="demoCaption">The homepage introduces Qaaf, its services and direct routes to contact in one coherent experience.</p>
+        <div class="guide-benefit"><span>WHY IT MATTERS</span><p id="demoBenefit">A visitor can understand the business and find a relevant next step quickly.</p></div>
+        <div class="guide-instruction" id="demoInstruction">Explore the main headline and primary action.</div>
+        <div class="demo-controls">
+          <button type="button" id="demoPrevious" aria-label="Previous chapter" aria-keyshortcuts="ArrowLeft">←</button>
+          <button type="button" id="demoNext" aria-label="Next chapter" aria-keyshortcuts="ArrowRight">Next chapter <span>→</span></button>
+        </div>
+      </aside>
+
+      <div class="demo-completion" id="demoCompletion" hidden>
+        <p>THE COMPLETE EXPERIENCE</p>
+        <h2>From discovery to a practical next step.</h2>
+        <div>
+          <button type="button" id="restartDemo">Restart guided experience</button>
+          <button type="button" id="exploreAgain">Explore the website</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/demo.js?v=129b3294cd96" defer></script>
+  <noscript>
+    <div class="demo-noscript">
+      <a href="/">Homepage</a>
+      <a href="/services.html">Services</a>
+      <a href="/services.html#checklist">Document checklist</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/ar/">Arabic</a>
+    </div>
+    <style>
+      .demo-controls { display: none; }
+      .demo-step { pointer-events: none; }
+    </style>
+  </noscript>
+</body>
+</html>

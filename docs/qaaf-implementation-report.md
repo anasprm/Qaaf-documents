@@ -1,0 +1,36 @@
+# Qaaf implementation report
+
+## Result
+
+The existing Qaaf static bilingual site was built and preserved rather than replaced. The implementation includes English and Arabic pages, RTL layout, direct WhatsApp conversion, service search and checklists, office map data, contact details, AI and lead API integrations, responsive navigation and SEO metadata.
+
+A dedicated bilingual consultation-request route and cautious privacy/terms drafts were added in the latest pass. The consultation flow remains a request handoff, not a live appointment system.
+
+## Files and areas completed
+
+- Audited source content and routes in `src/content.mjs`, `src/layout.mjs` and `src/pages.mjs`.
+- Preserved current red/ink theme in `src/assets/styles.css`.
+- Preserved navigation and interactions in `src/assets/main.js`.
+- Updated deployment consistency in `vercel.json`, `build.mjs` and `dist/vercel.json`.
+- Updated audit tooling to distinguish the standalone demo from main website pages.
+- Added the required audit and gap documentation.
+- Added English/Arabic consultation, privacy and terms routes.
+- Added the new routes to sitemap generation, breadcrumbs and footer navigation.
+
+## Verification
+
+- `npm run build`: passed; 24 core/localized pages plus the demo build completed.
+- `npm test`: passed, 51/51 tests.
+- `npm run audit`: passed; 26 HTML documents and 22 sitemap URLs found, no source problems.
+- `npm run crawl`: passed; 28 pages and 24 redirects.
+- `npm run verify`: passed; canonicals, hreflang and sitemap metadata are consistent.
+- Local browser: desktop and 390 px mobile checks completed for the homepage and new consultation route.
+- Mobile English and Arabic consultation routes each returned `scrollWidth: 375`, `clientWidth: 375`, with no horizontal overflow.
+- RTL Arabic consultation rendering was visually inspected in the browser.
+
+## Known blockers / owner actions
+
+- Confirm email mailbox, map pin, hours and licence details.
+- Replace `NEEDS_APPROVED_ASSET` placeholders with licensed owner-approved media.
+- Configure `GEMINI_API_KEY` and, if desired, `LEAD_WEBHOOK_URL` in Vercel.
+- Native Arabic copy review and legal/privacy review remain manual owner actions.

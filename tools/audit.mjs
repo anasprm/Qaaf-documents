@@ -38,7 +38,8 @@ for (const file of html) {
   documents.push(file);
   const add = (msg) => problems.push(`${rel}: ${msg}`);
 
-  if (!/<div class="qaaf-assistant" data-assistant\b/.test(src)) {
+  const isDemo = rel === 'demo.html' || rel.startsWith('demo/');
+  if (!isDemo && !/<div class="qaaf-assistant" data-assistant\b/.test(src)) {
     add('AI assistant widget is missing');
   }
 
@@ -76,8 +77,8 @@ for (const file of html) {
   if (lang !== (isAr ? 'ar' : 'en')) add(`html lang is ${lang}`);
   if (dir !== (isAr ? 'rtl' : 'ltr')) add(`html dir is ${dir}`);
   if (isAr && !/[\u0600-\u06FF]/.test(src)) add('Arabic page has no Arabic text');
-  if (!/assets\/styles\.css\?v=[a-f0-9]{12}/.test(src)) add('stylesheet URL is missing its cache version');
-  if (!/assets\/main\.js\?v=[a-f0-9]{12}/.test(src)) add('script URL is missing its cache version');
+  if (!isDemo && !/assets\/styles\.css\?v=[a-f0-9]{12}/.test(src)) add('stylesheet URL is missing its cache version');
+  if (!isDemo && !/assets\/main\.js\?v=[a-f0-9]{12}/.test(src)) add('script URL is missing its cache version');
 
   const title = src.match(/<title>([^<]*)<\/title>/)?.[1] || '';
   if (title.length < 15 || title.length > 75) add(`title length ${title.length}`);
@@ -149,7 +150,7 @@ for (const file of html) {
 // sitemap
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 const locs = (sitemap.match(/<loc>/g) || []).length;
-if (locs !== 16) problems.push(`sitemap has ${locs} urls`);
+if (locs !== 22) problems.push(`sitemap has ${locs} urls`);
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
 if (!/^Disallow: \/api\/$/m.test(robots)) problems.push('robots.txt does not disallow API routes');
 for (const [service, pricing] of Object.entries(servicePricing)) {

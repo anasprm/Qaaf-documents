@@ -97,7 +97,7 @@ const sitemap = read('dist/sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const missing = canon.filter((c) => !locs.includes(c));
 if (missing.length) problems.push(`canonical missing from sitemap: ${missing.join(', ')}`);
-if (locs.length !== 16) problems.push(`expected 16 sitemap URLs, found ${locs.length}`);
+if (locs.length !== 22) problems.push(`expected 22 sitemap URLs, found ${locs.length}`);
 for (const url of [...canon, ...hreflang, ...locs]) {
   if (!url.startsWith(`${origin}/`)) problems.push(`URL outside configured domain: ${url}`);
 }

@@ -67,6 +67,9 @@ const en = {
     visit: 'Visit us',
     about: 'About',
     contact: 'Contact',
+    appointment: 'Consultation',
+    privacy: 'Privacy',
+    terms: 'Terms',
     menu: 'Menu',
     close: 'Close',
   },
@@ -909,6 +912,28 @@ const en = {
       'Government offices and some portals keep their own hours. If your transaction depends on one, message before travelling.',
   },
 
+  appointment: {
+    title: 'Request a Consultation | Qaaf Documents Clearing Services',
+    description:
+      'Request an office consultation with Qaaf in Hor Al Anz, Deira. Your preferred date and time are subject to confirmation on WhatsApp.',
+    eyebrow: 'Consultation',
+    h1: 'Request an office visit.',
+    lede:
+      'Share the service you need and a preferred time. This is a consultation request, not a confirmed booking; Qaaf will confirm availability by phone or WhatsApp.',
+  },
+
+  privacy: {
+    title: 'Privacy Notice | Qaaf Documents Clearing Services',
+    description:
+      'A plain-language privacy notice describing website form handoff, optional AI assistance and external services.',
+  },
+
+  terms: {
+    title: 'Website Terms | Qaaf Documents Clearing Services',
+    description:
+      'Website terms covering service information, enquiries and the non-governmental role of Qaaf Documents Clearing Services.',
+  },
+
   footer: {
     blurb:
       'Licensed documents clearing and typing centre in Hor Al Anz, Deira — visas, Emirates ID, labour, trade licences and attestation, in Arabic and English.',
@@ -953,6 +978,9 @@ const ar = {
     visit: 'موقعنا',
     about: 'من نحن',
     contact: 'اتصل بنا',
+    appointment: 'استشارة',
+    privacy: 'الخصوصية',
+    terms: 'الشروط',
     menu: 'القائمة',
     close: 'إغلاق',
   },
@@ -1799,6 +1827,28 @@ const ar = {
     ],
     note:
       'الدوائر الحكومية وبعض البوابات لها أوقاتها. إن كانت معاملتك تعتمد عليها، راسلنا قبل الحضور.',
+  },
+
+  appointment: {
+    title: 'اطلب استشارة | قاف لتخليص المعاملات',
+    description:
+      'اطلب زيارة مكتب قاف في هور العنز، ديرة. تاريخ ووقت الزيارة المفضّلان بانتظار التأكيد عبر واتساب.',
+    eyebrow: 'الاستشارة',
+    h1: 'اطلب زيارة للمكتب.',
+    lede:
+      'أرسل الخدمة التي تحتاجها والوقت المفضّل. هذا طلب استشارة وليس حجزاً مؤكداً؛ ستتواصل قاف لتأكيد التوفر عبر الهاتف أو واتساب.',
+  },
+
+  privacy: {
+    title: 'إشعار الخصوصية | قاف لتخليص المعاملات',
+    description:
+      'إشعار خصوصية بلغة واضحة يوضح استخدام نماذج الموقع ومساعد الذكاء الاصطناعي والخدمات الخارجية.',
+  },
+
+  terms: {
+    title: 'شروط الموقع | قاف لتخليص المعاملات',
+    description:
+      'شروط استخدام الموقع وخدمات الاستفسار ودور قاف كمركز مرخص لتخليص المعاملات وليس جهة حكومية.',
   },
 
   footer: {

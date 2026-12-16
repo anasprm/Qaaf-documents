@@ -613,6 +613,146 @@ ${breadcrumbs(lang, t, 'contact')}
 </section>
 `;
 
+/* ------------------------------------------------------------- appointment */
+
+export const appointment = (lang, t) => `
+${breadcrumbs(lang, t, 'appointment')}
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow">${t.appointment.eyebrow}</p>
+    <h1>${t.appointment.h1}</h1>
+    <p class="lede">${t.appointment.lede}</p>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <div class="contact-hours-head">
+        <h2>${t.contact.hoursTitle}</h2>
+        <span class="open-pill is-checking"
+          data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
+          data-closes="${t.ui.closesAt}" data-open-status>${t.ui.hours}</span>
+      </div>
+      <table class="hours">
+        <tbody>
+          ${t.contact.hours.map(([d, h]) => `<tr><th scope="row">${d}</th><td>${h}</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <ul class="contact-list">
+        <li>${icon('pin')}<div><span>${t.ui.address}</span><p>${t.about.facts[6][1]}</p></div></li>
+        <li>${icon('phone')}<div><span>${t.ui.phone}</span><a href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a></div></li>
+        <li>${icon('whatsapp')}<div><span>WhatsApp</span><a href="${wa()}" target="_blank" rel="noopener" dir="ltr">${site.phoneMobile}</a></div></li>
+      </ul>
+      <p class="note">${t.contact.formFields.visitNote}</p>
+    </div>
+
+    <form class="quote-form" id="quote-form" novalidate data-wa="${site.whatsappNumber}"
+      data-fallback-label="${escAttr(t.quickQuote.fallback)}"
+      data-fallback-open="${escAttr(t.quickQuote.fallbackOpen)}">
+      <h2>${lang === 'ar' ? 'طلب موعد زيارة' : 'Request a consultation'}</h2>
+      <label>
+        <span>${t.contact.formFields.name}</span>
+        <input type="text" name="name" autocomplete="name" minlength="2" required aria-describedby="name-error" data-error="${escAttr(t.contact.formFields.nameError)}">
+        <span class="field-error" id="name-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>${t.contact.formFields.phone}</span>
+        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" required aria-describedby="phone-error" data-error="${escAttr(t.contact.formFields.phoneError)}">
+        <span class="field-error" id="phone-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>${t.contact.formFields.service}</span>
+        <select name="service" required aria-describedby="service-error" data-error="${escAttr(t.contact.formFields.serviceError)}">
+          <option value="" selected disabled>${t.contact.formFields.servicePlaceholder}</option>
+          ${t.contact.formOptions.map((o) => `<option value="${escAttr(o)}">${o}</option>`).join('')}
+        </select>
+        <span class="field-error" id="service-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>${t.contact.formFields.visitDate}</span>
+        <input type="date" name="visitDate" aria-describedby="visit-date-error" data-error="${escAttr(t.contact.formFields.visitDateError)}">
+        <span class="field-error" id="visit-date-error" role="alert" hidden></span>
+      </label>
+      <label>
+        <span>${t.contact.formFields.visitTime}</span>
+        <input type="time" name="visitTime">
+      </label>
+      <label>
+        <span>${t.contact.formFields.message}</span>
+        <textarea name="message" rows="4" placeholder="${escAttr(t.contact.formFields.messagePlaceholder)}"></textarea>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">${icon('whatsapp', 'ico ico-sm')}${t.contact.formFields.submit}</button>
+      <p class="form-result" data-contact-result role="status" hidden>
+        <span data-contact-fallback></span>
+        <a data-contact-fallback-link target="_blank" rel="noopener noreferrer"></a>
+      </p>
+      <p class="form-note">${t.contact.formFields.visitNote} ${t.ui.formNote}</p>
+    </form>
+  </div>
+</section>
+`;
+
+/* -------------------------------------------------------------- legal pages */
+
+export const privacy = (lang, t) => `
+${breadcrumbs(lang, t, 'privacy')}
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow">${lang === 'ar' ? 'مسودة للمراجعة القانونية' : 'Draft for legal review'}</p>
+    <h1>${t.privacy.title}</h1>
+  </div>
+</section>
+<section class="legal-page">
+  <div class="wrap narrow">
+    ${lang === 'ar' ? `
+      <h2>المعلومات التي تعالجها النماذج</h2>
+      <p>نماذج الموقع تبني رسالة واتساب في متصفحك. لا يخزن الموقع الاسم أو رقم الهاتف أو تفاصيل المعاملة في قاعدة بيانات.</p>
+      <h2>المساعد الاختياري والاتصال بالويب هوك</h2>
+      <p>المحادثات الاختيارية مع المساعد تُرسل إلى مزوّد الذكاء الاصطناعي للرد. يمكن للزائر الموافقة منفرداً على إرسال بيانات الاتصال إلى نقطة ترحيل يملكها المكتب؛ لا يُرسل هذا الاقتراح دون موافقة واضحة.</p>
+      <h2>الخدمات الخارجية والملفات الحساسة</h2>
+      <p>روابط واتساب، خرائط جوجل، واتساب وعناوين البريد تتبع ممارسات الخصوصية الخاصة بها. لا ترسل أرقام الجواز أو الهوية أو كلمات المرور أو رموز OTP أو صور المستندات عبر رسائل المساعد العامة.</p>
+    ` : `
+      <h2>Information handled by website forms</h2>
+      <p>The website forms prepare a WhatsApp message in your browser. This website does not store names, phone numbers or transaction details in a database.</p>
+      <h2>Optional AI assistance and lead forwarding</h2>
+      <p>Optional assistant conversations are sent to the configured AI provider to generate a reply. A visitor may separately opt in to sending contact details to the office relay. No lead is forwarded without explicit consent.</p>
+      <h2>External services and sensitive documents</h2>
+      <p>WhatsApp, Google Maps, email and other external services apply their own privacy practices. Do not send passport or Emirates ID numbers, OTPs, passwords or document images through the general assistant conversation.</p>
+    `}
+  </div>
+</section>
+`;
+
+export const terms = (lang, t) => `
+${breadcrumbs(lang, t, 'terms')}
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow">${lang === 'ar' ? 'مسودة للمراجعة القانونية' : 'Draft for legal review'}</p>
+    <h1>${t.terms.title}</h1>
+  </div>
+</section>
+<section class="legal-page">
+  <div class="wrap narrow">
+    ${lang === 'ar' ? `
+      <h2>دور قاف</h2>
+      <p>قاف مركز مرخّص لتخليص المعاملات والطباعة، وليس جهة حكومية. الموافقات والأوقات والرسوم الحكومية تخضع للجهة المختصة والنظام المعمول به.</p>
+      <h2>طلبات الاستشارة والحضور</h2>
+      <p>طلبات التاريخ والوقت استفسارات وليست حجوزات مؤكدة. سيتم تأكيد التوفر والرسوم والخطوات عبر واتساب أو الهاتف قبل البدء.</p>
+      <h2>المعلومات العامة</h2>
+      <p>المعلومات العامة مخصصة للإرشاد وقد تتغير بحسب المتطلبات الرسمية. يجب تأكيد المستندات والرسوم قبل تقديم المعاملة.</p>
+    ` : `
+      <h2>Qaaf's role</h2>
+      <p>Qaaf is a licensed documents-clearing and typing centre, not a government body. Approval, official timelines and government fees remain subject to the relevant authority and applicable rules.</p>
+      <h2>Consultation requests and visits</h2>
+      <p>A preferred date or time is a request, not a confirmed appointment. Availability, fees and the required process must be confirmed by WhatsApp or phone before proceeding.</p>
+      <h2>General information</h2>
+      <p>Website guidance may change when official requirements change. Documents and fees should be confirmed before submission.</p>
+    `}
+  </div>
+</section>
+`;
+
 /* ------------------------------------------------------------------- 404 */
 
 export const notFound = (lang, t) => `

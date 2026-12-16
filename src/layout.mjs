@@ -21,7 +21,7 @@ export const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
-  'frame-src https://www.google.com',
+  "frame-src 'self' https://www.google.com",
   "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",
@@ -38,6 +38,9 @@ export const PAGES = [
   'typing-centre-deira',
   'about',
   'contact',
+  'appointment',
+  'privacy',
+  'terms',
 ];
 
 export const NAV = [
@@ -46,6 +49,7 @@ export const NAV = [
   { key: 'how', anchor: 'how' },
   { key: 'about', id: 'about' },
   { key: 'visit', id: 'contact' },
+  { key: 'appointment', id: 'appointment' },
 ];
 
 export const fileFor = (id) => (id === 'index' ? 'index.html' : `${id}.html`);
@@ -181,7 +185,10 @@ export const footer = (lang, t) => {
   const companyLinks = [
     ['about', t.nav.about],
     ['typing-centre-deira', t.nav.deira],
+    ['appointment', t.nav.appointment],
     ['contact', t.nav.contact],
+    ['privacy', t.nav.privacy],
+    ['terms', t.nav.terms],
     ['index', t.nav.home],
   ]
     .map(([id, label]) => `<li><a href="${href(id, lang, lang)}">${label}</a></li>`)
@@ -557,6 +564,9 @@ export const breadcrumbs = (lang, t, id) => {
     'typing-centre-deira': t.nav.deira,
     about: t.nav.about,
     contact: t.nav.contact,
+    appointment: t.nav.appointment,
+    privacy: t.nav.privacy,
+    terms: t.nav.terms,
   }[id];
   return `<nav class="crumbs wrap" aria-label="Breadcrumb">
     <a href="${href('index', lang, lang)}">${t.nav.home}</a>

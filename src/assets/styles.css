@@ -2227,6 +2227,24 @@ body.nav-open {
   max-width: 64ch;
 }
 
+.legal-page {
+  padding-block: clamp(40px, 6vw, 72px);
+}
+
+.legal-page h2 {
+  margin-top: 1.25em;
+  font-size: 1.35rem;
+}
+
+.legal-page h2:first-child {
+  margin-top: 0;
+}
+
+.legal-page p {
+  max-width: 72ch;
+  color: var(--ink-600);
+}
+
 /* ------------------------------------------------------------ service list */
 
 .service-rail {

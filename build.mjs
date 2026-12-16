@@ -28,6 +28,9 @@ const RENDER = {
   'typing-centre-deira': pages.deira,
   about: pages.about,
   contact: pages.contact,
+  appointment: pages.appointment,
+  privacy: pages.privacy,
+  terms: pages.terms,
 };
 
 const META = {
@@ -39,6 +42,9 @@ const META = {
   'typing-centre-deira': 'deira',
   about: 'about',
   contact: 'contact',
+  appointment: 'appointment',
+  privacy: 'privacy',
+  terms: 'terms',
 };
 
 const FAQ = {
@@ -120,6 +126,9 @@ const crumbsLd = (lang, t, id) => {
     'typing-centre-deira': t.nav.deira,
     about: t.nav.about,
     contact: t.nav.contact,
+    appointment: t.nav.appointment,
+    privacy: t.nav.privacy,
+    terms: t.nav.terms,
   }[id];
   return {
     '@context': 'https://schema.org',
@@ -294,10 +303,12 @@ const CLEAN_ROUTE_ALIASES = {
   contact: 'contact',
 };
 
-const routeRedirects = Object.entries(CLEAN_ROUTE_ALIASES).flatMap(([alias, page]) => [
-  { source: `/${alias}`, destination: `/${fileFor(page)}`, permanent: true },
-  { source: `/ar/${alias}`, destination: `/ar/${fileFor(page)}`, permanent: true },
-]);
+const routeRedirects = [
+  ...Object.entries(CLEAN_ROUTE_ALIASES).flatMap(([alias, page]) => [
+    { source: `/${alias}`, destination: `/${fileFor(page)}`, permanent: true },
+    { source: `/ar/${alias}`, destination: `/ar/${fileFor(page)}`, permanent: true },
+  ]),
+];
 
 const VERCEL = JSON.stringify(
   {
