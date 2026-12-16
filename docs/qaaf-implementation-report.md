@@ -27,6 +27,7 @@ A dedicated bilingual consultation-request route and cautious privacy/terms draf
 - Local browser: desktop and 390 px mobile checks completed for the homepage and new consultation route.
 - Mobile English and Arabic consultation routes each returned `scrollWidth: 375`, `clientWidth: 375`, with no horizontal overflow.
 - RTL Arabic consultation rendering was visually inspected in the browser.
+- Homepage trust row now includes the repository-verified Google listing review count (`16`), with a reduced-motion-safe count-up presentation.
 
 ## Known blockers / owner actions
 

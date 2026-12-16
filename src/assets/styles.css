@@ -766,6 +766,10 @@ body.nav-open {
   font-size: 0.8rem;
 }
 
+.trust-row [data-count-up] {
+  font-variant-numeric: tabular-nums;
+}
+
 /* hero ticket */
 
 .hero-visual {

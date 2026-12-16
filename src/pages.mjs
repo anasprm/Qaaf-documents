@@ -52,6 +52,7 @@ ${breadcrumbs(lang, t, 'index')}
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.location}</span></li>
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.licensed}</span></li>
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.bilingual}</span></li>
+        <li><span class="trust-stars" aria-hidden="true">★★★★★</span><span><strong data-count-up="16">16</strong> ${t.trust.googleReviews}</span></li>
       </ul>
     </div>
 

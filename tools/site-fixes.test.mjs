@@ -10,6 +10,13 @@ test('Arabic homepage visa card includes singular search terms', () => {
   assert.match(markup, /data-service-terms="تأشيرة إقامة"/u);
 });
 
+test('homepage displays the verified Google review count with an animation hook', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const markup = home(lang, copy);
+    assert.match(markup, /data-count-up="16">16<\/strong>/);
+  }
+});
+
 test('service detail contact card provides a working WhatsApp link without a duplicate quote CTA', () => {
   for (const [lang, copy] of Object.entries(COPY)) {
     const markup = visa(lang, copy);
