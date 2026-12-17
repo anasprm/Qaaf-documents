@@ -205,7 +205,7 @@ const en = {
   assistant: {
     launcher: 'Ask Qaaf AI · Visa & PRO Help',
     title: 'Qaaf AI Typing & PRO Assistant',
-    subtitle: 'Available 24/7 · English and Arabic',
+    subtitle: 'UAE paperwork questions · English and Arabic',
     assistantName: 'Qaaf AI',
     you: 'You',
     close: 'Close assistant',
@@ -222,12 +222,12 @@ const en = {
     inputLabel: 'Your question',
     placeholder: 'Ask about visas, Emirates ID, labour, trade licences or attestation',
     send: 'Send',
-    thinking: 'Qaaf AI is preparing a reply…',
+    thinking: 'Writing a reply…',
     yes: 'Yes, handle it for me',
     another: 'Ask another question',
-    leadTitle: 'Let’s connect you with Qaaf',
+    leadTitle: 'Tell Qaaf what you need',
     leadDescription:
-      'Your details will be added to a WhatsApp draft. You can also opt in below to send them to Qaaf’s staff webhook for follow-up.',
+      'Your details will be added to a WhatsApp message. If you agree below, they will also be sent to Qaaf for follow-up.',
     fullName: 'Full name',
     phone: 'UAE mobile / WhatsApp number',
     phonePlaceholder: '05X XXX XXXX or +971 5X XXX XXXX',
@@ -235,25 +235,25 @@ const en = {
     notesPlaceholder: 'For example: Call me after 5 PM',
     nameError: 'Enter at least 2 characters for your name.',
     phoneError: 'Enter a valid UAE mobile number.',
-    leadSubmit: 'Prepare WhatsApp handoff',
+    leadSubmit: 'Continue in WhatsApp',
     backupConsent:
       'Also send my name, mobile number, inquiry and notes to Qaaf for follow-up.',
-    backupPending: 'Sending the optional lead backup…',
-    backupSuccess: 'Lead backup sent to the team. Continue in WhatsApp to complete the handoff.',
-    backupFailure: 'Lead backup is unavailable. Please continue with the WhatsApp handoff.',
-    error: 'The AI assistant could not answer right now. Please try again or contact our team on WhatsApp.',
+    backupPending: 'Sending your details to Qaaf…',
+    backupSuccess: 'Your details were sent to Qaaf. Continue in WhatsApp.',
+    backupFailure: 'Your details could not be sent to Qaaf. You can still continue in WhatsApp.',
+    error: 'No answer is available right now. Try again or message Qaaf on WhatsApp.',
     support: 'Message Qaaf on WhatsApp',
     supportMessage: 'Hello Qaaf, I need help with a UAE paperwork question.',
-    successTitle: 'Your details are ready to send',
+    successTitle: 'Message ready',
     successBody: 'WhatsApp should open in a new tab. If it does not, use the button below.',
-    handoff: 'Open WhatsApp to Connect with Staff Now',
+    handoff: 'Continue in WhatsApp',
     nameLabel: 'Name',
     phoneLabel: 'Phone',
     inquiryLabel: 'Inquiry',
     notesLabel: 'Notes',
     noNotes: 'None',
     handoffClosing:
-      'Hello Qaaf team, I spoke with your website AI assistant and want to proceed with this service.',
+      'Hello Qaaf team, I have a question about this service.',
   },
 
   home: {
@@ -261,7 +261,7 @@ const en = {
     description:
       'Licensed typing centre and documents clearing in Hor Al Anz, Deira, Dubai. Visa, Emirates ID, labour, trade licence and MOFA attestation. Quote on WhatsApp.',
     eyebrow: 'Licensed by Dubai DET · Licence 1529320',
-    h1: 'Dubai paperwork,<br>handled with clarity.',
+    h1: 'Typing and PRO services<br>in Deira, Dubai.',
     lede:
       'Qaaf Documents Clearing Services is a licensed typing and PRO centre in Hor Al Anz, Deira. We prepare visas, Emirates ID applications, labour contracts, trade licences and attestation in Arabic and English, check them against the authority’s format, and submit them for you.',
     ctaPrimary: 'Request a Quote',
@@ -280,7 +280,7 @@ const en = {
     ],
     heroCardFoot: 'Open Monday–Saturday, 9:00–19:00 · Sunday closed',
     officeCardLabel: 'Visit our Deira office',
-    officeCardTitle: 'A local typing centre, with a real address.',
+    officeCardTitle: 'Visit our office in Hor Al Anz, Deira.',
     officeCardAction: 'Plan your visit',
     officeLocationShort: 'Hor Al Anz East, Deira, Dubai',
     officeShowcaseAlt: "Illustration of a typing centre storefront, not a photograph of Qaaf's office",
@@ -295,11 +295,11 @@ const en = {
 
     servicesTitle: 'What we handle',
     servicesLede:
-      'One counter for the paperwork that sits between you and a government approval. If you are unsure which form you need, send us the document and we will advise you.',
+      'Visa, Emirates ID, labour, licensing and attestation forms prepared for submission to the relevant UAE authority. If you are unsure which form applies, send us the document and we will check.',
     servicesCta: 'See all services and document checklists',
 
     stepsTitle: 'How it works',
-    stepsLede: 'Three steps, no queues to work out on your own.',
+    stepsLede: 'Send your documents, review the form, receive the submission reference.',
     steps: [
       {
         title: 'Send it, or bring it in',
@@ -346,7 +346,7 @@ const en = {
 
     reviews: {
       eyebrow: 'Google reviews',
-      title: 'Trusted by the people we help',
+      title: 'Customer ratings on Google',
       lede: 'See the rating customers have shared on Qaaf’s Google profile.',
       businessName: 'Qaaf Documents Clearing Services',
       ratingAccessible: 'Rated {rating} out of 5 based on {count} Google reviews',
@@ -384,7 +384,7 @@ const en = {
       },
       {
         q: 'What should I bring?',
-        a: 'Passport copy, current visa or entry permit, and any sponsor or company documents that apply. For Emirates ID renewals, the existing card. Message us first and we will confirm the exact list so you only make one trip.',
+        a: 'Passport copy, current visa or entry permit, and any sponsor or company documents that apply. For Emirates ID renewals, the existing card. Message us first and we will confirm which documents to bring.',
       },
       {
         q: 'Are you licensed, and which authorities do you deal with?',
@@ -402,9 +402,9 @@ const en = {
     description:
       'Visa and Emirates ID typing, labour contracts, trade licences, MOFA attestation and PRO support in Deira, Dubai. Document checklists and WhatsApp quotes.',
     eyebrow: 'Services',
-    h1: 'Everything the form needs,<br>in one place.',
+    h1: 'Forms typed and checked<br>before submission.',
     lede:
-      'Qaaf handles individual forms and full chains. Below is what each service covers and what to bring, so you only make one trip. If your case is not listed, ask. Most Deira paperwork passes through this office at some point.',
+      'See what each service covers and which documents to bring. If your case is not listed, send us the document or describe it; we will confirm whether we can help.',
     items: [
       {
         id: 'visa',
@@ -629,9 +629,9 @@ const en = {
     description:
       'Visa renewal, cancellation, family sponsorship and Emirates ID typing in Deira, Dubai. GDRFA/Amer and ICP forms prepared in Arabic and English, with biometrics guidance.',
     eyebrow: 'Visa & Emirates ID',
-    h1: 'Visas and Emirates ID,<br>typed without the runaround.',
+    h1: 'Visa and Emirates ID applications,<br>prepared in the right format.',
     lede:
-      'Residency paperwork punishes small mistakes, such as a name that does not match the passport, an expired entry permit or a missing sponsor page. Qaaf prepares visa and Emirates ID applications against the authority’s own format and submits them through the right channel.',
+      'A name that differs from the passport, an expired entry permit or a missing sponsor page can delay an application. Qaaf prepares visa and Emirates ID applications in the authority’s required format and submits them through the right channel.',
     blocks: [
       {
         title: 'Visa typing (GDRFA / Amer)',
@@ -785,7 +785,7 @@ const en = {
     description:
       'Typing centre near Abu Hail Metro, Deira. Visa, Emirates ID, labour, trade licence and attestation typing in Arabic and English. Walk in or send documents on WhatsApp.',
     eyebrow: 'Deira centre',
-    h1: 'A typing centre you can<br>actually walk into.',
+    h1: 'A typing centre in Hor Al Anz,<br>Deira.',
     lede:
       'Qaaf sits on Abu Hail Street in Hor Al Anz, a few minutes from Abu Hail Metro. If you live or work in Deira, send the document first so we can confirm the service steps and expected timing before you visit.',
     points: [
@@ -1138,7 +1138,7 @@ const ar = {
   assistant: {
     launcher: 'اسأل مساعد قاف الذكي · التأشيرات والعلاقات الحكومية',
     title: 'مساعد قاف الذكي للطباعة والعلاقات الحكومية',
-    subtitle: 'متاح على مدار الساعة · العربية والإنجليزية',
+    subtitle: 'أسئلة عن معاملات الإمارات · العربية والإنجليزية',
     assistantName: 'مساعد قاف الذكي',
     you: 'أنت',
     close: 'إغلاق المساعد',
@@ -1155,12 +1155,12 @@ const ar = {
     inputLabel: 'سؤالك',
     placeholder: 'اسأل عن التأشيرات أو الهوية أو العمل أو الرخص أو التصديق',
     send: 'إرسال',
-    thinking: 'مساعد قاف يجهّز الرد…',
+    thinking: 'جارٍ إعداد الرد…',
     yes: 'نعم، تولّوا المعاملة من أجلي',
     another: 'أريد طرح سؤال آخر',
-    leadTitle: 'لنتواصل معك من قاف',
+    leadTitle: 'أخبر فريق قاف بما تحتاجه',
     leadDescription:
-      'ستُضاف بياناتك إلى مسودة واتساب. ويمكنك اختيارياً الموافقة أدناه على إرسالها إلى فريق قاف للمتابعة.',
+      'ستُضاف بياناتك إلى رسالة واتساب. إذا وافقت أدناه، ستُرسل أيضاً إلى فريق قاف للمتابعة.',
     fullName: 'الاسم الكامل',
     phone: 'رقم الهاتف المتحرك / واتساب في الإمارات',
     phonePlaceholder: '05X XXX XXXX أو +971 5X XXX XXXX',
@@ -1168,25 +1168,25 @@ const ar = {
     notesPlaceholder: 'مثال: اتصلوا بي بعد الخامسة مساءً',
     nameError: 'أدخل الاسم في حرفين على الأقل.',
     phoneError: 'أدخل رقم هاتف متحرك إماراتي صالحاً.',
-    leadSubmit: 'جهّز رسالة واتساب',
+    leadSubmit: 'تابع إلى واتساب',
     backupConsent:
       'أوافق أيضاً على إرسال اسمي ورقم هاتفي واستفساري وملاحظاتي إلى قاف للمتابعة.',
-    backupPending: 'جارٍ إرسال نسخة المتابعة الاختيارية…',
-    backupSuccess: 'تم إرسال بيانات المتابعة إلى الفريق. أكمل التواصل عبر واتساب.',
-    backupFailure: 'خدمة إرسال بيانات المتابعة غير متاحة. أكمل التواصل عبر واتساب.',
-    error: 'تعذّر على المساعد الرد الآن. حاول مجدداً أو تواصل مع فريقنا عبر واتساب.',
+    backupPending: 'جارٍ إرسال بياناتك إلى قاف…',
+    backupSuccess: 'أُرسلت بياناتك إلى قاف. تابع عبر واتساب.',
+    backupFailure: 'تعذّر إرسال بياناتك إلى قاف. يمكنك المتابعة عبر واتساب.',
+    error: 'لا يتوفر رد الآن. حاول مجدداً أو راسل قاف على واتساب.',
     support: 'راسل قاف على واتساب',
     supportMessage: 'مرحباً قاف، أحتاج مساعدة في معاملة حكومية في الإمارات.',
-    successTitle: 'بياناتك جاهزة للإرسال',
+    successTitle: 'رسالتك جاهزة',
     successBody: 'من المفترض أن يفتح واتساب في نافذة جديدة. إن لم يفتح، استخدم الزر أدناه.',
-    handoff: 'افتح واتساب للتواصل مع فريقنا الآن',
+    handoff: 'تابع عبر واتساب',
     nameLabel: 'الاسم',
     phoneLabel: 'الهاتف',
     inquiryLabel: 'الاستفسار',
     notesLabel: 'ملاحظات',
     noNotes: 'لا توجد',
     handoffClosing:
-      'مرحباً فريق قاف، تحدثت مع مساعد الموقع وأرغب في متابعة هذه المعاملة.',
+      'مرحباً فريق قاف، لدي استفسار عن هذه المعاملة.',
   },
 
   home: {
@@ -1194,7 +1194,7 @@ const ar = {
     description:
       'مركز طباعة وتخليص معاملات مرخّص في هور العنز، ديرة. التأشيرات والهوية الإماراتية وعقود العمل والرخص والتصديق. عرض سعر على واتساب.',
     eyebrow: 'مرخّص من دائرة الاقتصاد · رخصة ١٥٢٩٣٢٠',
-    h1: 'معاملاتك في دبي،<br>نتولاها بوضوح.',
+    h1: 'معاملات دبي،<br>نعدّها ونقدّمها.',
     lede:
       'قاف لتخليص المعاملات مركز مرخّص للطباعة والعلاقات الحكومية في هور العنز، ديرة. التأشيرات، الهوية الإماراتية، عقود العمل، الرخص التجارية والتصديق — تُطبع بالعربية والإنجليزية، وتُراجع حسب نموذج الجهة، وتُقدَّم نيابة عنك.',
     ctaPrimary: 'اطلب عرض سعر',
@@ -1213,7 +1213,7 @@ const ar = {
     ],
     heroCardFoot: 'الاثنين–السبت ٩:٠٠–١٩:٠٠ · الأحد مغلق',
     officeCardLabel: 'زر مكتبنا في ديرة',
-    officeCardTitle: 'مركز طباعة محلي، بعنوان واضح.',
+    officeCardTitle: 'زرنا في هور العنز، ديرة.',
     officeCardAction: 'خطط لزيارتك',
     officeLocationShort: 'هور العنز شرق، ديرة، دبي',
     officeShowcaseAlt: 'رسم توضيحي لمركز طباعة، وليس صورة فوتوغرافية لمكتب قاف',
@@ -1228,11 +1228,11 @@ const ar = {
 
     servicesTitle: 'ما نتولاه',
     servicesLede:
-      'شبّاك واحد للأوراق التي تفصلك عن الموافقة الحكومية. إن لم تكن متأكداً من النموذج المطلوب، أرسل لنا المستند ونخبرك.',
+      'طباعة معاملات التأشيرة والهوية والعمل والرخص والتصديق وتقديمها إلى الجهة المختصة. أرسل المستند إن لم تكن متأكداً من النموذج المطلوب.',
     servicesCta: 'جميع الخدمات وقوائم المستندات',
 
     stepsTitle: 'كيف نعمل',
-    stepsLede: 'ثلاث خطوات، دون أن تحتاج لفهم الطوابير بنفسك.',
+    stepsLede: 'أرسل المستندات، نراجع النموذج، ونسلّمك رقم المعاملة.',
     steps: [
       {
         title: 'أرسل أو أحضر',
@@ -1279,7 +1279,7 @@ const ar = {
 
     reviews: {
       eyebrow: 'تقييمات Google',
-      title: 'ثقة من نخدمهم',
+      title: 'تقييمات قاف على Google',
       lede: 'اطّلع على تقييم العملاء المنشور في ملف قاف على Google.',
       businessName: 'قاف لتخليص المعاملات',
       ratingAccessible: 'التقييم {rating} من ٥، بناءً على {count} تقييماً على Google',
@@ -1317,7 +1317,7 @@ const ar = {
       },
       {
         q: 'ماذا يجب أن أحضر؟',
-        a: 'صورة الجواز، والتأشيرة أو تصريح الدخول الحالي، وأي مستندات كفيل أو شركة تنطبق. ولتجديد الهوية، البطاقة الحالية. راسلنا أولاً لنؤكد القائمة بدقة لتكتفي بزيارة واحدة.',
+        a: 'صورة الجواز، والتأشيرة أو تصريح الدخول الحالي، وأي مستندات كفيل أو شركة تنطبق. ولتجديد الهوية، البطاقة الحالية. راسلنا أولاً لنؤكد المستندات التي تحتاج إلى إحضارها.',
       },
       {
         q: 'هل أنتم مرخّصون، وما الجهات التي تتعاملون معها؟',
@@ -1335,9 +1335,9 @@ const ar = {
     description:
       'طباعة التأشيرات والهوية وعقود العمل والرخص التجارية والتصديق وتخليص المعاملات في ديرة، دبي. قوائم المستندات وعرض سعر على واتساب.',
     eyebrow: 'الخدمات',
-    h1: 'كل ما يحتاجه النموذج،<br>في مكان واحد.',
+    h1: 'طباعة النماذج ومراجعتها<br>قبل التقديم.',
     lede:
-      'نتولى النماذج الفردية والمعاملات الكاملة. أدناه ما تغطيه كل خدمة وما يجب إحضاره، حتى لا تحتاج لأكثر من زيارة واحدة. إن لم تجد حالتك، اسأل — فمعظم أوراق ديرة تمرّ بهذا المكتب.',
+      'تعرّف على الخدمات والمستندات المطلوبة لكل معاملة. إذا لم تجد حالتك، أرسل المستند أو اشرحها لنا لنتأكد من إمكانية المساعدة.',
     items: [
       {
         id: 'visa',
@@ -1568,7 +1568,7 @@ const ar = {
     description:
       'تجديد وإلغاء التأشيرة، كفالة العائلة، وطباعة الهوية الإماراتية في ديرة، دبي. نماذج الإقامة والهوية بالعربية والإنجليزية مع إرشاد البصمة.',
     eyebrow: 'التأشيرات والهوية',
-    h1: 'تأشيرتك وهويّتك،<br>دون لف ودوران.',
+    h1: 'طلبات التأشيرة والهوية،<br>حسب نموذج الجهة.',
     lede:
       'معاملات الإقامة تعاقب الأخطاء الصغيرة — اسم لا يطابق الجواز، تصريح دخول منتهٍ، صفحة كفيل ناقصة. يعدّ قاف طلبات التأشيرة والهوية حسب نموذج الجهة ويقدّمها عبر القناة الصحيحة.',
     blocks: [

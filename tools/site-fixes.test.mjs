@@ -30,6 +30,21 @@ test('Arabic homepage visa card includes singular search terms', () => {
   assert.match(markup, /data-service-terms="تأشيرة إقامة"/u);
 });
 
+test('homepage and services copy is direct in English and Arabic', () => {
+  const english = `${home('en', COPY.en)}${services('en', COPY.en)}`;
+  const arabic = `${home('ar', COPY.ar)}${services('ar', COPY.ar)}`;
+
+  assert.match(english, /Typing and PRO services/u);
+  assert.match(english, /Forms typed and checked/u);
+  assert.doesNotMatch(
+    english,
+    /handled with clarity|Trusted by the people we help|Everything the form needs|in one place|without the runaround/iu,
+  );
+  assert.match(arabic, /معاملات دبي/u);
+  assert.match(arabic, /طباعة النماذج ومراجعتها/u);
+  assert.doesNotMatch(arabic, /ثقة من نخدمهم|في مكان واحد|دون لف ودوران/u);
+});
+
 test('homepage displays the verified Google review count with an animation hook', () => {
   for (const [lang, copy] of Object.entries(COPY)) {
     const markup = home(lang, copy);

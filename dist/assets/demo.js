@@ -2,109 +2,109 @@
   const chapters = [
     {
       id: "homepage",
-      name: "The First Impression",
+      name: "Homepage",
       route: "/",
-      eyebrow: "DIGITAL DESTINATION",
-      title: "A dedicated digital destination",
-      caption: "The homepage introduces Qaaf, its services and direct routes to contact in one coherent experience.",
-      benefit: "A visitor can understand the business and find a relevant next step quickly.",
-      instruction: "Explore the main headline and primary action.",
+      eyebrow: "HOMEPAGE",
+      title: "Services and contact details",
+      caption: "The homepage lists Qaaf’s services, office location, opening hours and contact options.",
+      benefit: "Check the service list, then call, send a WhatsApp message or request a quote.",
+      instruction: "Review the main heading and WhatsApp link.",
       steps: [
-        { target: "main h1", title: "A clear opening message", text: "The main headline establishes the service and location immediately.", instruction: "Focus on the headline and supporting copy." },
-        { target: ".header-cta", title: "A direct action", text: "The primary WhatsApp action is available without searching through the page.", instruction: "Notice the direct contact route." },
-        { target: "#services", title: "The next useful step", text: "The page continues into service areas for visitors who want to explore.", instruction: "Follow the service pathway." }
+        { target: "main h1", title: "What Qaaf does", text: "The heading names the service and location.", instruction: "Read the heading and short description." },
+        { target: ".header-cta", title: "WhatsApp contact", text: "Use the header link to message Qaaf.", instruction: "Find the WhatsApp link." },
+        { target: "#services", title: "Service list", text: "The homepage lists the services Qaaf handles.", instruction: "Review the services below the heading." }
       ]
     },
     {
       id: "services",
-      name: "Discover Services",
+      name: "Services",
       route: "/services.html",
-      eyebrow: "SERVICE DISCOVERY",
-      title: "Information in a clear structure",
-      caption: "The real services page groups subject-specific pathways instead of hiding information in a long list.",
-      benefit: "Visitors can compare relevant areas and open the information they need.",
-      instruction: "Choose a representative service page.",
+      eyebrow: "SERVICE LIST",
+      title: "Visa, Emirates ID, labour and more",
+      caption: "The services page lists what Qaaf handles and links to details for each service.",
+      benefit: "Each service page explains its scope and the documents to bring.",
+      instruction: "Open a service page.",
       steps: [
-        { target: "main h1", title: "One organised service index", text: "The page establishes a clear service overview.", instruction: "Read the page heading and introduction." },
-        { target: ".service-card", title: "Representative service pathways", text: "Each card leads to a subject-specific destination.", instruction: "Observe the visa and Emirates ID options." },
-        { target: "a[href*='business-setup'], a[href*='visa-emirates-id']", title: "Genuine page navigation", text: "Real links open the relevant service content.", instruction: "Keep the browser available for independent navigation." }
+        { target: "main h1", title: "Service overview", text: "The page introduces the service list.", instruction: "Read the heading and introduction." },
+        { target: ".service-card", title: "Service details", text: "Each card links to information about a service.", instruction: "Look at the visa and Emirates ID options." },
+        { target: "a[href*='business-setup'], a[href*='visa-emirates-id']", title: "Open a service page", text: "Select a link to read the full service details.", instruction: "Choose a service link." }
       ]
     },
     {
       id: "checklist",
-      name: "Organise Documents",
+      name: "Document checklist",
       route: "/services.html#checklist",
-      eyebrow: "PRACTICAL FUNCTIONALITY",
-      title: "A checklist for a practical starting point",
-      caption: "Select a service and document items to organise requirements before making contact.",
-      benefit: "The visitor has a structured starting list and can prepare a WhatsApp handoff.",
-      instruction: "Select a service, then select representative documents.",
+      eyebrow: "DOCUMENT CHECKLIST",
+      title: "Check which documents you have",
+      caption: "Choose a service and mark the documents you already have. Copy the list or open it in WhatsApp.",
+      benefit: "Use the list to prepare before contacting the office.",
+      instruction: "Choose a service, then select documents.",
       steps: [
-        { target: "#checklist", title: "The document checklist", text: "The checklist is integrated into the services experience.", instruction: "Locate the checklist section." },
-        { target: "#checklist-service", title: "Choose a service", text: "Available service choices determine the relevant list.", instruction: "Select a family or dependent visa.", action: "select-checklist-service" },
-        { target: "#checklist-form input[name='doc']", title: "Select document items", text: "Checkboxes create a visible checklist and selected count.", instruction: "Mark representative document items.", action: "select-checklist-items" },
-        { target: "[data-checklist-copy]", title: "Copy or share the prepared list", text: "The live implementation offers copy and WhatsApp handoff actions.", instruction: "Use Copy Checklist for a safe demonstration." }
+        { target: "#checklist", title: "Document checklist", text: "Find the checklist on the services page.", instruction: "Go to the checklist section." },
+        { target: "#checklist-service", title: "Choose a service", text: "The list changes to match the service.", instruction: "Select a family or dependent visa.", action: "select-checklist-service" },
+        { target: "#checklist-form input[name='doc']", title: "Mark documents", text: "Select the documents you already have.", instruction: "Mark a few items in the list.", action: "select-checklist-items" },
+        { target: "[data-checklist-copy]", title: "Copy or send the list", text: "Copy the checklist or open a WhatsApp message.", instruction: "Use Copy Checklist to test the control." }
       ]
     },
     {
       id: "contact",
-      name: "Start a Conversation",
+      name: "Contact Qaaf",
       route: "/contact.html",
-      eyebrow: "CUSTOMER CONNECTION",
-      title: "A direct route to a quote",
-      caption: "The contact page combines office information, direct channels and an enquiry form.",
-      benefit: "A visitor can choose the channel that suits the current task.",
-      instruction: "Review the real contact route without entering personal data.",
+      eyebrow: "CONTACT",
+      title: "Office details and quote request",
+      caption: "The contact page shows the office location, opening hours, phone number and quote form.",
+      benefit: "Call Qaaf or send a quote request on WhatsApp.",
+      instruction: "Review the contact details without entering personal information.",
       steps: [
-        { target: "main h1", title: "The contact destination", text: "The page explains the next step before presenting the form.", instruction: "Read the heading and supporting context." },
-          { target: "#quote-form input[name='name']", title: "A real, readable form field", text: "The first field is where a visitor begins the quote journey.", instruction: "Use validation practice only; do not enter personal data." },
-          { target: "#quote-form button[type='submit']", title: "The direct WhatsApp handoff", text: "Submission validates the form and prepares a WhatsApp route.", instruction: "Observe the action without sending an enquiry." }
+        { target: "main h1", title: "Contact information", text: "The page lists ways to contact Qaaf.", instruction: "Read the heading and contact details." },
+        { target: "#quote-form input[name='name']", title: "Quote form", text: "Enter a name to begin a quote request.", instruction: "Do not enter personal information." },
+        { target: "#quote-form button[type='submit']", title: "WhatsApp quote request", text: "Submitting the form prepares a message for WhatsApp.", instruction: "Do not send an enquiry during this tour." }
       ]
     },
     {
       id: "ai",
-      name: "Explore Qaaf AI",
+      name: "Qaaf AI",
       route: "/",
-      eyebrow: "ADDITIONAL ASSISTANCE",
-      title: "Website guidance in the same experience",
-      caption: "The verified Qaaf AI launcher provides an additional way to ask about documents and services.",
-      benefit: "Visitors can ask a general question without leaving the website.",
-      instruction: "Open the assistant only; use a harmless information question.",
+      eyebrow: "ASK A QUESTION",
+      title: "Questions about UAE paperwork",
+      caption: "Qaaf AI can answer general questions about documents and services.",
+      benefit: "Ask a general question without leaving the website.",
+      instruction: "Open the assistant and ask a general question.",
       steps: [
-        { target: ".assistant-launcher", title: "An integrated AI launcher", text: "The assistant is connected to the website presentation.", instruction: "Open the launcher.", action: "open-assistant" },
-        { target: "#assistant-panel", title: "A focused conversation panel", text: "The panel supports concise website-related questions.", instruction: "The real response depends on the live AI service." },
-        { target: "#assistant-question", title: "Safe test conversation", text: "A general Emirates ID or service question is appropriate.", instruction: "Do not share passport or personal details." }
+        { target: ".assistant-launcher", title: "Open Qaaf AI", text: "Select the assistant button to open the question panel.", instruction: "Open the assistant.", action: "open-assistant" },
+        { target: "#assistant-panel", title: "Question panel", text: "Use the panel to ask about a service or document.", instruction: "Responses depend on the AI service being available." },
+        { target: "#assistant-question", title: "Ask a general question", text: "For example, ask about renewing an Emirates ID.", instruction: "Do not share passport or personal details." }
       ]
     },
     {
       id: "language",
       name: "English & Arabic",
       route: "/ar/",
-      eyebrow: "LANGUAGE ACCESS",
-      title: "Arabic in a real RTL layout",
-      caption: "The live language switch leads to an Arabic homepage with right-to-left structure.",
-      benefit: "English and Arabic visitors can use a corresponding language experience.",
+      eyebrow: "LANGUAGE",
+      title: "The Arabic website",
+      caption: "The Arabic version uses right-to-left text and navigation.",
+      benefit: "Switch between the English and Arabic pages.",
       instruction: "Switch between English and Arabic using the real language control.",
       steps: [
-        { target: "html", title: "The live language state", text: "The Arabic page sets document language and RTL direction.", instruction: "Inspect the right-to-left navigation." },
-        { target: "main h1", title: "Real translated content", text: "The main content is rendered from the website's Arabic copy.", instruction: "Read the heading and aligned supporting text." },
-        { target: ".lang-switch", title: "Return to English", text: "The language control switches between the verified states.", instruction: "Use the control to return to English if needed." }
+        { target: "html", title: "Right-to-left layout", text: "The Arabic page sets the document language and text direction.", instruction: "Look at the navigation and page alignment." },
+        { target: "main h1", title: "Arabic page content", text: "The heading and page text are in Arabic.", instruction: "Read the heading and supporting text." },
+        { target: ".lang-switch", title: "Switch to English", text: "Use the language control to open the English page.", instruction: "Select the language control." }
       ]
     },
     {
       id: "mobile",
-      name: "The Mobile Experience",
+      name: "On a phone",
       route: "/services.html#checklist",
-      eyebrow: "RESPONSIVE EXPERIENCE",
-      title: "The website, in hand",
-      caption: "The same website adapts to a compact viewport instead of becoming a scaled desktop image.",
-      benefit: "Visitors can navigate and use supported tasks on mobile.",
+      eyebrow: "MOBILE LAYOUT",
+      title: "Using the site on a phone",
+      caption: "The page adjusts its navigation and content for a narrow screen.",
+      benefit: "Open the menu and use the document checklist on a phone.",
       instruction: "Inspect navigation and the document checklist.",
       mobile: true,
       steps: [
-        { target: ".nav-toggle", title: "A compact navigation control", text: "The mobile menu exposes the real page links.", instruction: "Open the menu to inspect the route." },
-        { target: "main h1", title: "Readable mobile content", text: "The responsive page keeps the heading and text readable.", instruction: "Scroll naturally through the content." },
-        { target: "#checklist", title: "Mobile checklist usability", text: "The checklist remains available within the mobile layout.", instruction: "Observe the selected-state and controls." }
+        { target: ".nav-toggle", title: "Navigation menu", text: "Open the menu to find the site links.", instruction: "Open the menu." },
+        { target: "main h1", title: "Page heading", text: "The heading and body text fit the phone screen.", instruction: "Scroll down the page." },
+        { target: "#checklist", title: "Document checklist", text: "The checklist is available on the phone layout.", instruction: "Try the checklist controls." }
       ]
     }
   ];
@@ -344,7 +344,7 @@
     railCount.textContent = `${String(chapterIndex + 1).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`;
     railProgress.style.width = `${((chapterIndex + 1) / chapters.length) * 100}%`;
     previous.disabled = chapterIndex === 0 && stepIndex === 0;
-    next.textContent = chapterIndex === chapters.length - 1 && stepIndex === chapter.steps.length - 1 ? "Finish experience" : "Next";
+    next.textContent = chapterIndex === chapters.length - 1 && stepIndex === chapter.steps.length - 1 ? "Finish tour" : "Next";
   };
 
   const showChapter = (index, updateHistory = true) => {
@@ -373,7 +373,7 @@
 
     browser.classList.toggle("is-mobile", Boolean(chapter.mobile));
     address.textContent = chapter.route.startsWith("/ar") ? "qaafdocuments.vercel.app/ar" : `qaafdocuments.vercel.app${chapter.route}`;
-    document.title = `${chapter.name} — Qaaf Digital Experience`;
+    document.title = `${chapter.name} — Qaaf Website Tour`;
     stage.setAttribute("aria-labelledby", `demoTab${chapterIndex} demoTitle`);
     updateGuide();
 
