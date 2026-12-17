@@ -30,8 +30,7 @@ The reference's blue, teal, people, logo and proprietary photography are not Qaa
 The red remains the primary action and information accent. Ink carries structure and confidence. Warm-neutral and white surfaces establish section rhythm without turning every section into a coloured panel.
 
 ## Typography
-
-The existing Plus Jakarta Sans and IBM Plex Sans Arabic are retained because they are self-hosted and cover the site's two languages.
+IBM Plex Sans is used for English and IBM Plex Sans Arabic for Arabic. Both are locally hosted.
 
 - Navigation and labels: compact, highly legible and not over-letter-spaced.
 - H1: two to three deliberate lines at desktop; strong but not oversized.

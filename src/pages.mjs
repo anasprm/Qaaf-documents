@@ -1,5 +1,7 @@
 // Page bodies. Each function returns the inner HTML of <main>.
 import { servicePricing, site, wa } from './content.mjs';
+import { googleReviewProfile, googleReviews } from './google-reviews.mjs';
+import { renderGoogleReviewCard } from './google-review-card.mjs';
 import {
   href,
   icon,
@@ -94,7 +96,7 @@ ${breadcrumbs(lang, t, 'index')}
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.location}</span></li>
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.licensed}</span></li>
         <li>${icon('check', 'ico ico-sm')}<span>${t.trust.bilingual}</span></li>
-        <li><span class="trust-stars" aria-hidden="true">★★★★★</span><span><strong data-count-up="16">16</strong> ${t.trust.googleReviews}</span></li>
+        <li><span class="trust-stars" aria-hidden="true">★★★★★</span><span><strong data-count-up="${googleReviewProfile.reviewCount}">${googleReviewProfile.reviewCount}</strong> ${t.trust.googleReviews}</span></li>
       </ul>
     </div>
 
@@ -136,7 +138,7 @@ ${customerCountBlock(t, lang)}
 
 <section class="services" id="services">
   <div class="wrap">
-    ${sectionHead(t.nav.services, t.home.servicesTitle, t.home.servicesLede)}
+    ${sectionHead('', t.home.servicesTitle, t.home.servicesLede)}
     <div class="service-toolbar">
       <label class="service-search">
         <span>${icon('search', 'ico ico-sm')}<span>${t.ui.serviceSearch}</span></span>
@@ -193,7 +195,6 @@ ${customerCountBlock(t, lang)}
       </picture>
     </figure>
     <div class="home-about-copy">
-      <p class="eyebrow">${t.nav.about}</p>
       <h2>${t.about.storyTitle}</h2>
       <p>${t.about.story[0]}</p>
       <a class="link-arrow" href="${href('about', lang, lang)}">${t.ui.readMore}${icon(
@@ -274,10 +275,77 @@ ${corporateBand(t)}
   </div>
 </section>
 
+${googleReviewsSection(lang, t)}
+
 ${visitBlock(t, lang)}
 ${faqBlock(t, t.home.faq)}
 ${ctaBand(t, lang)}
 `;
+
+function googleReviewsSection(lang, t) {
+  const locale = lang === 'ar' ? 'ar-AE' : 'en-AE';
+  const rating = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(googleReviewProfile.rating);
+  const count = new Intl.NumberFormat(locale).format(googleReviewProfile.reviewCount);
+  const checkedDate = new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${googleReviewProfile.lastCheckedMonth}-01T12:00:00Z`));
+  const accessibleRating = t.home.reviews.ratingAccessible
+    .replace('{rating}', rating)
+    .replace('{count}', count);
+  const ratingStars = Array.from({ length: 5 }, (_, index) => {
+    const state =
+      googleReviewProfile.rating >= index + 1
+        ? 'is-full'
+        : googleReviewProfile.rating > index
+          ? 'is-half'
+          : 'is-empty';
+    return `<span class="google-rating-star ${state}" aria-hidden="true">★</span>`;
+  }).join('');
+  const cards = googleReviews
+    .map((review) => renderGoogleReviewCard(review, t.home.reviews, lang))
+    .join('');
+
+  return `
+<section class="home-google-reviews" id="google-reviews" aria-labelledby="google-reviews-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">${t.home.reviews.eyebrow}</p>
+      <h2 id="google-reviews-title">${t.home.reviews.title}</h2>
+      <p class="section-lede">${t.home.reviews.lede}</p>
+    </div>
+    <div class="google-reviews-layout">
+      <aside class="google-rating-panel" aria-label="${escAttr(accessibleRating)}">
+        <p class="google-rating-business">${t.home.reviews.businessName}</p>
+        <div class="google-rating-score">
+          <strong>${rating}</strong>
+          <div class="google-rating-detail">
+            <span class="google-rating-stars" aria-hidden="true" dir="ltr">${ratingStars}</span>
+            <span class="google-rating-count">${count} ${t.home.reviews.reviewsLabel}</span>
+          </div>
+        </div>
+        <p class="google-rating-checked">${t.home.reviews.profileChecked}
+          <time datetime="${googleReviewProfile.lastCheckedMonth}">${checkedDate}</time>
+        </p>
+        <a class="btn btn-primary google-rating-link" href="${escAttr(googleReviewProfile.profileUrl)}"
+          target="_blank" rel="noopener noreferrer">${t.home.reviews.readAll}</a>
+      </aside>
+      ${
+        cards
+          ? `<ul class="google-review-wall" aria-label="${t.home.reviews.collectionLabel}">${cards}</ul>`
+          : `<div class="google-review-empty">
+        <h3>${t.home.reviews.emptyTitle}</h3>
+        <p>${t.home.reviews.emptyBody}</p>
+      </div>`
+      }
+    </div>
+  </div>
+</section>`.trim();
+}
 
 /* --------------------------------------------------------------- services */
 

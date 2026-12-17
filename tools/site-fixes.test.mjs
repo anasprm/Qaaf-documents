@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COPY, site } from '../src/content.mjs';
+import {
+  googleReviewProfile,
+  googleReviews,
+  validateGoogleReviewData,
+} from '../src/google-reviews.mjs';
+import { renderGoogleReviewCard } from '../src/google-review-card.mjs';
 import { breadcrumbs, customerCountBlock, footer, header, href, PAGES, visitBlock } from '../src/layout.mjs';
 import {
   about,
@@ -28,6 +34,83 @@ test('homepage displays the verified Google review count with an animation hook'
     const markup = home(lang, copy);
     assert.match(markup, /data-count-up="16">16<\/strong>/);
   }
+});
+
+test('homepage Google review section uses the verified profile and honest empty state', () => {
+  assert.equal(googleReviewProfile.rating, 5);
+  assert.equal(googleReviewProfile.reviewCount, 16);
+  assert.equal(googleReviewProfile.profileUrl, site.maps);
+  assert.equal(googleReviewProfile.lastCheckedMonth, '2026-12');
+  assert.deepEqual(googleReviews, []);
+
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const markup = home(lang, copy);
+    const locale = lang === 'ar' ? 'ar-AE' : 'en-AE';
+    const rating = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(googleReviewProfile.rating);
+    const count = new Intl.NumberFormat(locale).format(googleReviewProfile.reviewCount);
+    const ratingLabel = copy.home.reviews.ratingAccessible
+      .replace('{rating}', rating)
+      .replace('{count}', count);
+
+    assert.match(markup, /id="google-reviews"/);
+    assert.match(markup, new RegExp(copy.home.reviews.title));
+    assert.ok(markup.includes(`aria-label="${ratingLabel}"`));
+    assert.match(markup, new RegExp(`href="${site.maps.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}"`));
+    assert.match(markup, new RegExp(copy.home.reviews.emptyTitle));
+    assert.doesNotMatch(markup, /google-review-card|<blockquote>/);
+    assert.doesNotMatch(markup, /Check Our Google Reviews|Najmat Al Noor/u);
+  }
+});
+
+test('Google review data validation rejects duplicate, malformed and unverified records', () => {
+  const validProfile = { ...googleReviewProfile };
+  const validReview = {
+    id: 'test-review-1',
+    name: 'Test Reviewer',
+    rating: 5,
+    text: 'Test-only review fixture; never included in the production review dataset.',
+    source: 'Google',
+  };
+  assert.equal(validateGoogleReviewData(validProfile, [validReview]), true);
+  assert.throws(
+    () => validateGoogleReviewData(validProfile, [{ ...validReview }, { ...validReview }]),
+    /Duplicate Google review id/u,
+  );
+  assert.throws(
+    () => validateGoogleReviewData(validProfile, [{ ...validReview, rating: 6 }]),
+    /rating from 1 to 5/u,
+  );
+  assert.throws(
+    () => validateGoogleReviewData(validProfile, [{ ...validReview, source: 'Facebook' }]),
+    /identify Google as its source/u,
+  );
+  assert.throws(
+    () =>
+      validateGoogleReviewData(validProfile, [
+        { ...validReview, originalUrl: 'https://example.com/not-a-google-review' },
+      ]),
+    /invalid originalUrl/u,
+  );
+});
+
+test('Google review card escapes text, uses initials, and omits unavailable metadata links', () => {
+  const fixture = {
+    id: 'test-review-2',
+    name: 'A & B <Reviewer>',
+    rating: 4,
+    text: 'Test-only & safe <review> text.',
+    source: 'Google',
+  };
+  const markup = renderGoogleReviewCard(fixture, COPY.en.home.reviews, 'en');
+
+  assert.match(markup, /A &amp; B &lt;Reviewer&gt;/u);
+  assert.match(markup, /Test-only &amp; safe &lt;review&gt; text\./u);
+  assert.match(markup, />AB<\/span>/u);
+  assert.match(markup, /aria-label="4 out of 5 stars"/u);
+  assert.doesNotMatch(markup, /<time\b|google-review-link|<img\b/u);
 });
 
 test('customer count and second statistic use the requested targets', () => {

@@ -355,7 +355,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 ${lang === 'ar'
   ? `<link rel="preload" href="${prefix}assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${prefix}assets/fonts/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin>`
-  : `<link rel="preload" href="${prefix}assets/fonts/jakarta-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>`}
+  : `<link rel="preload" href="${prefix}assets/fonts/plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${prefix}assets/fonts-${lang}.css${version}">
 <script>${PAGE_BOOTSTRAP}</script>
 <link rel="stylesheet" href="${prefix}assets/styles.css${version}">
@@ -379,10 +379,8 @@ ${assistantWidget(lang, t)}
 
 export const sectionHead = (eyebrow, title, lede = '') => `
 <div class="section-head">
-  ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
-  <h2>${title}</h2>
-  ${lede ? `<p class="section-lede">${lede}</p>` : ''}
-</div>`;
+${eyebrow ? `  <p class="eyebrow">${eyebrow}</p>\n` : ''}  <h2>${title}</h2>
+${lede ? `  <p class="section-lede">${lede}</p>\n` : ''}</div>`;
 
 export const customerCountBlock = (t, lang) => {
   const firstTarget = t.trust.customerCount;
@@ -573,7 +571,6 @@ export const corporateBand = (t) => `
 <section class="corporate-band">
   <div class="wrap corporate-card">
     <div class="corporate-copy">
-      <p class="eyebrow">${t.corporate.eyebrow}</p>
       <h2>${t.corporate.title}</h2>
       <p>${t.corporate.body}</p>
       <a class="btn btn-invert" href="${wa(t.corporate.message)}" target="_blank" rel="noopener noreferrer">

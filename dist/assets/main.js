@@ -992,6 +992,23 @@
     countElements.forEach((element) => countObserver.observe(element));
   }
 
+  document.querySelectorAll('[data-review-avatar]').forEach((image) => {
+    const fallback = image.nextElementSibling;
+    const showFallback = () => {
+      image.hidden = true;
+      fallback?.removeAttribute('hidden');
+    };
+    image.addEventListener('error', showFallback, { once: true });
+    image.addEventListener(
+      'load',
+      () => {
+        if (fallback) fallback.hidden = true;
+      },
+      { once: true },
+    );
+    if (image.complete && image.naturalWidth === 0) showFallback();
+  });
+
   /* -------------------------------------------------------------- smooth scroll reveal */
   if (
     'IntersectionObserver' in window &&
@@ -1003,6 +1020,9 @@
       '.step',
       '.why-list li',
       '.review-card',
+      '.google-rating-panel',
+      '.google-review-card',
+      '.google-review-empty',
       '.ticket',
       '.stat',
       '.authority',

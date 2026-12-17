@@ -263,7 +263,7 @@ const en = {
     eyebrow: 'Licensed by Dubai DET · Licence 1529320',
     h1: 'Dubai paperwork,<br>handled with clarity.',
     lede:
-      'Qaaf Documents Clearing Services is a licensed typing and PRO centre in Hor Al Anz, Deira. Visas, Emirates ID, labour contracts, trade licences and attestation — typed in Arabic and English, checked against the authority’s format, and submitted for you.',
+      'Qaaf Documents Clearing Services is a licensed typing and PRO centre in Hor Al Anz, Deira. We prepare visas, Emirates ID applications, labour contracts, trade licences and attestation in Arabic and English, check them against the authority’s format, and submit them for you.',
     ctaPrimary: 'Request a Quote',
     ctaSecondary: 'Explore Services',
     ctaCall: 'Call 04 553 3042',
@@ -295,7 +295,7 @@ const en = {
 
     servicesTitle: 'What we handle',
     servicesLede:
-      'One counter for the paperwork that sits between you and a government approval. If you are not sure which form you need, send us the document and we will tell you.',
+      'One counter for the paperwork that sits between you and a government approval. If you are unsure which form you need, send us the document and we will advise you.',
     servicesCta: 'See all services and document checklists',
 
     stepsTitle: 'How it works',
@@ -304,7 +304,7 @@ const en = {
       {
         title: 'Send it, or bring it in',
         body:
-          'WhatsApp a clear photo or scan of your document, or walk into the office in Hor Al Anz. You get the typing fee before any work starts — government fees are quoted separately at cost.',
+          'WhatsApp a clear photo or scan of your document, or walk into the office in Hor Al Anz. You get the typing fee before work starts. Government fees are quoted separately at cost.',
       },
       {
         title: 'We type and check',
@@ -314,7 +314,7 @@ const en = {
       {
         title: 'Submitted, with the receipt',
         body:
-          'We submit through the right channel — GDRFA/Amer, ICP, MOHRE/Tawjeeh, DET or the municipality — and hand you the receipt and reference number.',
+          'We submit through the right channel: GDRFA/Amer, ICP, MOHRE/Tawjeeh, DET or the municipality. We then give you the receipt and reference number.',
       },
     ],
 
@@ -325,7 +325,7 @@ const en = {
       {
         title: 'Licensed and local',
         body:
-          'Registered with Dubai DET under trade licence 1529320, with an office you can walk into — not a WhatsApp number that disappears.',
+          'Registered with Dubai DET under trade licence 1529320, Qaaf has an office you can walk into.',
       },
       {
         title: 'Arabic and English, first time',
@@ -344,18 +344,35 @@ const en = {
       },
     ],
 
+    reviews: {
+      eyebrow: 'Google reviews',
+      title: 'Trusted by the people we help',
+      lede: 'See the rating customers have shared on Qaaf’s Google profile.',
+      businessName: 'Qaaf Documents Clearing Services',
+      ratingAccessible: 'Rated {rating} out of 5 based on {count} Google reviews',
+      reviewsLabel: 'Google reviews',
+      profileChecked: 'Profile last checked',
+      readAll: 'Read all reviews on Google',
+      collectionLabel: 'Google customer reviews',
+      emptyTitle: 'Read the original customer feedback',
+      emptyBody:
+        'Individual review text is not published on this website. Visit Qaaf’s Google profile for customers’ original posts and the latest profile information.',
+      ratingLabel: '{rating} out of 5 stars',
+      viewOnGoogle: 'View on Google',
+    },
+
     visitTitle: 'Find us in Hor Al Anz',
     visitBody:
-      'Shop M10 on the mezzanine floor of Al Habtoor Building, on Abu Hail Street — about three minutes on foot from Abu Hail Metro Station. Walk-ins are welcome; sending documents ahead on WhatsApp saves a trip.',
+      'Shop M10 is on the mezzanine floor of Al Habtoor Building, on Abu Hail Street. It is about three minutes on foot from Abu Hail Metro Station. Walk-ins are welcome. Sending documents ahead on WhatsApp can save a trip.',
     faqTitle: 'Common questions',
     faq: [
       {
         q: 'What does a typing centre actually do?',
-        a: 'It prepares and submits official forms — visa, Emirates ID, labour, licensing and attestation — in the exact format each authority requires. You bring the documents; the centre does the data entry, the Arabic/English wording, the compliance check and the submission.',
+        a: 'It prepares and submits official forms for visas, Emirates ID, labour, licensing and attestation in the exact format each authority requires. You bring the documents. The centre handles data entry, Arabic and English wording, the compliance check and submission.',
       },
       {
         q: 'Do I have to visit in person?',
-        a: 'For typing and most submissions, no. Send clear photos or scans on WhatsApp and we confirm the form, the fee and the documents. Originals are only needed where the authority requires them — notarisation, biometrics, or MOFA.',
+        a: 'For typing and most submissions, no. Send clear photos or scans on WhatsApp and we confirm the form, the fee and the documents. Originals are only needed where the authority requires them, such as notarisation, biometrics or MOFA.',
       },
       {
         q: 'How much does it cost?',
@@ -376,7 +393,7 @@ const en = {
     ],
     ctaTitle: 'Tell us what you need typed',
     ctaBody:
-      'Send the document type on WhatsApp and you will get the exact form, the turnaround and a quote — usually within the hour during opening times.',
+      'Send the document type on WhatsApp and you will get the exact form, the turnaround and a quote, usually within the hour during opening times.',
     ctaNote: 'No payment to get a quote. Government fees are always quoted separately.',
   },
 
@@ -387,7 +404,7 @@ const en = {
     eyebrow: 'Services',
     h1: 'Everything the form needs,<br>in one place.',
     lede:
-      'Qaaf handles individual forms and full chains. Below is what each service covers and what to bring, so you only make one trip. If your case is not listed, ask — most Deira paperwork passes through this office at some point.',
+      'Qaaf handles individual forms and full chains. Below is what each service covers and what to bring, so you only make one trip. If your case is not listed, ask. Most Deira paperwork passes through this office at some point.',
     items: [
       {
         id: 'visa',
@@ -399,7 +416,7 @@ const en = {
         list: [
           'New residence visa and entry permit applications',
           'Visa renewal, cancellation and status change',
-          'Family sponsorship — spouse, children, parents',
+          'Family sponsorship: spouse, children and parents',
           'Visa for widows and divorced women (1-year extension guidance)',
           'Entry permit and status adjustment support',
         ],
@@ -444,9 +461,9 @@ const en = {
         title: 'Trade licence & business setup',
         tag: 'DET',
         body:
-          'New trade licences, renewals, amendments, initial approvals and Ejari — from a starter licence to an operating company with a bank account.',
+          'New trade licences, renewals, amendments, initial approvals and Ejari. Services range from a starter licence to an operating company with a bank account.',
         list: [
-          'New trade licence — mainland and free zone guidance',
+          'New trade licence: mainland and free zone guidance',
           'Licence renewal and amendment',
           'Initial approval, trade name and activity selection',
           'Ejari and tenancy contract registration',
@@ -461,7 +478,7 @@ const en = {
         title: 'Attestation & MOFA',
         tag: 'MOFA · Embassy',
         body:
-          'Educational, commercial and personal documents through embassy and MOFA attestation — the full legalisation chain for use inside or outside the UAE.',
+          'Educational, commercial and personal documents through embassy and MOFA attestation. We cover the full legalisation chain for use inside or outside the UAE.',
         list: [
           'Degree, diploma, marksheet and school certificates',
           'Marriage, birth and police clearance certificates',
@@ -478,7 +495,7 @@ const en = {
         title: 'Document clearing & PRO support',
         tag: 'PRO',
         body:
-          'The transactions that do not fit a single counter: powers of attorney, notarisation, medical typing, lost passports, and company documents handled end to end.',
+          'For other transactions: powers of attorney, notarisation, medical typing, lost-passport guidance and company documents. We handle the route from start to finish.',
         list: [
           'Power of attorney and MOA preparation',
           'Notarisation and legal translation coordination',
@@ -486,7 +503,7 @@ const en = {
           'Lost passport reporting guidance',
           'Company document clearing and renewals',
         ],
-        bring: 'Depends on the transaction — send us the document on WhatsApp and we will confirm the checklist.',
+        bring: 'Send us the document on WhatsApp. We will confirm the checklist for the transaction.',
       },
     ],
     checklistTitle: 'One checklist, one trip',
@@ -590,7 +607,7 @@ const en = {
     faq: [
       {
         q: 'I do not know which form I need. Can you tell me?',
-        a: 'Yes — that is most of the job. Send a photo of the document or describe the situation, and we will name the form, the authority and the fee before anything starts.',
+        a: 'Yes. Send a photo of the document or describe the situation, and we will name the form, the authority and the fee before anything starts.',
       },
       {
         q: 'Do you only type, or do you also submit?',
@@ -614,7 +631,7 @@ const en = {
     eyebrow: 'Visa & Emirates ID',
     h1: 'Visas and Emirates ID,<br>typed without the runaround.',
     lede:
-      'Residency paperwork punishes small mistakes — a name that does not match the passport, an expired entry permit, a missing sponsor page. Qaaf prepares visa and Emirates ID applications against the authority’s own format and submits them through the right channel.',
+      'Residency paperwork punishes small mistakes, such as a name that does not match the passport, an expired entry permit or a missing sponsor page. Qaaf prepares visa and Emirates ID applications against the authority’s own format and submits them through the right channel.',
     blocks: [
       {
         title: 'Visa typing (GDRFA / Amer)',
@@ -635,14 +652,14 @@ const en = {
         list: [
           'New Emirates ID applications',
           'Renewal and replacement',
-          'Lost, damaged or stolen card replacement — police report first',
+          'Lost, damaged or stolen card replacement: police report first',
           'Data correction and status updates',
         ],
       },
     ],
     bringTitle: 'What to bring',
     bring: [
-      'Passport copy — the photo page and the visa page',
+      'Passport copy: the photo page and visa page',
       'Current visa, entry permit or cancellation paper',
       'Sponsor’s passport, visa and Emirates ID copies',
       'Existing Emirates ID, if you are renewing',
@@ -658,11 +675,11 @@ const en = {
       },
       {
         q: 'My name is spelled differently on my passport and my Emirates ID. Can this be fixed?',
-        a: 'Yes — this is a data correction rather than a new application. Bring the passport and the existing card; the spelling is corrected to match the passport exactly.',
+        a: 'Yes. This is a data correction rather than a new application. Bring the passport and existing card. We correct the spelling to match the passport exactly.',
       },
       {
         q: 'Do I have to come to Deira in person?',
-        a: 'For typing and submission, usually not — WhatsApp is enough for most cases. Originals are needed where the authority requires them, such as notarisation or biometrics.',
+        a: 'For typing and submission, usually not. WhatsApp is enough for most cases. Originals are needed where the authority requires them, such as notarisation or biometrics.',
       },
     ],
   },
@@ -670,7 +687,7 @@ const en = {
   business: {
     title: 'Trade Licence & Business Setup in Dubai | Qaaf Documents Clearing',
     description:
-      'New trade licence, renewal, amendment and Ejari support in Dubai. Starter licences, activity selection, bank account opening guidance — licensed DET typing centre in Deira.',
+      'Trade licence, renewal, amendment and Ejari support in Dubai. Starter licences, activity selection and bank account guidance from a licensed DET typing centre in Deira.',
     eyebrow: 'Business setup',
     h1: 'From a trade name<br>to an operating company.',
     lede:
@@ -679,10 +696,10 @@ const en = {
       {
         title: 'Starting out',
         body:
-          'A starter licence with a sensible activity mix is usually the cheapest way to become legal and start invoicing. We will tell you what a licence does and does not give you — including the difference between a licence and a residence visa.',
+          'A starter licence with a sensible activity mix is usually the cheapest way to become legal and start invoicing. We explain what a licence does and does not include, including the difference between a licence and a residence visa.',
         list: [
           'Trade name search and reservation',
-          'Activity selection — up to 10 activities on starter packages',
+          'Activity selection: up to 10 activities on starter packages',
           'Mainland or free zone guidance for your business type',
           'Initial approval and licence issuance',
           'Ejari and tenancy contract registration',
@@ -718,7 +735,7 @@ const en = {
   attestation: {
     title: 'MOFA & Embassy Attestation in Dubai | Qaaf Documents Clearing',
     description:
-      'Degree, marriage, birth and commercial document attestation in Dubai — embassy, MOFA and certified copy support, with realistic timelines for the full chain.',
+      'Degree, marriage, birth and commercial document attestation in Dubai. We provide embassy, MOFA and certified copy support with realistic timelines for the full chain.',
     eyebrow: 'Attestation',
     h1: 'Documents that travel<br>between countries.',
     lede:
@@ -775,7 +792,7 @@ const en = {
       {
         title: 'Three minutes from Abu Hail Metro',
         body:
-          'Shop M10, mezzanine floor, Al Habtoor Building, 257–261 Abu Hail Street. Green Line to Abu Hail, then a short walk — no taxi needed from the station.',
+          'Shop M10 is on the mezzanine floor of Al Habtoor Building, 257–261 Abu Hail Street. Take the Green Line to Abu Hail, then walk. No taxi is needed from the station.',
       },
       {
         title: 'Walk in without an appointment',
@@ -785,7 +802,7 @@ const en = {
       {
         title: 'Serving Deira and the border',
         body:
-          'Hor Al Anz, Abu Hail, Al Qusais, Al Nahda, Al Twar, Al Rigga and Muhaisnah — plus clients coming across from Sharjah who want the paperwork checked before submission.',
+          'Hor Al Anz, Abu Hail, Al Qusais, Al Nahda, Al Twar, Al Rigga and Muhaisnah. We also help clients from Sharjah who want paperwork checked before submission.',
       },
     ],
     areasTitle: 'Areas we regularly serve',
@@ -812,7 +829,7 @@ const en = {
     faq: [
       {
         q: 'Where exactly is the office?',
-        a: 'Al Habtoor Building, 257–261 Abu Hail Street, Hor Al Anz East, Deira — shop M10 on the mezzanine floor. It is about a three-minute walk from Abu Hail Metro Station on the Green Line.',
+        a: 'Qaaf is in Shop M10 on the mezzanine floor of Al Habtoor Building, 257–261 Abu Hail Street, Hor Al Anz East, Deira. It is about a three-minute walk from Abu Hail Metro Station on the Green Line.',
       },
       {
         q: 'Do you have parking?',
@@ -835,7 +852,7 @@ const en = {
       'Qaaf Documents Clearing Services opened in 2025 with one idea: the paperwork should be explained before it is charged for. We are licensed by Dubai’s Department of Economy and Tourism, we sit in Hor Al Anz, and we work in Arabic and English.',
     storyTitle: 'What we do differently',
     story: [
-      'Most people arrive at a typing centre after something has already gone wrong — a rejected application, a fine, a deadline that moved. The useful thing at that moment is not a brochure, it is someone who can say which form applies, what it costs, and how long it takes.',
+      'Most people arrive at a typing centre after something has gone wrong: a rejected application, a fine or a deadline that moved. The useful thing is someone who can explain which form applies, what it costs and how long it takes.',
       'So the office runs on three habits: quote before starting, check before submitting, and hand back the receipt. If a transaction needs an authority we cannot submit to directly, we say that at the start rather than after payment.',
       'We are deliberately small. That means the person who types your form is the person you speak to, and the office is somewhere you can come back to if a portal behaves badly a week later.',
     ],
@@ -843,7 +860,7 @@ const en = {
       {
         title: 'Licensed, not informal',
         body:
-          'Trade licence 1529320, issued by Dubai DET, with the activity to clear documents. Ask for it — any centre should be able to show one.',
+          'Trade licence 1529320 is issued by Dubai DET for document-clearing activity. Ask to see the licence. A licensed centre should be able to show it.',
       },
       {
         title: 'Quoted before charged',
@@ -941,7 +958,7 @@ const en = {
 
   footer: {
     blurb:
-      'Licensed documents clearing and typing centre in Hor Al Anz, Deira — visas, Emirates ID, labour, trade licences and attestation, in Arabic and English.',
+      'Licensed documents clearing and typing centre in Hor Al Anz, Deira. Services include visas, Emirates ID, labour, trade licences and attestation in Arabic and English.',
     servicesTitle: 'Services',
     companyTitle: 'Company',
     contactTitle: 'Contact',
@@ -1259,6 +1276,23 @@ const ar = {
           'رسوم الطباعة تُحدد قبل البدء، والرسوم الحكومية تُمرَّر بسعر التكلفة مع الإيصال، فلا تظهر مبالغ لاحقاً.',
       },
     ],
+
+    reviews: {
+      eyebrow: 'تقييمات Google',
+      title: 'ثقة من نخدمهم',
+      lede: 'اطّلع على تقييم العملاء المنشور في ملف قاف على Google.',
+      businessName: 'قاف لتخليص المعاملات',
+      ratingAccessible: 'التقييم {rating} من ٥، بناءً على {count} تقييماً على Google',
+      reviewsLabel: 'تقييماً على Google',
+      profileChecked: 'آخر مراجعة للملف',
+      readAll: 'اقرأ جميع التقييمات على Google',
+      collectionLabel: 'تقييمات العملاء على Google',
+      emptyTitle: 'اقرأ آراء العملاء الأصلية',
+      emptyBody:
+        'لا ننشر نصوص التقييمات الفردية على هذا الموقع. زر ملف قاف على Google لقراءة آراء العملاء الأصلية والاطلاع على أحدث معلومات الملف.',
+      ratingLabel: '{rating} من ٥ نجوم',
+      viewOnGoogle: 'عرض على Google',
+    },
 
     visitTitle: 'تجدنا في هور العنز',
     visitBody:
