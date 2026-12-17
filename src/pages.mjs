@@ -43,8 +43,12 @@ const photoHeaderImage = (page, priority = false) => {
   if (!photo) throw new Error(`Missing photographic header configuration for "${page}"`);
 
   const source = `/assets/photography/${photo.image}`;
+  const direction =
+    page === 'home' || page === 'visa-emirates-id' || page === 'attestation'
+      ? 'right'
+      : 'left';
   return `
-<picture class="photo-header-media photo-header-media--${page}" aria-hidden="true">
+<picture class="photo-header-media photo-header-media--${page} image-reveal image-reveal--${direction}" aria-hidden="true">
   <source media="(max-width: 760px)"
     srcset="${source}-800.webp ${photo.mobileWidth}w, ${source}.webp 1600w"
     sizes="100vw" type="image/webp">
@@ -183,8 +187,8 @@ ${customerCountBlock(t, lang)}
 
 <section class="home-about">
   <div class="wrap home-about-grid">
-    <figure class="home-about-photo">
-      <picture>
+    <figure class="home-about-photo image-reveal image-reveal--left">
+      <picture class="image-reveal image-reveal--up">
         <source srcset="/assets/photography/qaaf-client-consultation-800.webp 800w, /assets/photography/qaaf-client-consultation.webp 1600w"
           sizes="(max-width: 960px) calc(100vw - 40px), 48vw" type="image/webp">
         <img src="/assets/photography/qaaf-client-consultation.jpg"
@@ -547,7 +551,7 @@ ${photoPageHead(id, `
     <aside class="detail-aside">
       ${
         id === 'visa-emirates-id'
-          ? `<figure class="detail-photo">
+          ? `          <figure class="detail-photo image-reveal image-reveal--right">
         <picture>
           <source srcset="/assets/photography/qaaf-business-meeting-800.webp 800w, /assets/photography/qaaf-business-meeting.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), 520px" type="image/webp">
           <img src="/assets/photography/qaaf-business-meeting.jpg"
@@ -652,7 +656,7 @@ ${photoPageHead('about', `
 
 <section class="story">
   <div class="wrap story-grid">
-    <figure class="story-photo">
+    <figure class="story-photo image-reveal image-reveal--left">
       <picture>
         <source srcset="/assets/photography/qaaf-client-consultation-800.webp 800w, /assets/photography/qaaf-client-consultation.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) 46vw, 520px" type="image/webp">
         <img src="/assets/photography/qaaf-client-consultation.jpg"
@@ -742,7 +746,7 @@ ${breadcrumbs(lang, t, 'contact')}
     </div>
 
     <aside class="contact-visual" aria-label="${lang === 'ar' ? 'التواصل مع فريق قاف' : 'Speak with the Qaaf team'}">
-      <figure class="contact-photo">
+      <figure class="contact-photo image-reveal image-reveal--right">
         <picture>
             <source srcset="/assets/photography/qaaf-client-consultation-800.webp 800w, /assets/photography/qaaf-client-consultation.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) 46vw, 520px" type="image/webp">
           <img src="/assets/photography/qaaf-client-consultation.jpg"
@@ -793,7 +797,7 @@ ${photoPageHead('appointment', `
 <section class="contact">
   <div class="wrap contact-grid">
     <div class="appointment-left">
-      <figure class="appointment-photo">
+      <figure class="appointment-photo image-reveal image-reveal--left">
         <picture>
           <source srcset="/assets/photography/qaaf-document-review-800.webp 800w, /assets/photography/qaaf-document-review.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1080px) 46vw, 520px" type="image/webp">
           <img src="/assets/photography/qaaf-document-review.jpg"

@@ -196,7 +196,7 @@ test('homepage restores verified office information beside the photographic hero
 
     assert.match(markup, /class="hero-actions"/);
     assert.match(markup, /class="hero photo-header photo-header--home"/);
-    assert.match(markup, /class="photo-header-media photo-header-media--home"/);
+    assert.match(markup, /class="photo-header-media photo-header-media--home[^"]*"/);
     assert.match(markup, /class="photo-header-overlay"/);
     assert.match(markup, /qaaf-business-meeting-800\.webp/);
     assert.match(markup, /class="hero-office-card"/);
@@ -242,10 +242,10 @@ test('photography placements are local, responsive and not mislabelled', () => {
     assert.match(homeMarkup, /class="home-about"/);
     assert.match(homeMarkup, /class="photo-band"/);
     assert.match(aboutMarkup, /class="page-head photo-header photo-header--about"/);
-    assert.match(aboutMarkup, /class="story-photo"/);
+    assert.match(aboutMarkup, /class="story-photo[^"]*"/);
     assert.match(aboutMarkup, /\/assets\/photography\/qaaf-client-consultation\.webp/);
     assert.match(appointmentMarkup, /class="page-head photo-header photo-header--appointment appointment-hero"/);
-    assert.match(appointmentMarkup, /class="photo-header-media photo-header-media--appointment"/);
+    assert.match(appointmentMarkup, /class="photo-header-media photo-header-media--appointment[^"]*"/);
     assert.match(appointmentMarkup, /qaaf-document-review\.webp/);
     assert.match(visaMarkup, /qaaf-business-meeting\.webp/);
   }
@@ -323,4 +323,30 @@ test('floating chat and WhatsApp controls use circular 54px geometry', () => {
 
   assert.match(css, /\.float-wa\s*\{[\s\S]*?background: var\(--red\)/u);
   assert.match(css, /\.assistant-launcher[\s\S]*?background: var\(--ink\)/u);
+});
+
+test('prominent photographs use the reusable clipped image-reveal system', () => {
+  const css = readFileSync(new URL('../src/assets/styles.css', import.meta.url), 'utf8');
+  const mainJs = readFileSync(new URL('../src/assets/main.js', import.meta.url), 'utf8');
+
+  assert.match(css, /\.image-reveal--left/u);
+  assert.match(css, /\.image-reveal--right/u);
+  assert.match(css, /\.image-reveal--up/u);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/u);
+  assert.match(mainJs, /new IntersectionObserver/u);
+  assert.match(mainJs, /observer\.unobserve/u);
+
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const homeMarkup = home(lang, copy);
+    const aboutMarkup = about(lang, copy);
+    const appointmentMarkup = appointment(lang, copy);
+    const visaMarkup = visa(lang, copy);
+
+    assert.match(homeMarkup, /photo-header-media--home[^>]*image-reveal[^>]*image-reveal--right/u);
+    assert.match(homeMarkup, /home-about-photo image-reveal image-reveal--left/u);
+    assert.match(homeMarkup, /<picture class="image-reveal image-reveal--up"/u);
+    assert.match(aboutMarkup, /story-photo image-reveal image-reveal--left/u);
+    assert.match(appointmentMarkup, /appointment-photo image-reveal image-reveal--left/u);
+    assert.match(visaMarkup, /detail-photo image-reveal image-reveal--right/u);
+  }
 });

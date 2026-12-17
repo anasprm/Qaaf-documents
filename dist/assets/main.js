@@ -992,6 +992,41 @@
     countElements.forEach((element) => countObserver.observe(element));
   }
 
+  /* ------------------------------------------------------ clipped image entrances */
+  const imageReveals = document.querySelectorAll('.image-reveal');
+  if (imageReveals.length) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      imageReveals.forEach((element) => element.classList.add('is-revealed'));
+    } else {
+      const homeHeroReveal = document.querySelector('.photo-header--home .image-reveal');
+      if (homeHeroReveal) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => homeHeroReveal.classList.add('is-revealed'));
+        });
+      }
+
+      const imageObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          rootMargin: '0px 0px -8% 0px',
+          threshold: 0.12,
+        }
+      );
+
+      imageReveals.forEach((element) => {
+        if (element === homeHeroReveal) return;
+        imageObserver.observe(element);
+      });
+    }
+  }
+
   document.querySelectorAll('[data-review-avatar]').forEach((image) => {
     const fallback = image.nextElementSibling;
     const showFallback = () => {
