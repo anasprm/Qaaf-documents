@@ -21,6 +21,46 @@ const servicePriceLabel = (id, t) => {
   return t.ui.pricingLabel;
 };
 
+const PHOTO_HEADERS = {
+  home: { image: 'qaaf-business-meeting', width: 1600, height: 1067, mobileWidth: 800 },
+  services: { image: 'qaaf-client-consultation', width: 1600, height: 1068, mobileWidth: 800 },
+  'visa-emirates-id': {
+    image: 'qaaf-client-consultation',
+    width: 1600,
+    height: 1068,
+    mobileWidth: 800,
+  },
+  'business-setup': { image: 'qaaf-professional-team', width: 1600, height: 1067, mobileWidth: 800 },
+  attestation: { image: 'qaaf-business-meeting', width: 1600, height: 1067, mobileWidth: 800 },
+  about: { image: 'qaaf-business-meeting', width: 1600, height: 1067, mobileWidth: 800 },
+  appointment: { image: 'qaaf-professional-team', width: 1600, height: 1067, mobileWidth: 800 },
+};
+
+const photoHeaderImage = (page, priority = false) => {
+  const photo = PHOTO_HEADERS[page];
+  if (!photo) throw new Error(`Missing photographic header configuration for "${page}"`);
+
+  const source = `/assets/photography/${photo.image}`;
+  return `
+<picture class="photo-header-media photo-header-media--${page}" aria-hidden="true">
+  <source media="(max-width: 760px)"
+    srcset="${source}-800.webp ${photo.mobileWidth}w, ${source}.webp 1600w"
+    sizes="100vw" type="image/webp">
+  <source srcset="${source}.webp 1600w" sizes="100vw" type="image/webp">
+  <img src="${source}.jpg" width="${photo.width}" height="${photo.height}"
+    alt="" decoding="async" fetchpriority="${priority ? 'high' : 'auto'}">
+</picture>`.trim();
+};
+
+const photoPageHead = (page, content, extraClass = '') => `
+<section class="page-head photo-header photo-header--${page}${extraClass ? ` ${extraClass}` : ''}">
+  ${photoHeaderImage(page)}
+  <span class="photo-header-overlay" aria-hidden="true"></span>
+  <div class="wrap narrow photo-header-content">
+    ${content.trim()}
+  </div>
+</section>`.trim();
+
 const heroActions = (t, lang) => `
 <div class="hero-actions">
   <div class="btn-row">
@@ -40,9 +80,10 @@ const heroActions = (t, lang) => `
 
 export const home = (lang, t) => `
 ${breadcrumbs(lang, t, 'index')}
-<section class="hero">
-  <div class="hero-pattern" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
+<section class="hero photo-header photo-header--home">
+  ${photoHeaderImage('home', true)}
+  <span class="photo-header-overlay" aria-hidden="true"></span>
+  <div class="wrap hero-grid photo-header-content">
     <div class="hero-copy">
       <p class="eyebrow">${t.home.eyebrow}</p>
       <h1>${t.home.h1}</h1>
@@ -57,29 +98,37 @@ ${breadcrumbs(lang, t, 'index')}
       </ul>
     </div>
 
-    <figure class="hero-visual hero-photo" aria-label="${lang === 'ar'
-      ? 'مستشارون يراجعون مستندات في مكتب'
-      : 'Professionals reviewing documents in an office'}">
-      <picture>
-        <source srcset="/assets/photography/qaaf-business-meeting-800.webp 800w, /assets/photography/qaaf-business-meeting.webp 1600w"
-          sizes="(max-width: 960px) calc(100vw - 40px), 58vw" type="image/webp">
-        <img src="/assets/photography/qaaf-business-meeting.jpg"
-          width="1600" height="1067" fetchpriority="high" decoding="async"
-          alt="${lang === 'ar'
-            ? 'مهنيان يناقشان المستندات خلال اجتماع مكتبي'
-            : 'Professionals discussing documents during an office meeting'}">
-      </picture>
-      <figcaption class="hero-photo-caption">
-        <div>
-          <p class="hero-office-label">${icon('pin', 'ico ico-sm')}${t.home.officeCardLabel}</p>
-          <strong>${t.home.officeLocationShort}</strong>
-        </div>
-        <a class="btn btn-primary" href="${site.maps}" target="_blank" rel="noopener">${icon(
+    <aside class="hero-office-card" aria-labelledby="homepage-office-title">
+      <div class="hero-office-top">
+        <p class="hero-office-label">${icon('pin', 'ico ico-sm')}${t.home.officeCardLabel}</p>
+        <span class="open-pill is-checking" data-open-status
+          data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
+          data-closes="${t.ui.closesAt}">${t.ui.hours}</span>
+      </div>
+      <h2 id="homepage-office-title">${t.home.officeCardTitle}</h2>
+      <div class="hero-office-address">
+        <span>${t.ui.address}</span>
+        <p>${t.about.facts[6][1]}</p>
+      </div>
+      <div class="hero-office-license">
+        <span>${t.ui.licence} · DET</span>
+        <strong>${site.licence}</strong>
+      </div>
+      <dl class="hero-office-hours">
+        ${t.contact.hours.map(([days, hours]) => `<div><dt>${days}</dt><dd>${hours}</dd></div>`).join('')}
+      </dl>
+      <p class="hero-office-transit">${icon('train', 'ico ico-sm')}<strong>${t.trust.metroValue}</strong><span>${t.trust.metroShort}</span></p>
+      <div class="hero-office-actions">
+        <a class="btn btn-primary" href="${site.maps}" target="_blank" rel="noopener noreferrer">${icon(
           'pin',
           'ico ico-sm',
         )}${t.ui.directions}</a>
-      </figcaption>
-    </figure>
+        <a class="btn btn-ghost" href="${href('typing-centre-deira', lang, lang)}">${t.home.officeCardAction}${icon(
+          'arrow',
+          'ico ico-sm',
+        )}</a>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -234,8 +283,7 @@ ${ctaBand(t, lang)}
 
 export const services = (lang, t) => `
 ${breadcrumbs(lang, t, 'services')}
-<section class="page-head">
-  <div class="wrap narrow">
+${photoPageHead('services', `
     <p class="eyebrow">${t.services.eyebrow}</p>
     <h1>${t.services.h1}</h1>
     <p class="lede">${t.services.lede}</p>
@@ -245,8 +293,7 @@ ${breadcrumbs(lang, t, 'services')}
       )}" target="_blank" rel="noopener">${icon('whatsapp', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
       <a class="btn btn-ghost" href="#checklist">${t.services.checklistTitle}</a>
     </div>
-  </div>
-</section>
+`)}
 
 <div class="service-rail">
 <nav class="service-index" aria-label="${lang === 'ar' ? 'فهرس الخدمات' : 'Service index'}">
@@ -392,8 +439,7 @@ ${ctaBand(t, lang)}
 
 const detailPage = (lang, t, data, id) => `
 ${breadcrumbs(lang, t, id)}
-<section class="page-head">
-  <div class="wrap narrow">
+${photoPageHead(id, `
     <p class="eyebrow">${data.eyebrow}</p>
     <h1>${data.h1}</h1>
     <p class="lede">${data.lede}</p>
@@ -403,8 +449,7 @@ ${breadcrumbs(lang, t, id)}
       )}" target="_blank" rel="noopener">${icon('whatsapp', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
       <a class="btn btn-ghost" href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a>
     </div>
-  </div>
-</section>
+`)}
 
 <section class="detail">
   <div class="wrap detail-grid">
@@ -531,13 +576,11 @@ ${ctaBand(t, lang)}
 
 export const about = (lang, t) => `
 ${breadcrumbs(lang, t, 'about')}
-<section class="page-head">
-  <div class="wrap narrow">
+${photoPageHead('about', `
     <p class="eyebrow">${t.about.eyebrow}</p>
     <h1>${t.about.h1}</h1>
     <p class="lede">${t.about.lede}</p>
-  </div>
-</section>
+`)}
 
 <section class="story">
   <div class="wrap story-grid">
@@ -673,13 +716,11 @@ ${breadcrumbs(lang, t, 'contact')}
 
 export const appointment = (lang, t) => `
 ${breadcrumbs(lang, t, 'appointment')}
-<section class="page-head appointment-hero">
-  <div class="wrap appointment-hero-inner">
+${photoPageHead('appointment', `
     <p class="eyebrow">${t.appointment.eyebrow}</p>
     <h1>${t.appointment.h1}</h1>
     <p class="lede">${t.appointment.lede}</p>
-  </div>
-</section>
+`, 'appointment-hero')}
 
 <section class="contact">
   <div class="wrap contact-grid">

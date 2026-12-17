@@ -1,8 +1,21 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { COPY } from '../src/content.mjs';
+import { COPY, site } from '../src/content.mjs';
 import { breadcrumbs, customerCountBlock, footer, header, href, PAGES, visitBlock } from '../src/layout.mjs';
-import { about, appointment, contact, home, notFound, services, visa } from '../src/pages.mjs';
+import {
+  about,
+  appointment,
+  attestation,
+  business,
+  contact,
+  deira,
+  home,
+  notFound,
+  privacy,
+  services,
+  terms,
+  visa,
+} from '../src/pages.mjs';
 
 test('Arabic homepage visa card includes singular search terms', () => {
   const markup = home('ar', COPY.ar);
@@ -92,14 +105,21 @@ test('breadcrumbs use locale-aware absolute home routes', () => {
   assert.match(breadcrumbs('en', COPY.en, 'services'), /href="\//);
 });
 
-test('homepage uses an interactive office map and keeps lightweight performance behavior', () => {
+test('homepage restores verified office information beside the photographic hero', () => {
   for (const [lang, copy] of Object.entries(COPY)) {
     const markup = home(lang, copy);
     const location = visitBlock(copy, lang);
 
     assert.match(markup, /class="hero-actions"/);
-    assert.match(markup, /class="hero-visual hero-photo"/);
+    assert.match(markup, /class="hero photo-header photo-header--home"/);
+    assert.match(markup, /class="photo-header-media photo-header-media--home"/);
+    assert.match(markup, /class="photo-header-overlay"/);
     assert.match(markup, /qaaf-business-meeting-800\.webp/);
+    assert.match(markup, /class="hero-office-card"/);
+    assert.match(markup, new RegExp(site.licence));
+    assert.match(markup, /class="hero-office-hours"/);
+    assert.match(markup, /data-open-status/);
+    assert.match(markup, /fetchpriority="high"/);
     assert.doesNotMatch(markup, /class="stat-strip"/);
     assert.match(location, /class="office-showcase"/);
     assert.match(location, /<iframe[^>]+class="office-map"[^>]+loading="lazy"/);
@@ -132,15 +152,49 @@ test('photography placements are local, responsive and not mislabelled', () => {
     const appointmentMarkup = appointment(lang, copy);
     const visaMarkup = visa(lang, copy);
 
-    assert.match(homeMarkup, /class="hero-visual hero-photo"/);
+    assert.match(homeMarkup, /class="hero photo-header photo-header--home"/);
+    assert.match(homeMarkup, /media="\(max-width: 760px\)"/);
     assert.match(homeMarkup, /qaaf-business-meeting-800\.webp/);
     assert.match(homeMarkup, /class="home-about"/);
     assert.match(homeMarkup, /class="photo-band"/);
+    assert.match(aboutMarkup, /class="page-head photo-header photo-header--about"/);
     assert.match(aboutMarkup, /class="story-photo"/);
     assert.match(aboutMarkup, /\/assets\/photography\/qaaf-client-consultation\.webp/);
-    assert.match(appointmentMarkup, /class="page-head appointment-hero"/);
+    assert.match(appointmentMarkup, /class="page-head photo-header photo-header--appointment appointment-hero"/);
+    assert.match(appointmentMarkup, /class="photo-header-media photo-header-media--appointment"/);
     assert.match(appointmentMarkup, /qaaf-document-review\.webp/);
     assert.match(visaMarkup, /qaaf-business-meeting\.webp/);
+  }
+});
+
+test('photographic headers cover suitable pages while factual utility pages stay restrained', () => {
+  for (const [lang, copy] of Object.entries(COPY)) {
+    const photoPages = [
+      [home(lang, copy), 'photo-header--home'],
+      [services(lang, copy), 'photo-header--services'],
+      [visa(lang, copy), 'photo-header--visa-emirates-id'],
+      [business(lang, copy), 'photo-header--business-setup'],
+      [attestation(lang, copy), 'photo-header--attestation'],
+      [about(lang, copy), 'photo-header--about'],
+      [appointment(lang, copy), 'photo-header--appointment'],
+    ];
+
+    for (const [markup, pageClass] of photoPages) {
+      assert.match(markup, new RegExp(`class="(?:hero|page-head) photo-header ${pageClass}`));
+      assert.match(markup, /class="photo-header-media/);
+      assert.match(markup, /class="photo-header-overlay"/);
+      assert.doesNotMatch(markup, /<picture[^>]+style=/);
+    }
+
+    for (const markup of [
+      deira(lang, copy),
+      contact(lang, copy),
+      privacy(lang, copy),
+      terms(lang, copy),
+      notFound(lang, copy),
+    ]) {
+      assert.doesNotMatch(markup, /class="(?:hero|page-head) photo-header/);
+    }
   }
 });
 

@@ -6421,30 +6421,11 @@ summary {
 .appointment-hero {
   position: relative;
   isolation: isolate;
-  min-height: 360px;
   display: grid;
   align-items: center;
   color: #fff;
-  background:
-    linear-gradient(90deg, rgba(19, 37, 54, 0.92) 0%, rgba(19, 37, 54, 0.78) 48%, rgba(19, 37, 54, 0.20) 100%),
-    url("photography/qaaf-professional-team.webp") 50% 45% / cover no-repeat,
-    var(--ink);
+  background: var(--ink);
   border-bottom: 0;
-}
-
-.appointment-hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  background: linear-gradient(180deg, rgba(19, 37, 54, 0.08), rgba(19, 37, 54, 0.38));
-  pointer-events: none;
-}
-
-.appointment-hero-inner {
-  width: min(720px, calc(100% - var(--gutter) * 2));
-  margin-inline: 0;
-  margin-inline-start: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
 }
 
 .appointment-hero .eyebrow,
@@ -6530,15 +6511,7 @@ summary {
 
   .appointment-hero {
     min-height: 320px;
-    background:
-      linear-gradient(90deg, rgba(19, 37, 54, 0.90) 0%, rgba(19, 37, 54, 0.60) 100%),
-      url("photography/qaaf-professional-team.webp") 58% 45% / cover no-repeat,
-      var(--ink);
-  }
-
-  .appointment-hero-inner {
-    width: min(calc(100% - var(--gutter) * 2), 680px);
-    margin-inline: auto;
+    background: var(--ink);
   }
 
   .appointment-hero h1 {
@@ -7155,97 +7128,392 @@ body.page-contact .contact-map .map {
   }
 }
 
-/* ------------------------------------------------ signature homepage hero */
+/* ------------------------------------------------ photographic page headers */
 
-.hero {
-  min-height: clamp(560px, 68vw, 690px);
-  display: grid;
-  align-items: center;
-  background: var(--white);
-}
-
-.hero-grid {
-  grid-template-columns: minmax(0, 0.44fr) minmax(420px, 0.56fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 64px);
-}
-
-.hero-copy h1 {
-  max-width: 11ch;
-}
-
-.hero-photo {
+.photo-header {
+  --photo-shade-start: 0.9;
+  --photo-shade-middle: 0.69;
+  --photo-shade-end: 0.2;
   position: relative;
-  width: 100%;
-  height: clamp(420px, 46vw, 620px);
-  margin: 0;
+  isolation: isolate;
+  display: grid;
+  min-height: 320px;
+  align-items: center;
   overflow: hidden;
-  background: var(--tint);
-  animation: heroPhotoEntrance 980ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
-  transform-origin: right center;
+  padding-block: clamp(42px, 5vw, 70px);
+  color: #fff;
+  background: var(--ink);
+  border-bottom: 0;
 }
 
-.hero-photo picture,
-.hero-photo img {
+.photo-header::before {
+  display: none;
+}
+
+.photo-header-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(19, 37, 54, var(--photo-shade-start)) 0%,
+    rgba(19, 37, 54, var(--photo-shade-middle)) 48%,
+    rgba(19, 37, 54, var(--photo-shade-end)) 100%
+  );
+}
+
+[dir="rtl"] .photo-header-overlay {
+  background: linear-gradient(
+    270deg,
+    rgba(19, 37, 54, var(--photo-shade-start)) 0%,
+    rgba(19, 37, 54, var(--photo-shade-middle)) 48%,
+    rgba(19, 37, 54, var(--photo-shade-end)) 100%
+  );
+}
+
+.photo-header--home {
+  --photo-shade-start: 0.94;
+  --photo-shade-middle: 0.78;
+  --photo-shade-end: 0.18;
+}
+
+.photo-header--services {
+  --photo-shade-start: 0.87;
+  --photo-shade-middle: 0.64;
+  --photo-shade-end: 0.14;
+  min-height: 380px;
+}
+
+.photo-header--visa-emirates-id {
+  --photo-shade-start: 0.9;
+  --photo-shade-middle: 0.73;
+  --photo-shade-end: 0.28;
+  min-height: 340px;
+}
+
+.photo-header--business-setup {
+  --photo-shade-start: 0.86;
+  --photo-shade-middle: 0.64;
+  --photo-shade-end: 0.16;
+  min-height: 340px;
+}
+
+.photo-header--attestation {
+  --photo-shade-start: 0.92;
+  --photo-shade-middle: 0.78;
+  --photo-shade-end: 0.3;
+  min-height: 340px;
+}
+
+.photo-header--about {
+  --photo-shade-start: 0.88;
+  --photo-shade-middle: 0.68;
+  --photo-shade-end: 0.18;
+  min-height: 380px;
+}
+
+.photo-header--appointment {
+  --photo-shade-start: 0.93;
+  --photo-shade-middle: 0.78;
+  --photo-shade-end: 0.28;
+  min-height: 360px;
+}
+
+.photo-header-media {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.photo-header-media img {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.hero-photo img {
   object-fit: cover;
-  object-position: 54% 50%;
 }
 
-.hero-photo-caption {
-  position: absolute;
-  inset-inline: 18px 18px;
-  inset-block-end: 18px;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 16px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.94);
-  border-inline-start: 3px solid var(--red);
-  backdrop-filter: blur(8px);
+.photo-header-media--home img,
+.photo-header-media--about img,
+.photo-header-media--attestation img {
+  object-position: 54% 46%;
 }
 
-.hero-photo-caption > div {
-  display: grid;
-  gap: 2px;
+.photo-header-media--services img,
+.photo-header-media--visa-emirates-id img {
+  object-position: 52% 38%;
 }
 
-.hero-office-label {
-  margin: 0;
-  color: var(--red);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.photo-header-media--business-setup img,
+.photo-header-media--appointment img {
+  object-position: 55% 14%;
 }
 
-.hero-photo-caption strong {
-  max-width: 24ch;
-  font-size: 0.86rem;
-  line-height: 1.35;
+.photo-header-content {
+  position: relative;
+  z-index: 2;
 }
 
-.hero-photo-caption .btn {
-  flex: 0 0 auto;
-  min-height: 44px;
+.photo-header .eyebrow {
+  color: #f0c1c9;
 }
 
-@keyframes heroPhotoEntrance {
+.photo-header .eyebrow::before {
+  background: #e98b9c;
+}
+
+.photo-header h1,
+.photo-header h2 {
+  color: #fff;
+}
+
+.photo-header h1 {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.26);
+}
+
+.photo-header .lede {
+  max-width: 58ch;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.24);
+}
+
+.photo-header .btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.66);
+  background: rgba(19, 37, 54, 0.24);
+}
+
+.photo-header .btn-ghost:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.photo-header:not(.photo-header--home) .photo-header-media {
+  animation: photoHeaderReveal 500ms ease-out both;
+}
+
+.photo-header--home .photo-header-media {
+  animation: homePhotoEntrance 960ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  transform-origin: right center;
+}
+
+@keyframes photoHeaderReveal {
   from {
-    opacity: 0;
-    transform: translate3d(72px, 0, 0);
+    opacity: 0.76;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes homePhotoEntrance {
+  from {
+    opacity: 0.76;
+    transform: translate3d(44px, 0, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
+}
+
+.hero.photo-header {
+  min-height: clamp(580px, 42vw, 680px);
+  padding-block: clamp(38px, 4vw, 62px);
+}
+
+.hero.photo-header::before {
+  border: 0;
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(370px, 0.92fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 58px);
+}
+
+.hero-copy,
+.hero-visual {
+  animation: none;
+}
+
+.hero-copy h1 {
+  max-width: 13ch;
+  color: #fff;
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  font-weight: 760;
+}
+
+[dir="rtl"] .hero-copy h1 {
+  max-width: 14ch;
+  font-weight: 700;
+}
+
+.hero-copy .eyebrow {
+  color: #f0c1c9;
+}
+
+.hero-copy .eyebrow::before {
+  background: #e98b9c;
+}
+
+.hero-copy .lede,
+.hero-copy .micro {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-copy .lede {
+  max-width: 50ch;
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+}
+
+.hero-copy .micro {
+  max-width: 52ch;
+}
+
+.hero-actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.hero-actions .btn-row {
+  justify-content: flex-start;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.hero.photo-header .btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.66);
+  background: rgba(19, 37, 54, 0.24);
+}
+
+.hero.photo-header .btn-ghost:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero.photo-header .hero-office-card .btn-ghost {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: var(--white);
+}
+
+.hero.photo-header .hero-office-card .btn-ghost:hover {
+  color: var(--red);
+  border-color: var(--red);
+  background: var(--white);
+}
+
+.hero-call {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.hero-call:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.trust-row {
+  gap: 0.6rem 1.2rem;
+  margin-top: 1.45rem;
+  padding-top: 1rem;
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.trust-row li {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.8rem;
+}
+
+.trust-row .ico {
+  color: #f0a2af;
+}
+
+.trust-row li strong {
+  color: #fff;
+}
+
+.hero-office-card {
+  position: relative;
+  z-index: 1;
+  padding: clamp(20px, 2.5vw, 30px);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-top: 3px solid var(--red);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 52px -28px rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+}
+
+.hero-office-top {
+  margin-bottom: 14px;
+}
+
+.hero-office-card h2 {
+  max-width: 19ch;
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+}
+
+.hero-office-address {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.hero-office-hours {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-office-hours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--ink-600);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.hero-office-hours dt {
+  font-weight: 650;
+}
+
+.hero-office-hours dd {
+  margin: 0;
+  text-align: end;
+}
+
+.hero-office-transit {
+  margin-top: 12px;
+}
+
+.hero-office-actions {
+  margin-top: 16px;
+}
+
+.hero-office-actions .btn {
+  min-height: 46px;
+  justify-content: center;
 }
 
 .home-about {
@@ -7359,18 +7627,6 @@ body.page-contact .contact-map .map {
 }
 
 @media (max-width: 960px) {
-  .hero {
-    min-height: 0;
-  }
-
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-photo {
-    height: clamp(360px, 54vw, 520px);
-  }
-
   .home-about-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -7388,50 +7644,190 @@ body.page-contact .contact-map .map {
   }
 }
 
-@media (max-width: 640px) {
-  .hero {
-    padding-block: 34px 40px;
+@media (max-width: 860px) {
+  .hero.photo-header {
+    min-height: 0;
   }
 
   .hero-grid {
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-office-card {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 760px) {
+  .photo-header {
+    --photo-shade-start: 0.94;
+    --photo-shade-middle: 0.86;
+    --photo-shade-end: 0.62;
+    padding-block: 36px;
+  }
+
+  .photo-header--home {
+    min-height: 0;
+  }
+
+  .photo-header--services,
+  .photo-header--about {
+    min-height: 320px;
+  }
+
+  .photo-header--visa-emirates-id,
+  .photo-header--business-setup,
+  .photo-header--attestation {
+    min-height: 300px;
+  }
+
+  .photo-header--appointment {
+    min-height: 320px;
+  }
+
+  .photo-header-media--home img,
+  .photo-header-media--about img,
+  .photo-header-media--attestation img {
+    object-position: 54% 42%;
+  }
+
+  .photo-header-media--services img,
+  .photo-header-media--visa-emirates-id img {
+    object-position: 52% 48%;
+  }
+
+  .photo-header-media--business-setup img,
+  .photo-header-media--appointment img {
+    object-position: 58% 34%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero.photo-header {
+    padding-block: 30px 34px;
+  }
+
+  .hero-grid {
+    gap: 20px;
   }
 
   .hero-copy h1 {
-    max-width: 12ch;
+    max-width: 14ch;
+    font-size: clamp(2.15rem, 9vw, 3rem);
   }
 
-  .hero-photo {
-    height: clamp(280px, 76vw, 380px);
+  .hero-copy .lede {
+    font-size: 0.96rem;
+    line-height: 1.55;
   }
 
-  .hero-photo img {
-    object-position: 58% 50%;
+  .hero-actions {
+    gap: 4px;
+    margin-top: 16px;
   }
 
-  .hero-photo-caption {
-    inset-inline: 10px;
-    inset-block-end: 10px;
-    align-items: center;
-    padding: 10px 12px;
+  .hero-actions .btn-row {
+    gap: 7px;
   }
 
-  .hero-photo-caption strong {
-    max-width: 18ch;
+  .hero-actions .btn-row .btn {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  .hero-call {
+    min-height: 38px;
+  }
+
+  .hero-office-card {
+    padding: 14px;
+  }
+
+  .hero.photo-header .hero-office-card h2 {
+    display: block;
+    margin-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .hero.photo-header .hero-office-top {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .hero.photo-header .hero-office-label {
+    display: none;
+  }
+
+  .hero.photo-header .hero-office-label {
+    font-size: 0.66rem;
+    letter-spacing: 0;
+  }
+
+  .hero.photo-header .hero-office-top .open-pill {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    font-size: 0.65rem;
+  }
+
+  .hero.photo-header .hero-office-address {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .hero.photo-header .hero-office-address p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .hero.photo-header .hero-office-license {
+    gap: 8px;
+    margin-top: 7px;
+    padding: 6px 8px;
+  }
+
+  .hero.photo-header .hero-office-license span,
+  .hero.photo-header .hero-office-license strong {
+    font-size: 0.75rem;
+  }
+
+  .hero.photo-header .hero-office-hours {
+    gap: 4px;
+    margin-top: 7px;
+    padding-top: 7px;
+  }
+
+  .hero.photo-header .hero-office-hours > div {
+    font-size: 0.75rem;
+  }
+
+  .hero.photo-header .hero-office-transit {
+    margin-top: 8px;
+    font-size: 0.75rem;
+  }
+
+  .hero.photo-header .hero-office-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .hero.photo-header .hero-office-actions .btn {
+    min-width: 0;
+    min-height: 40px;
+    padding-inline: 8px;
     font-size: 0.78rem;
   }
 
-  .hero-photo-caption .btn {
-    min-width: 44px;
-    padding-inline: 10px;
+  .hero.photo-header .trust-row {
+    display: none;
   }
 
-  .hero-photo-caption .btn .ico {
-    margin: 0;
-  }
-
-  .hero-photo-caption .btn {
-    font-size: 0;
+  .hero.photo-header .hero-copy .micro {
+    display: none;
   }
 
   .home-about {
@@ -7465,8 +7861,11 @@ body.page-contact .contact-map .map {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-photo {
+  .photo-header:not(.photo-header--home) .photo-header-media,
+  .photo-header--home .photo-header-media {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
