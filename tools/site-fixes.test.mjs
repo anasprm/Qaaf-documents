@@ -350,3 +350,13 @@ test('prominent photographs use the reusable clipped image-reveal system', () =>
     assert.match(visaMarkup, /detail-photo image-reveal image-reveal--right/u);
   }
 });
+
+test('floating chat close state and WhatsApp pseudo-element are scoped correctly', () => {
+  const css = readFileSync(new URL('../src/assets/styles.css', import.meta.url), 'utf8');
+
+  assert.doesNotMatch(css, /^\*,\s*\*::before,\s*\*::after\s*\{[\s\S]*?border-radius:\s*0\s*!important/u);
+  assert.match(css, /\.assistant-launcher \.assistant-launcher-close\s*\{[\s\S]*?display:\s*none\s*!important/u);
+  assert.match(css, /\.assistant-launcher\[aria-expanded="true"\] \.assistant-launcher-close\s*\{[\s\S]*?display:\s*grid\s*!important/u);
+  assert.match(css, /\.float-wa::after\s*\{[\s\S]*?border-radius:\s*50%\s*!important/u);
+  assert.match(css, /\.assistant-launcher\[aria-expanded="true"\]\s*\{[\s\S]*?width:\s*54px\s*!important/u);
+});
