@@ -188,7 +188,7 @@ ${customerCountBlock(t, lang)}
 <section class="home-about">
   <div class="wrap home-about-grid">
     <figure class="home-about-photo image-reveal image-reveal--left">
-      <picture class="image-reveal image-reveal--up">
+      <picture>
         <source srcset="/assets/photography/qaaf-client-consultation-800.webp 800w, /assets/photography/qaaf-client-consultation.webp 1600w"
           sizes="(max-width: 960px) calc(100vw - 40px), 48vw" type="image/webp">
         <img src="/assets/photography/qaaf-client-consultation.jpg"
@@ -212,7 +212,7 @@ ${customerCountBlock(t, lang)}
 <section class="photo-band" aria-label="${lang === 'ar'
   ? 'بيئة استشارات قاف'
   : 'Qaaf consultation environment'}">
-  <picture>
+  <picture class="image-reveal image-reveal--up">
     <source srcset="/assets/photography/qaaf-professional-team-800.webp 800w, /assets/photography/qaaf-professional-team.webp 1600w"
       sizes="100vw" type="image/webp">
     <img src="/assets/photography/qaaf-professional-team.jpg"

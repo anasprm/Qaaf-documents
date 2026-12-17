@@ -315,7 +315,7 @@ test('floating chat and WhatsApp controls use circular 54px geometry', () => {
 
   assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?width: 54px;/u);
   assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?height: 54px;/u);
-  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?border-radius: 50%;/u);
+  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?border-radius: 50% !important;/u);
   assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?display: flex;/u);
   assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?justify-content: center;/u);
   assert.match(css, /\.qaaf-assistant\s*\{[\s\S]*?bottom: calc\(84px/u);
@@ -332,9 +332,22 @@ test('prominent photographs use the reusable clipped image-reveal system', () =>
   assert.match(css, /\.image-reveal--left/u);
   assert.match(css, /\.image-reveal--right/u);
   assert.match(css, /\.image-reveal--up/u);
+  assert.match(css, /--image-reveal-duration:\s*1400ms/u);
+  assert.match(css, /--image-reveal-duration:\s*1200ms/u);
+  assert.match(css, /--image-reveal-duration:\s*950ms/u);
+  assert.match(css, /clamp\(-420px,\s*-32vw,\s*-280px\)/u);
+  assert.match(css, /clamp\(180px,\s*24vw,\s*280px\)/u);
+  assert.match(css, /clamp\(100px,\s*34vw,\s*160px\)/u);
+  assert.match(css, /html\.js \.image-reveal img\s*\{[^}]*opacity:\s*1;/u);
+  assert.match(
+    css,
+    /transition:\s*transform var\(--image-reveal-duration\) cubic-bezier\(0\.16,\s*1,\s*0\.3,\s*1\)/u,
+  );
   assert.match(css, /prefers-reduced-motion:\s*reduce/u);
   assert.match(mainJs, /new IntersectionObserver/u);
   assert.match(mainJs, /observer\.unobserve/u);
+  assert.match(mainJs, /rootMargin:\s*'0px 0px 80px 0px'/u);
+  assert.match(mainJs, /threshold:\s*0\.01/u);
 
   for (const [lang, copy] of Object.entries(COPY)) {
     const homeMarkup = home(lang, copy);
@@ -345,18 +358,43 @@ test('prominent photographs use the reusable clipped image-reveal system', () =>
     assert.match(homeMarkup, /photo-header-media--home[^>]*image-reveal[^>]*image-reveal--right/u);
     assert.match(homeMarkup, /home-about-photo image-reveal image-reveal--left/u);
     assert.match(homeMarkup, /<picture class="image-reveal image-reveal--up"/u);
+    const homeAboutMarkup = homeMarkup.match(
+      /<figure class="home-about-photo[^>]*>([\s\S]*?)<\/figure>/u,
+    )?.[1];
+    assert.ok(homeAboutMarkup, `${lang} homepage should contain its About photograph`);
+    assert.doesNotMatch(homeAboutMarkup, /class="image-reveal/u);
     assert.match(aboutMarkup, /story-photo image-reveal image-reveal--left/u);
     assert.match(appointmentMarkup, /appointment-photo image-reveal image-reveal--left/u);
     assert.match(visaMarkup, /detail-photo image-reveal image-reveal--right/u);
   }
 });
 
-test('floating chat close state and WhatsApp pseudo-element are scoped correctly', () => {
+test('floating chat close state and WhatsApp control styles are scoped correctly', () => {
   const css = readFileSync(new URL('../src/assets/styles.css', import.meta.url), 'utf8');
 
   assert.doesNotMatch(css, /^\*,\s*\*::before,\s*\*::after\s*\{[\s\S]*?border-radius:\s*0\s*!important/u);
+  assert.match(css, /\.float-wa span\s*\{\s*display:\s*none\s*!important/u);
   assert.match(css, /\.assistant-launcher \.assistant-launcher-close\s*\{[\s\S]*?display:\s*none\s*!important/u);
   assert.match(css, /\.assistant-launcher\[aria-expanded="true"\] \.assistant-launcher-close\s*\{[\s\S]*?display:\s*grid\s*!important/u);
-  assert.match(css, /\.float-wa::after\s*\{[\s\S]*?border-radius:\s*50%\s*!important/u);
+  assert.doesNotMatch(css, /\.float-wa::after/u);
   assert.match(css, /\.assistant-launcher\[aria-expanded="true"\]\s*\{[\s\S]*?width:\s*54px\s*!important/u);
+});
+
+test('all website corner radii are zero except the two floating actions', () => {
+  const css = readFileSync(new URL('../src/assets/styles.css', import.meta.url), 'utf8');
+  const declaredRadii = [...css.matchAll(/^\s*border-radius:\s*([^;]+);/gmu)].map(
+    (match) => match[1].trim(),
+  );
+
+  assert.ok(declaredRadii.length > 100, 'audit should cover all component radius declarations');
+  assert.equal(declaredRadii.filter((radius) => radius === '50% !important').length, 1);
+  assert.equal(declaredRadii.filter((radius) => radius === '50%').length, 0);
+  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[^}]*border-radius:\s*50%\s*!important/u);
+  assert.ok(
+    declaredRadii.every((radius) => radius === '0' || radius === '50% !important' || radius === '50%'),
+    `unexpected rounded-corner declarations: ${declaredRadii.filter((radius) => radius !== '0' && radius !== '50% !important' && radius !== '50%').join(', ')}`,
+  );
+  assert.match(css, /--radius:\s*0;/u);
+  assert.match(css, /--radius-sm:\s*0;/u);
+  assert.match(css, /--radius-pill:\s*0;/u);
 });

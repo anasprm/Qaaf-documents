@@ -4,15 +4,16 @@
 
 - Reusable classes: `.image-reveal`, `.image-reveal--left`,
   `.image-reveal--right`, and `.image-reveal--up`.
-- Directional horizontal offset is 96px on desktop and 48px on mobile.
-- The upward reveal uses 36px on desktop and 24px on mobile.
-- Initial opacity is 0.88. Final opacity is 1.
-- Duration is 980ms with `cubic-bezier(0.16, 1, 0.3, 1)` for transforms and
-  ease-out opacity.
-- Scale remains 1. No spring, bounce or continuous motion is used.
+- Horizontal travel is responsive: 280–420px on desktop, 180–280px on tablet,
+  and 100–160px on mobile. The upward office-photo reveal uses the same
+  responsive distances.
+- Durations are 1400ms on desktop, 1200ms on tablet, and 950ms on mobile, with
+  `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Opacity and scale remain at 1 throughout; movement and local clipping create
+  the entrance. No spring, bounce or continuous motion is used.
 
 The page-level JavaScript observes `.image-reveal` elements with an
-IntersectionObserver at 12% visibility and an 8% bottom root margin. Each
+IntersectionObserver with a 1% threshold and an 80px bottom root margin. Each
 observed element is unobserved after the one-time reveal. The homepage hero
 starts promptly with two animation frames after page readiness. JavaScript
 failure leaves the photographs at their normal visible state.
@@ -30,7 +31,7 @@ failure leaves the photographs at their normal visible state.
 - Shared service, business, attestation and About photo headers: alternating
   left/right according to composition.
 
-Each photograph remains inside an existing clipped image wrapper or figure.
+Each photograph remains inside one stable, clipped image wrapper or figure.
 The text, form, header and floating controls are stationary.
 
 ## Overflow and loading
@@ -45,14 +46,24 @@ the animation.
 Under `prefers-reduced-motion: reduce`, image transforms and transitions are
 disabled and the photographs remain fully visible at their final dimensions.
 
-## Browser verification
+## Verification
 
-The real preview was checked for English and Arabic routes at 1440, 768, 390
-and 360px. Homepage, About, Consultation, Visa and Services routes had no
-horizontal overflow or missing images. The homepage hero settled to
-`matrix(1, 0, 0, 1, 0, 0)` with opacity 1 after 980ms. Reduced-motion About
-images resolved to `transform: none` and `opacity: 1`.
+Browser checks covered the homepage hero, homepage About image and office photo
+band, the About story photo, and the consultation photo at 1440, 1024, 768 and
+390px viewport widths. Measured horizontal travel was 420px, 246px, 184px and
+133px respectively; durations were 1400ms, 1200ms, 1200ms and 950ms.
 
-Captured Arabic mobile consultation section:
+The homepage hero's remaining horizontal offset at 0%, 25%, 50%, 75% and 100%
+of the transition was:
 
-- `docs/image-reveal-consultation-ar-mobile-390.png`
+| Viewport | Remaining offset |
+| --- | --- |
+| 1440px | 420, 144, 31, 4, 0px |
+| 1024px | 246, 82, 17, 2, 0px |
+| 768px | 184, 69, 12, 1, 0px |
+| 390px | 133, 27, 5, 0, 0px |
+
+Across the tested pages, images loaded and settled at zero translation with
+opacity 1. Wrapper and neighboring-content bounds stayed fixed, and no
+horizontal overflow was detected. With reduced motion enabled, images were
+immediately visible with `transform: none` and opacity 1.
