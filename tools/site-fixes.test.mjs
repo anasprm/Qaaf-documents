@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { COPY, site } from '../src/content.mjs';
 import {
@@ -307,4 +308,19 @@ test('homepage does not render a gallery section', () => {
     assert.doesNotMatch(markup, /id="gallery"/);
     assert.doesNotMatch(markup, /instagram-gallery|instagram-post|gallery-rating/);
   }
+});
+
+test('floating chat and WhatsApp controls use circular 54px geometry', () => {
+  const css = readFileSync(new URL('../src/assets/styles.css', import.meta.url), 'utf8');
+
+  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?width: 54px;/u);
+  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?height: 54px;/u);
+  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?border-radius: 50%;/u);
+  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?display: flex;/u);
+  assert.match(css, /\.float-wa,\s*\.assistant-launcher\s*\{[\s\S]*?justify-content: center;/u);
+  assert.match(css, /\.qaaf-assistant\s*\{[\s\S]*?bottom: calc\(84px/u);
+  assert.match(css, /\.float-cta\s*\{[\s\S]*?bottom: max\(20px/u);
+
+  assert.match(css, /\.float-wa\s*\{[\s\S]*?background: var\(--red\)/u);
+  assert.match(css, /\.assistant-launcher[\s\S]*?background: var\(--ink\)/u);
 });

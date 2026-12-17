@@ -7864,6 +7864,125 @@ body {
   overflow-x: clip;
 }
 
+/* ------------------------------------------------ floating contact controls */
+.float-cta {
+  inset-inline-end: max(20px, env(safe-area-inset-right, 20px));
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+}
+
+[dir="rtl"] .float-cta {
+  inset-inline-end: max(20px, env(safe-area-inset-left, 20px));
+}
+
+.float-wa,
+.assistant-launcher {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  min-height: 54px;
+  max-width: 54px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 54px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.float-wa {
+  position: relative;
+  background: var(--red);
+}
+
+.float-wa .ico,
+.assistant-launcher .ico,
+.assistant-launcher-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.float-wa:hover,
+.float-wa:focus-visible {
+  background: var(--red-700);
+  box-shadow: 0 6px 18px rgba(169, 35, 59, 0.28);
+  transform: translateY(-2px);
+  animation-play-state: paused;
+}
+
+.float-wa:active {
+  transform: translateY(0);
+}
+
+.assistant-launcher,
+.assistant-launcher:hover,
+.assistant-launcher:active,
+.assistant-launcher[aria-expanded="true"] {
+  background: var(--ink);
+  border: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  transform: none;
+}
+
+.assistant-launcher:hover,
+.assistant-launcher:active {
+  box-shadow: 0 6px 18px rgba(23, 42, 58, 0.28);
+}
+
+.qaaf-assistant {
+  inset-inline-end: max(20px, env(safe-area-inset-right, 20px));
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+[dir="rtl"] .qaaf-assistant {
+  inset-inline-end: max(20px, env(safe-area-inset-left, 20px));
+}
+
+.assistant-launcher-icon {
+  display: grid;
+  flex: 0 0 20px;
+  place-items: center;
+}
+
+@media (max-width: 640px) {
+  .float-cta {
+    inset-inline-end: max(20px, env(safe-area-inset-right, 20px));
+    bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  }
+
+  [dir="rtl"] .float-cta {
+    inset-inline-end: max(20px, env(safe-area-inset-left, 20px));
+  }
+
+  .qaaf-assistant {
+    inset-inline-end: max(20px, env(safe-area-inset-right, 20px));
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  [dir="rtl"] .qaaf-assistant {
+    inset-inline-end: max(20px, env(safe-area-inset-left, 20px));
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .float-wa:hover,
+  .assistant-launcher:hover {
+    transform: none;
+  }
+}
+
 /* -------------------------------------------------- homepage Google reviews */
 .home-google-reviews {
   padding-block: clamp(62px, 7vw, 88px);
